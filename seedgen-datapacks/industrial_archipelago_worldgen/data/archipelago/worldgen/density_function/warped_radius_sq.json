@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:square",
+        "argument": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": 0.001,
+            "argument2": "archipelago:coord_x"
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": 1.48,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "archipelago:ring_warp_x",
+              "xz_scale": 0.78,
+              "y_scale": 0.0
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:square",
+        "argument": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": 0.001,
+            "argument2": "archipelago:coord_z"
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": 1.48,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "archipelago:ring_warp_z",
+              "xz_scale": 0.78,
+              "y_scale": 0.0
+            }
+          }
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": 6.2,
+      "argument2": {
+        "type": "minecraft:noise",
+        "noise": "archipelago:ring_fjord",
+        "xz_scale": 0.48,
+        "y_scale": 0.0
+      }
+    }
+  }
+}

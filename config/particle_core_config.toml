@@ -1,0 +1,12 @@
+# Industrial Archipelago — Particle Core Performance Tuning
+version = 1
+disableParticles = false
+byTypeReductions = {  }
+maxParticlesPerSheet = 2500
+particleRenderDistanceMultiplier = 0.65
+asynchronousTicking = false
+reduceAllChance = 0.0
+reduceDecreasedChance = 0.0
+turnOffPotionParticlesV2 = [
+    "NONE"
+]

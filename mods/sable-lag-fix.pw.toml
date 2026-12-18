@@ -1,0 +1,13 @@
+name = "Sable Lag Fix"
+filename = "sablelagfix-1.0.0.jar"
+side = "server"
+
+[download]
+hash-format = "sha1"
+hash = "7181573687270117adee21c81d3dffec3484a8d4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9698769
+project-id = 1816447

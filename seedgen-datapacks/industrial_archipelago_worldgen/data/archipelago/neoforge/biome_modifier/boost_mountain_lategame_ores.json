@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#archipelago:mountain_rich_biomes",
+  "features": [
+    "archipelago:mountain_diamond_vein",
+    "archipelago:mountain_gold_vein"
+  ],
+  "step": "underground_ores"
+}

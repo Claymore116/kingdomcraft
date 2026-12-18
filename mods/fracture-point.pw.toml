@@ -1,0 +1,13 @@
+name = "Fracture Point (Tactical Military Armory)"
+filename = "fracturepoint-neoforge-1.21.1-4.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a8442d34852db6490f1d2414c2c01fb2d51aa29f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9971383
+project-id = 1207137

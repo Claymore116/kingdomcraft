@@ -1,0 +1,91 @@
+# Industrial Archipelago — Bliss Low Preset (Bliss v2.1.2)
+# Target: Low-end GPUs, laptops, maximum siege/combat FPS
+# Tuned for: Per-biome fog, high ocean opacity, CelesTech sky passthrough, ETF emissives, Geophilic foliage, Distant Horizons
+
+# Shadows
+shadowMapResolution=1024
+shadowDistance=64.0
+OPTIMIZED_SHADOW_DISTANCE=1
+RENDER_ENTITY_SHADOWS=false
+RENDER_PLAYER_SHADOWS=false
+SCREENSPACE_CONTACT_SHADOWS=false
+Variable_Penumbra_Shadows=false
+SHADOW_FILTER_SAMPLE_COUNT=4
+TRANSLUCENT_COLORED_SHADOWS=false
+
+# Lighting, AO & Emissives (ETF compatible)
+indirect_effect=0
+LPV_ENABLED=false
+Hand_Held_lights=true
+EMISSIVE_TYPE=2
+DISABLE_VANILLA_EMISSIVES=false
+SSS_TYPE=0
+Ambient_SSS=false
+
+# Atmosphere & Per-Biome Fog
+TOGGLE_VL_FOG=true
+VL_RENDER_RESOLUTION=0.25
+VL_SAMPLES=4
+FOG_START_HEIGHT=60
+BorderFog=true
+CAVE_FOG=true
+PER_BIOME_ENVIRONMENT=true
+SWAMP_ENV=true
+JUNGLE_ENV=true
+DARKFOREST_ENV=true
+SNOW_STORMS=true
+SAND_STORMS=true
+
+# Clouds (Raised for Tectonic max_y=576 & Y=380-520 airships)
+VOLUMETRIC_CLOUDS=true
+CLOUDS_QUALITY=0.25
+HQ_CLOUDS=false
+CLOUDS_SHADOWS=false
+VL_CLOUDS_SHADOWS=false
+CloudLayer0=true
+CloudLayer1=false
+CloudLayer2=true
+CloudLayer0_height=340
+CloudLayer1_height=580
+CloudLayer2_height=2000
+
+# Water (High ocean opacity & deep Abyss attenuation)
+WATER_REFLECTIONS=true
+WATER_SUN_SPECULAR=true
+WATER_BACKGROUND_SPECULAR=true
+SCREENSPACE_REFLECTIONS=false
+Refraction=false
+SSR_STEPS=10
+rayMarchSampleCount=1
+Water_Top_Layer=62.90
+Dirt_Amount=0.28
+Dirt_Scatter_R=0.18
+Dirt_Scatter_G=0.35
+Dirt_Scatter_B=0.5
+Water_Absorb_R=0.25
+Water_Absorb_G=0.1
+Water_Absorb_B=0.05
+BIOME_TINT_WATER=true
+SNELLS_WINDOW=true
+
+# LabPBR / Specular
+Specular_Reflections=false
+Screen_Space_Reflections=false
+POM=false
+
+# Distant Horizons
+DISTANT_HORIZONS_SUPPORT=true
+DISTANT_HORIZONS_SHADOWMAP=false
+DH_OVERDRAW_PREVENTION=true
+DH_AMBIENT_OCCLUSION=false
+DH_SUBSURFACE_SCATTERING=false
+DH_SCREENSPACE_REFLECTIONS=false
+DH_NOISE_TEXTURE=true
+
+# CelesTech Sky Passthrough, Foliage & Combat Clarity
+RESOURCEPACK_SKY=1
+WAVY_PLANTS=true
+TAA=true
+TAA_UPSCALING=false
+MOTION_BLUR=false
+DOF_QUALITY=-1

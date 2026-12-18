@@ -1,0 +1,13 @@
+name = "[TACZ] LesRaisins Tactical Equipements"
+filename = "lrtactical-neoforge-1.21.1-0.4.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/AiwNM9O0/versions/8PKufdk5/lrtactical-neoforge-1.21.1-0.4.4.jar"
+hash-format = "sha512"
+hash = "f37b58057b8041d7531587b3868f835e188b9c91fdf389f35c873fdc8884ed92ccde87970070af1162305c9352c2717d8d1f57263a92d5ed99976261b411cd9a"
+
+[update]
+[update.modrinth]
+mod-id = "AiwNM9O0"
+version = "8PKufdk5"

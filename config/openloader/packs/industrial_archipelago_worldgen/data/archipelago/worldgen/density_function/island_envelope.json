@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "archipelago:warped_radius_sq",
+      "points": [
+        { "location": 0.0, "value": 1.0, "derivative": 0.0 },
+        { "location": 12.6, "value": 1.0, "derivative": 0.0 },
+        { "location": 15.2, "value": 0.0, "derivative": 0.0 }
+      ]
+    }
+  }
+}

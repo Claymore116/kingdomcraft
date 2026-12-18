@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:clamp",
+    "min": -1.0,
+    "max": 1.0,
+    "input": {
+      "type": "minecraft:mul",
+      "argument1": 1.25,
+      "argument2": {
+        "type": "minecraft:shifted_noise",
+        "noise": "minecraft:vegetation",
+        "xz_scale": 0.12,
+        "y_scale": 0.0,
+        "shift_x": "minecraft:shift_x",
+        "shift_y": 0.0,
+        "shift_z": "minecraft:shift_z"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[pressure]
+	enabled = true
+	unprotectedMaxDepth = 120
+	sealedVehicles = ["alexscaves:submarine"]
+
+[gear]
+	enchantDepthPerLevel = 15
+	armorBonuses = [
+		"create:copper_diving_helmet=5",
+		"create:copper_backtank=5",
+		"create:copper_diving_boots=5",
+		"create:netherite_diving_helmet=10",
+		"create:netherite_backtank=10",
+		"create:netherite_diving_boots=10",
+		"create_submarine:diving_chestplate=10",
+		"create_submarine:diving_leggings=10",
+		"alexscaves:diving_helmet=5",
+		"alexscaves:diving_chestplate=10",
+		"alexscaves:diving_leggings=10",
+		"alexscaves:diving_boots=5"
+	]
+	fullSuitRatedDepth = 700
+	fullSuitSlots = ["head", "chest", "legs", "feet"]
+
+[currents]
+	dimensions = ["minecraft:overworld", "archipelago:the_abyss"]

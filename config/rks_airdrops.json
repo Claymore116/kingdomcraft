@@ -1,0 +1,8 @@
+{
+  "airdropsEnabled": false,
+  "airdropIntervalSeconds": 900,
+  "airdropFallSpeedBlocksPerSecond": 3.0,
+  "airdropSpawnHeight": 192,
+  "radioControllerConsumed": true,
+  "radioControllerCraftable": true
+}

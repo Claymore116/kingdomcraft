@@ -1,0 +1,60 @@
+{
+  "level_limit": 80,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "65 + level * 22 + level * level * 1.2"
+    }
+  },
+  "reset_on_death": false,
+  "sources": [
+    {
+      "type": "puffish_skills:kill_entity",
+      "data": {
+        "experience": "6"
+      }
+    },
+    {
+      "type": "puffish_skills:mine_block",
+      "data": {
+        "experience": "2"
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "experience": "2"
+      }
+    },
+    {
+      "type": "puffish_skills:smelt_item",
+      "data": {
+        "experience": "2"
+      }
+    },
+    {
+      "type": "puffish_skills:fish_item",
+      "data": {
+        "experience": "6"
+      }
+    },
+    {
+      "type": "puffish_skills:eat_food",
+      "data": {
+        "experience": "2"
+      }
+    },
+    {
+      "type": "puffish_skills:enchant_item",
+      "data": {
+        "experience": "10"
+      }
+    },
+    {
+      "type": "puffish_skills:heal",
+      "data": {
+        "experience": "2"
+      }
+    }
+  ]
+}

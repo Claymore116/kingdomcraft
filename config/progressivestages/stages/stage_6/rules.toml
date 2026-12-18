@@ -1,0 +1,10 @@
+[[rules]]
+id = "archipelago:stage_6_mods_use"
+effect = "lock"
+action = "use"
+priority = 160
+viewer = "show"
+targets.items = ["mod:fracturepoint"]
+
+[recipes]
+locked_mods = ["fracturepoint"]

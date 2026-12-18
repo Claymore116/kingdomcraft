@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_3"
+display_name = "Stage 3: The Nether"
+description = "Unlock by entering the Nether. Unlocks Brass Create, Steam Boilers, Create Connected, Slice & Dice, and Numismatics."
+icon = "create:brass_ingot"
+dependencies = ["archipelago:stage_2"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#F59E0B"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "linear"]
+
+[display]
+frame = "goal"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

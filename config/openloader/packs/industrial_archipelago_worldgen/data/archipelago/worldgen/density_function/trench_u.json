@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": 0.0008944,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": "archipelago:coord_x",
+        "argument2": 2400.0
+      }
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": 0.0004472,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": "archipelago:coord_z",
+        "argument2": 1200.0
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[[rules]]
+id = "archipelago:stage_8_mods_use"
+effect = "lock"
+action = "use"
+priority = 180
+viewer = "show"
+targets.items = ["mod:let_it_walk", "mod:walkerpistons", "mod:create_radar", "mod:tacz_turrets"]
+
+[recipes]
+locked_mods = ["let_it_walk", "walkerpistons", "create_radar", "tacz_turrets"]

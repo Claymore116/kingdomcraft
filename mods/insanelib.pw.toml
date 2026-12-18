@@ -1,0 +1,13 @@
+name = "InsaneLib"
+filename = "insanelib-2.5.6.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/USZyvOJq/versions/K6lI7308/insanelib-2.5.6.0.jar"
+hash-format = "sha512"
+hash = "34ad4d328e9aabd05abfe7bc7aa5413b0ed394976659d2e3e070602805d6809f9db4f167ac5836725bcb841a8fef7ff7d5c0d1d744299d88a5564e9079e3b822"
+
+[update]
+[update.modrinth]
+mod-id = "USZyvOJq"
+version = "K6lI7308"

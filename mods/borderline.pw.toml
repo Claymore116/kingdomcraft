@@ -1,0 +1,13 @@
+name = "BorderLine"
+filename = "bl-borderline-1.0.0.26102600-universal-1.21.1.jar"
+side = "server"
+
+[download]
+hash-format = "sha1"
+hash = "2bc32d0c13f1ecf58238c3a343d62d73b78e1ccb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9328485
+project-id = 1753713

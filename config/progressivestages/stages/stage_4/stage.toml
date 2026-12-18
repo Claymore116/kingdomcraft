@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_4"
+display_name = "Stage 4: Primordial Caves"
+description = "Unlock by discovering Primordial Caves. Unlocks basic Oil refining, Create Big Cannons, Trains, and Loconautics."
+icon = "createdieselgenerators:crude_oil_bucket"
+dependencies = ["archipelago:stage_3"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#10B981"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "linear"]
+
+[display]
+frame = "goal"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

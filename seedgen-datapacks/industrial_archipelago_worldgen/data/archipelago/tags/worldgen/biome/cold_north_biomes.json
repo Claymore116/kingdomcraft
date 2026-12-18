@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:jagged_peaks",
+    "minecraft:grove",
+    "minecraft:snowy_taiga",
+    "minecraft:ice_spikes",
+    { "id": "terralith:alpine_highlands", "required": false },
+    { "id": "terralith:alpine_grove", "required": false },
+    { "id": "terralith:glacial_chasm", "required": false },
+    { "id": "terralith:emerald_peaks", "required": false }
+  ]
+}

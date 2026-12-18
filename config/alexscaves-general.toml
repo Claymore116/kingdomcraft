@@ -1,0 +1,6 @@
+[generation]
+	cave_biome_mean_width = 250.0
+	cave_biome_mean_separation = 520
+	cave_biome_width_randomness = 0.15
+	cave_biome_spacing_randomness = 0.4
+	warn_generation_incompatibility = true

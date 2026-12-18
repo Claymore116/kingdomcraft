@@ -1,0 +1,13 @@
+name = "New Apocalypse Structures"
+filename = "tnew_apocalypse_structure_tnas-1.0.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rkLzUF58/versions/ZMDV1uMo/tnew_apocalypse_structure_tnas-1.0.1-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "cf8c25c522c4c06badd60119b403b8c95ab134c8d5bac030d96c0b0d24927131e51fd8804f188e34909d9ac247b800986dfee0850875e2245740613e45267986"
+
+[update]
+[update.modrinth]
+mod-id = "rkLzUF58"
+version = "ZMDV1uMo"

@@ -1,0 +1,6 @@
+[gameplay]
+	enableDeeperOceans = false
+	deeperOceansDepth = 10
+
+[experimental]
+	experimentalAbyssWorldgen = false

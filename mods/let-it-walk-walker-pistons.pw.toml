@@ -1,0 +1,13 @@
+name = "Let it Walk! Walker Pistons!"
+filename = "walker-pistons-0.2.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "fadc8be35370b9fde9eff62cd774a612cfb0accc"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9929113
+project-id = 1789190

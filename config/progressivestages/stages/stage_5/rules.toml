@@ -1,0 +1,37 @@
+[[rules]]
+id = "archipelago:stage_5_mods_use"
+effect = "lock"
+action = "use"
+priority = 150
+viewer = "show"
+targets.items = ["mod:cbcmodernwarfare", "mod:cbc_at", "mod:cbc_more_content", "mod:drivebywire"]
+
+[[rules]]
+id = "archipelago:stage_5_items_use"
+effect = "lock"
+action = "use"
+priority = 151
+viewer = "show"
+targets.items = [
+  "createdieselgenerators:pumpjack_bearing",
+  "createdieselgenerators:pumpjack_crank",
+  "createdieselgenerators:pumpjack_head",
+  "createdieselgenerators:pumpjack_hole",
+  "createdieselgenerators:huge_diesel_engine",
+  "createdieselgenerators:large_diesel_engine",
+  "createdieselgenerators:diesel_engine",
+  "createdieselgenerators:chemical_turret"
+]
+
+[recipes]
+locked_mods = ["cbcmodernwarfare", "cbc_at", "cbc_more_content", "drivebywire"]
+locked_items = [
+  "createdieselgenerators:pumpjack_bearing",
+  "createdieselgenerators:pumpjack_crank",
+  "createdieselgenerators:pumpjack_head",
+  "createdieselgenerators:pumpjack_hole",
+  "createdieselgenerators:huge_diesel_engine",
+  "createdieselgenerators:large_diesel_engine",
+  "createdieselgenerators:diesel_engine",
+  "createdieselgenerators:chemical_turret"
+]

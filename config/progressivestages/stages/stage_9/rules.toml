@@ -1,0 +1,10 @@
+[[rules]]
+id = "archipelago:stage_9_mods_use"
+effect = "lock"
+action = "use"
+priority = 190
+viewer = "show"
+targets.items = ["mod:apothic_enchanting", "mod:tacz_x_guns_lights_addon"]
+
+[recipes]
+locked_mods = ["apothic_enchanting", "tacz_x_guns_lights_addon"]

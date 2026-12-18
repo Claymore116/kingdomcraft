@@ -1,0 +1,83 @@
+// Industrial Archipelago — Sparse Structures Config
+// Spaces out massive dungeons & apocalypse ruins while keeping Cataclysm boss structures reliable.
+{
+  "spreadFactor": 2.2,
+  "idBasedSalt": true,
+  "customSpreadFactors": [
+    // Space When Dungeons Arise mega-dungeons far apart (also speeds up chunk generation massively)
+    {
+      "structure": "dungeons_arise:major_structures",
+      "factor": 4.5
+    },
+    {
+      "structure": "dungeons_arise:minor_structures",
+      "factor": 3.5
+    },
+
+    // Prevent TNew Apocalypse Structure spam
+    {
+      "structure": "tnew_apocalypse_structure_tnas:spafner",
+      "factor": 4.5
+    },
+    {
+      "structure": "tnew_apocalypse_structure_tnas:spafner_2",
+      "factor": 3.5
+    },
+    {
+      "structure": "tnew_apocalypse_structure_tnas:seno",
+      "factor": 3.5
+    },
+    {
+      "structure": "tnew_apocalypse_structure_tnas:bunkerdeep",
+      "factor": 2.5
+    },
+    {
+      "structure": "tnew_apocalypse_structure_tnas:ground_house",
+      "factor": 2.5
+    },
+
+    // Keep Cataclysm progression boss structures reliable inside the 12k bowl & The Abyss
+    {
+      "structure": "cataclysm:sunken_city",
+      "factor": 1
+    },
+    {
+      "structure": "cataclysm:ancient_factory",
+      "factor": 1
+    },
+    {
+      "structure": "cataclysm:cursed_pyramid",
+      "factor": 1
+    },
+    {
+      "structure": "cataclysm:frosted_prison",
+      "factor": 1
+    },
+    {
+      "structure": "cataclysm:acropolis",
+      "factor": 1
+    },
+    {
+      "structure": "cataclysm:soul_black_smith",
+      "factor": 1
+    },
+    {
+      "structure": "cataclysm:burning_arena",
+      "factor": 1
+    },
+    {
+      "structure": "cataclysm:ruined_citadel",
+      "factor": 1
+    },
+
+    // Keep core vanilla progression structures reliable
+    {
+      "structure": "minecraft:strongholds",
+      "factor": 1
+    },
+    {
+      "structure": "minecraft:nether_complexes",
+      "factor": 1
+    }
+  ]
+}

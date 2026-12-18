@@ -1,0 +1,29 @@
+[[rules]]
+id = "archipelago:stage_4_mods_use"
+effect = "lock"
+action = "use"
+priority = 140
+viewer = "show"
+targets.items = ["mod:createdieselgenerators", "mod:createbigcannons", "mod:tracks", "mod:loconautics"]
+
+[[rules]]
+id = "archipelago:stage_4_items_use"
+effect = "lock"
+action = "use"
+priority = 141
+viewer = "show"
+targets.items = [
+  "create:track",
+  "create:track_station",
+  "create:controls",
+  "create:railway_casing"
+]
+
+[recipes]
+locked_mods = ["createdieselgenerators", "createbigcannons", "tracks", "loconautics"]
+locked_items = [
+  "create:track",
+  "create:track_station",
+  "create:controls",
+  "create:railway_casing"
+]

@@ -1,0 +1,24 @@
+[fog]
+	# Disabled so Crush Depth does not override vanilla/Iris/DH underwater fog
+	fogEnabled = false
+	halvingDepth = 200
+	minVisibility = 16
+	smoothing = 0.08
+
+	[fog.light]
+		lightBoostPerLevel = 0.2
+		lightScanDistance = 32
+		lightScanSteps = 6
+		nightVisionMultiplier = 3.0
+		adaptationMultiplier = 1.5
+
+	[fog.color]
+		darkenFogColor = true
+		colorHalvingDepth = 150
+		minColorFactor = 0.03
+
+[currents]
+	# Disabled to prevent underwater glow-squid/bubble particle spam (currents still push normally)
+	particles = false
+	particleSamples = 0
+	particleReach = 24.0

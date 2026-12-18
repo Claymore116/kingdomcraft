@@ -1,0 +1,13 @@
+name = "Disable Villager trades"
+filename = "disabletrade-1.1.jar"
+side = "server"
+
+[download]
+hash-format = "sha1"
+hash = "9b66dabd02efb2ac224d5b280424731159056e07"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8415729
+project-id = 729170

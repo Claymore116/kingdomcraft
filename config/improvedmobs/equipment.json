@@ -1,0 +1,3558 @@
+{
+  "version": 2,
+  "__comment": [
+    "Mobs will be able to equip items declared here",
+    "Value is the item. It also accepts item components. The default config has an example with a harming potion",
+    "Weight is the weight of an item. Higher weight means that the item is more likely to get choosen",
+    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty"
+  ],
+  "MAINHAND": [
+    {
+      "value": "minecraft:crossbow",
+      "weight": 749.0,
+      "quality": 2.3720483779907227
+    },
+    {
+      "value": "minecraft:diamond_axe",
+      "weight": 668.0,
+      "quality": 2.464555025100708
+    },
+    {
+      "value": "minecraft:diamond_sword",
+      "weight": 668.0,
+      "quality": 2.464529275894165
+    },
+    {
+      "value": "minecraft:enchanted_book",
+      "weight": 866.0,
+      "quality": 2.2596919536590576
+    },
+    {
+      "value": "minecraft:golden_axe",
+      "weight": 2380.0,
+      "quality": 1.6135056018829346
+    },
+    {
+      "value": "minecraft:golden_sword",
+      "weight": 2380.0,
+      "quality": 1.613447904586792
+    },
+    {
+      "value": "minecraft:iron_axe",
+      "weight": 1430.0,
+      "quality": 1.912132740020752
+    },
+    {
+      "value": "minecraft:iron_sword",
+      "weight": 1430.0,
+      "quality": 1.9120733737945557
+    },
+    {
+      "value": "minecraft:lava_bucket",
+      "weight": 1069.0,
+      "quality": 2.106998920440674
+    },
+    {
+      "value": "minecraft:netherite_axe",
+      "weight": 573.0,
+      "quality": 2.5930190086364746
+    },
+    {
+      "value": "minecraft:netherite_sword",
+      "weight": 573.0,
+      "quality": 2.5929925441741943
+    },
+    {
+      "value": "minecraft:stone_axe",
+      "weight": 2198.0,
+      "quality": 1.6567730903625488
+    },
+    {
+      "value": "minecraft:stone_sword",
+      "weight": 2199.0,
+      "quality": 1.6566758155822754
+    },
+    {
+      "value": "minecraft:trident",
+      "weight": 1286.0,
+      "quality": 1.9807320833206177
+    },
+    {
+      "value": "minecraft:wooden_axe",
+      "weight": 2371.0,
+      "quality": 1.6155126094818115
+    },
+    {
+      "value": "minecraft:wooden_sword",
+      "weight": 2372.0,
+      "quality": 1.615455150604248
+    },
+    {
+      "value": "alexscaves:desolate_dagger",
+      "weight": 668.0,
+      "quality": 2.4645044803619385
+    },
+    {
+      "value": "born_in_chaos_v1:birch_branches",
+      "weight": 1294.0,
+      "quality": 1.9767124652862549
+    },
+    {
+      "value": "born_in_chaos_v1:carrot_sword",
+      "weight": 888.0,
+      "quality": 2.2414164543151855
+    },
+    {
+      "value": "born_in_chaos_v1:dark_ritual_dagger",
+      "weight": 880.0,
+      "quality": 2.2476229667663574
+    },
+    {
+      "value": "born_in_chaos_v1:darkwarblade",
+      "weight": 415.0,
+      "quality": 2.887169122695923
+    },
+    {
+      "value": "born_in_chaos_v1:frostbitten_blade",
+      "weight": 744.0,
+      "quality": 2.376769781112671
+    },
+    {
+      "value": "born_in_chaos_v1:great_reaper_axe",
+      "weight": 744.0,
+      "quality": 2.3768250942230225
+    },
+    {
+      "value": "born_in_chaos_v1:icy_sweetness",
+      "weight": 571.0,
+      "quality": 2.5968308448791504
+    },
+    {
+      "value": "born_in_chaos_v1:intoxicating_dagger",
+      "weight": 744.0,
+      "quality": 2.376769781112671
+    },
+    {
+      "value": "born_in_chaos_v1:nightmare_scythe",
+      "weight": 904.0,
+      "quality": 2.2276947498321533
+    },
+    {
+      "value": "born_in_chaos_v1:nut_hammer",
+      "weight": 1410.0,
+      "quality": 1.9211339950561523
+    },
+    {
+      "value": "born_in_chaos_v1:sharpened_dark_metal_sword",
+      "weight": 744.0,
+      "quality": 2.3767807483673096
+    },
+    {
+      "value": "born_in_chaos_v1:shell_mace",
+      "weight": 1102.0,
+      "quality": 2.0856072902679443
+    },
+    {
+      "value": "born_in_chaos_v1:skullbreaker_hammer",
+      "weight": 614.0,
+      "quality": 2.534406900405884
+    },
+    {
+      "value": "born_in_chaos_v1:soul_cutlass",
+      "weight": 904.0,
+      "quality": 2.2276511192321777
+    },
+    {
+      "value": "born_in_chaos_v1:soulbane",
+      "weight": 463.0,
+      "quality": 2.783531665802002
+    },
+    {
+      "value": "born_in_chaos_v1:spider_bite_sword",
+      "weight": 728.0,
+      "quality": 2.3943417072296143
+    },
+    {
+      "value": "born_in_chaos_v1:spiritual_sword",
+      "weight": 1063.0,
+      "quality": 2.110900402069092
+    },
+    {
+      "value": "born_in_chaos_v1:supreme_measure",
+      "weight": 100.0,
+      "quality": 4.6415886878967285
+    },
+    {
+      "value": "born_in_chaos_v1:sweet_axe",
+      "weight": 887.0,
+      "quality": 2.2414538860321045
+    },
+    {
+      "value": "born_in_chaos_v1:sweet_sword",
+      "weight": 888.0,
+      "quality": 2.2414164543151855
+    },
+    {
+      "value": "born_in_chaos_v1:trident_hayfork",
+      "weight": 1559.0,
+      "quality": 1.8576544523239136
+    },
+    {
+      "value": "born_in_chaos_v1:wood_splitter_axe",
+      "weight": 1331.0,
+      "quality": 1.9583752155303955
+    },
+    {
+      "value": "cataclysm:athame",
+      "weight": 2199.0,
+      "quality": 1.6566758155822754
+    },
+    {
+      "value": "cataclysm:black_steel_axe",
+      "weight": 820.0,
+      "quality": 2.3010408878326416
+    },
+    {
+      "value": "cataclysm:black_steel_sword",
+      "weight": 820.0,
+      "quality": 2.300999879837036
+    },
+    {
+      "value": "cataclysm:khopesh",
+      "weight": 820.0,
+      "quality": 2.300999879837036
+    },
+    {
+      "value": "create:cardboard_sword",
+      "weight": 100000.0,
+      "quality": 0.46415889263153076
+    },
+    {
+      "value": "dndesires:handheld_saw",
+      "weight": 668.0,
+      "quality": 2.464510917663574
+    },
+    {
+      "value": "fracturepoint:tagilla_molot",
+      "weight": 1430.0,
+      "quality": 1.9121586084365845
+    },
+    {
+      "value": "hybrid_aquatic:coral_axe",
+      "weight": 1430.0,
+      "quality": 1.9120490550994873
+    },
+    {
+      "value": "hybrid_aquatic:coral_blade",
+      "weight": 1430.0,
+      "quality": 1.9120733737945557
+    },
+    {
+      "value": "hybrid_aquatic:seashell_axe",
+      "weight": 1600.0,
+      "quality": 1.8417869806289673
+    },
+    {
+      "value": "hybrid_aquatic:seashell_spear",
+      "weight": 1600.0,
+      "quality": 1.8416967391967773
+    },
+    {
+      "value": "powergrid:electrobaton",
+      "weight": 1808.0,
+      "quality": 1.768391728401184
+    },
+    {
+      "value": "powergrid:portable_saw",
+      "weight": 1430.0,
+      "quality": 1.912035346031189
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:qr_24",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 32,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 106.0,
+      "quality": 4.545894145965576
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:ump45",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 25,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 114.0,
+      "quality": 4.441567897796631
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m700",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 127.0,
+      "quality": 4.276666641235352
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m107",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 10,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 119.0,
+      "quality": 4.369439601898193
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m16a4",
+            "GunFireMode": "BURST",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 109.0,
+      "quality": 4.509704113006592
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:fn_evolys",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 75,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 83.0,
+      "quality": 4.9260711669921875
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:hcar",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 124.0,
+      "quality": 4.31240701675415
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:tec_9",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 111.0,
+      "quality": 4.478521347045898
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:deagle",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 7,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 153.0,
+      "quality": 4.021607398986816
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:hk416d",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 106.0,
+      "quality": 4.548734664916992
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:rpg7",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 1,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 141.0,
+      "quality": 4.136294364929199
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:hk_mp7a1",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 111.0,
+      "quality": 4.478521347045898
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:hk_mp5a5",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 108.0,
+      "quality": 4.518104553222656
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:glock_17",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 17,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 136.0,
+      "quality": 4.186151504516602
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:ak12",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 111.0,
+      "quality": 4.476548671722412
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:db_short",
+            "GunFireMode": "BURST",
+            "GunCurrentAmmoCount": 2,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 118.0,
+      "quality": 4.381311893463135
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:aug",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 109.0,
+      "quality": 4.500171184539795
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:aa12",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 8,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 121.0,
+      "quality": 4.34755277633667
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:hm50b",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 10,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 121.0,
+      "quality": 4.351501941680908
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m870",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 129.0,
+      "quality": 4.259867191314697
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:taurus500",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 167.0,
+      "quality": 3.9108259677886963
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:scar_mk20",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 10,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 120.0,
+      "quality": 4.361352920532227
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:deagle_golden",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 9,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 148.0,
+      "quality": 4.072115898132324
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:springfield1873",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 1,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 140.0,
+      "quality": 4.149052619934082
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:mrad",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 10,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 122.0,
+      "quality": 4.342071056365967
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:taurus943",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 8,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 156.0,
+      "quality": 3.998492479324341
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:svd",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 10,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 121.0,
+      "quality": 4.3491668701171875
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:fn_fal",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 127.0,
+      "quality": 4.281155109405518
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m4a1",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 108.0,
+      "quality": 4.51301908493042
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:rhino357",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 6,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 160.0,
+      "quality": 3.963724374771118
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:ak47",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 112.0,
+      "quality": 4.4604363441467285
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m95",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 128.0,
+      "quality": 4.271134376525879
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:ai_awp",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 127.0,
+      "quality": 4.275146484375
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m1911",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 7,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 151.0,
+      "quality": 4.040705680847168
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m16a1",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 116.0,
+      "quality": 4.413121223449707
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:ak74m",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 111.0,
+      "quality": 4.473886013031006
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:mcx_spear_lt",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 105.0,
+      "quality": 4.562575340270996
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:hk_g3",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 127.0,
+      "quality": 4.281141757965088
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:pkm",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 75,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 84.0,
+      "quality": 4.907473087310791
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:g36k",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 109.0,
+      "quality": 4.507903099060059
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m320",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 1,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 141.0,
+      "quality": 4.1361236572265625
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m249",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 75,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 83.0,
+      "quality": 4.9260358810424805
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:spas_12",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 126.0,
+      "quality": 4.288426876068115
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:type_81",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 111.0,
+      "quality": 4.4738945960998535
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:cz75",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 16,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 120.0,
+      "quality": 4.363537788391113
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:uzi",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 118.0,
+      "quality": 4.385507583618164
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:spr15hb",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 15,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 115.0,
+      "quality": 4.421609401702881
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:vector45",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 106.0,
+      "quality": 4.5393967628479
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m1866",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 122.0,
+      "quality": 4.336526870727539
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:lonetrail",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 1,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 185.0,
+      "quality": 3.7745347023010254
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:rpk",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 40,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 93.0,
+      "quality": 4.751677989959717
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:urgi",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 109.0,
+      "quality": 4.500174522399902
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:db_long",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 2,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 130.0,
+      "quality": 4.243521690368652
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:mk14",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 10,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 119.0,
+      "quality": 4.368027210235596
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:p320",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 12,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 140.0,
+      "quality": 4.1483330726623535
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:qbz_191",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 109.0,
+      "quality": 4.500174522399902
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:mk18",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 109.0,
+      "quality": 4.500174522399902
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:scar_l",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 112.0,
+      "quality": 4.467180252075195
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:minigun",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 89.0,
+      "quality": 4.812593460083008
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:scar_h",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 121.0,
+      "quality": 4.348280429840088
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m1897",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 5,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 123.0,
+      "quality": 4.330215930938721
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:hk_mk23",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 12,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 156.0,
+      "quality": 3.994631290435791
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m1014",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 6,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 127.0,
+      "quality": 4.281488418579102
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:b93r",
+            "GunFireMode": "BURST",
+            "GunCurrentAmmoCount": 20,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 120.0,
+      "quality": 4.356960296630859
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:qbz_95",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 30,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 111.0,
+      "quality": 4.476548671722412
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:p90",
+            "GunFireMode": "AUTO",
+            "GunCurrentAmmoCount": 50,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 100.0,
+      "quality": 4.636422157287598
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:timeless50",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 8,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 151.0,
+      "quality": 4.037993431091309
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:kar98",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 4,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 127.0,
+      "quality": 4.277542591094971
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:m9a4",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 17,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 134.0,
+      "quality": 4.203416347503662
+    },
+    {
+      "value": {
+        "id": "tacz:modern_kinetic_gun",
+        "components": {
+          "minecraft:custom_data": {
+            "GunId": "tacz:sks_tactical",
+            "GunFireMode": "SEMI",
+            "GunCurrentAmmoCount": 10,
+            "HasBulletInBarrel": 1
+          }
+        }
+      },
+      "weight": 115.0,
+      "quality": 4.4224162101745605
+    },
+    {
+      "value": "trydeas_meleez:acacia_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:acacia_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:alloy_steel_bat",
+      "weight": 1003.0,
+      "quality": 2.152092218399048
+    },
+    {
+      "value": "trydeas_meleez:bamboo_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:bamboo_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:baseball_bat",
+      "weight": 1850.0,
+      "quality": 1.7549943923950195
+    },
+    {
+      "value": "trydeas_meleez:birch_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:birch_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:bone_dagger",
+      "weight": 2340.0,
+      "quality": 1.6226575374603271
+    },
+    {
+      "value": "trydeas_meleez:bow_saw",
+      "weight": 1214.0,
+      "quality": 2.019526958465576
+    },
+    {
+      "value": "trydeas_meleez:butcher_knife",
+      "weight": 1238.0,
+      "quality": 2.005927085876465
+    },
+    {
+      "value": "trydeas_meleez:cherry_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:cherry_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:crowbar",
+      "weight": 1325.0,
+      "quality": 1.9613151550292969
+    },
+    {
+      "value": "trydeas_meleez:dark_oak_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:dark_oak_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:f_type_wrench",
+      "weight": 914.0,
+      "quality": 2.2198166847229004
+    },
+    {
+      "value": "trydeas_meleez:farm_fork",
+      "weight": 1557.0,
+      "quality": 1.8586310148239136
+    },
+    {
+      "value": "trydeas_meleez:firefighter_axe",
+      "weight": 972.0,
+      "quality": 2.1743052005767822
+    },
+    {
+      "value": "trydeas_meleez:first_blood",
+      "weight": 996.0,
+      "quality": 2.156785488128662
+    },
+    {
+      "value": "trydeas_meleez:first_blood_2",
+      "weight": 996.0,
+      "quality": 2.156785488128662
+    },
+    {
+      "value": "trydeas_meleez:golf_club",
+      "weight": 1790.0,
+      "quality": 1.7740693092346191
+    },
+    {
+      "value": "trydeas_meleez:hammer",
+      "weight": 1461.0,
+      "quality": 1.8985308408737183
+    },
+    {
+      "value": "trydeas_meleez:handsaw",
+      "weight": 1034.0,
+      "quality": 2.1305270195007324
+    },
+    {
+      "value": "trydeas_meleez:hockey_stick",
+      "weight": 1940.0,
+      "quality": 1.7273154258728027
+    },
+    {
+      "value": "trydeas_meleez:hooligan_tool",
+      "weight": 1335.0,
+      "quality": 1.9565925598144531
+    },
+    {
+      "value": "trydeas_meleez:improvised_halberd",
+      "weight": 1153.0,
+      "quality": 2.054080009460449
+    },
+    {
+      "value": "trydeas_meleez:jungle_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:jungle_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:ka-bar",
+      "weight": 1105.0,
+      "quality": 2.083552598953247
+    },
+    {
+      "value": "trydeas_meleez:katana",
+      "weight": 716.0,
+      "quality": 2.408139705657959
+    },
+    {
+      "value": "trydeas_meleez:kitchen_fork",
+      "weight": 1544.0,
+      "quality": 1.8638794422149658
+    },
+    {
+      "value": "trydeas_meleez:knife",
+      "weight": 1597.0,
+      "quality": 1.8430930376052856
+    },
+    {
+      "value": "trydeas_meleez:kukri",
+      "weight": 805.0,
+      "quality": 2.315873861312866
+    },
+    {
+      "value": "trydeas_meleez:long_metal_pipe",
+      "weight": 1048.0,
+      "quality": 2.1204981803894043
+    },
+    {
+      "value": "trydeas_meleez:longsword",
+      "weight": 840.0,
+      "quality": 2.282705307006836
+    },
+    {
+      "value": "trydeas_meleez:lumberjack_axe",
+      "weight": 1288.0,
+      "quality": 1.9797378778457642
+    },
+    {
+      "value": "trydeas_meleez:machete",
+      "weight": 892.0,
+      "quality": 2.237542152404785
+    },
+    {
+      "value": "trydeas_meleez:macuahuitl",
+      "weight": 1113.0,
+      "quality": 2.078768491744995
+    },
+    {
+      "value": "trydeas_meleez:mangrove_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:mangrove_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:metal_pipe",
+      "weight": 1606.0,
+      "quality": 1.8396000862121582
+    },
+    {
+      "value": "trydeas_meleez:oak_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:oak_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:plank",
+      "weight": 1783.0,
+      "quality": 1.776675820350647
+    },
+    {
+      "value": "trydeas_meleez:plank_with_nails",
+      "weight": 1957.0,
+      "quality": 1.7222342491149902
+    },
+    {
+      "value": "trydeas_meleez:rolling_pin",
+      "weight": 1812.0,
+      "quality": 1.766904354095459
+    },
+    {
+      "value": "trydeas_meleez:saw",
+      "weight": 1481.0,
+      "quality": 1.8898037672042847
+    },
+    {
+      "value": "trydeas_meleez:scythe",
+      "weight": 1432.0,
+      "quality": 1.9110691547393799
+    },
+    {
+      "value": "trydeas_meleez:short_axe",
+      "weight": 1051.0,
+      "quality": 2.11897611618042
+    },
+    {
+      "value": "trydeas_meleez:sledge_hammer",
+      "weight": 652.0,
+      "quality": 2.483936071395874
+    },
+    {
+      "value": "trydeas_meleez:spike_baseball_bat",
+      "weight": 1583.0,
+      "quality": 1.84830641746521
+    },
+    {
+      "value": "trydeas_meleez:spiked_mace",
+      "weight": 936.0,
+      "quality": 2.2019286155700684
+    },
+    {
+      "value": "trydeas_meleez:spruce_spear",
+      "weight": 2870.0,
+      "quality": 1.5159820318222046
+    },
+    {
+      "value": "trydeas_meleez:spruce_spear_with_stone",
+      "weight": 1805.0,
+      "quality": 1.7691600322723389
+    },
+    {
+      "value": "trydeas_meleez:stop_sign",
+      "weight": 1016.0,
+      "quality": 2.1430511474609375
+    },
+    {
+      "value": "trydeas_meleez:stop_sign_head",
+      "weight": 1294.0,
+      "quality": 1.9767905473709106
+    },
+    {
+      "value": "trydeas_meleez:table_knife",
+      "weight": 2014.0,
+      "quality": 1.705885648727417
+    },
+    {
+      "value": "trydeas_meleez:tactical_kama",
+      "weight": 1114.0,
+      "quality": 2.0780606269836426
+    },
+    {
+      "value": "trydeas_meleez:tomahawk",
+      "weight": 984.0,
+      "quality": 2.1655495166778564
+    },
+    {
+      "value": "trydeas_meleez:wrench",
+      "weight": 998.0,
+      "quality": 2.1552650928497314
+    }
+  ],
+  "OFFHAND": [
+    {
+      "value": "minecraft:bow",
+      "weight": 645.0,
+      "quality": 2.4928829669952393
+    },
+    {
+      "value": {
+        "id": "minecraft:lingering_potion",
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:harming"
+          }
+        }
+      },
+      "weight": 314.0,
+      "quality": 3.1685984134674072
+    },
+    {
+      "value": "minecraft:shield",
+      "weight": 459.0,
+      "quality": 2.791771650314331
+    },
+    {
+      "value": "alexscaves:resistor_shield",
+      "weight": 314.0,
+      "quality": 3.1667871475219727
+    },
+    {
+      "value": "cataclysm:azure_sea_shield",
+      "weight": 399.0,
+      "quality": 2.9250049591064453
+    },
+    {
+      "value": "cataclysm:black_steel_targe",
+      "weight": 335.0,
+      "quality": 3.0993664264678955
+    }
+  ],
+  "FEET": [
+    {
+      "value": "minecraft:chainmail_boots",
+      "weight": 1069.0,
+      "quality": 2.106705665588379
+    },
+    {
+      "value": "minecraft:diamond_boots",
+      "weight": 332.0,
+      "quality": 3.1103272438049316
+    },
+    {
+      "value": "minecraft:golden_boots",
+      "weight": 1173.0,
+      "quality": 2.0426924228668213
+    },
+    {
+      "value": "minecraft:iron_boots",
+      "weight": 854.0,
+      "quality": 2.2708029747009277
+    },
+    {
+      "value": "minecraft:leather_boots",
+      "weight": 1593.0,
+      "quality": 1.8445311784744263
+    },
+    {
+      "value": "minecraft:netherite_boots",
+      "weight": 278.0,
+      "quality": 3.30047869682312
+    },
+    {
+      "value": "alexscaves:diving_boots",
+      "weight": 606.0,
+      "quality": 2.5445327758789062
+    },
+    {
+      "value": "alexscaves:gingerbread_boots",
+      "weight": 711.0,
+      "quality": 2.413007974624634
+    },
+    {
+      "value": "alexscaves:hazmat_boots",
+      "weight": 556.0,
+      "quality": 2.619525194168091
+    },
+    {
+      "value": "alexscaves:rainbounce_boots",
+      "weight": 619.0,
+      "quality": 2.526822328567505
+    },
+    {
+      "value": "born_in_chaos_v1:dark_metal_armor_boots",
+      "weight": 201.0,
+      "quality": 3.6754255294799805
+    },
+    {
+      "value": "born_in_chaos_v1:nightmare_mantleofthe_night_boots",
+      "weight": 458.0,
+      "quality": 2.7930126190185547
+    },
+    {
+      "value": "cataclysm:cursium_boots",
+      "weight": 108.0,
+      "quality": 4.522285461425781
+    },
+    {
+      "value": "cataclysm:ignitium_boots",
+      "weight": 82.0,
+      "quality": 4.957717418670654
+    },
+    {
+      "value": "cold_sweat:chameleon_boots",
+      "weight": 771.0,
+      "quality": 2.348888635635376
+    },
+    {
+      "value": "cold_sweat:goat_fur_boots",
+      "weight": 1091.0,
+      "quality": 2.092726707458496
+    },
+    {
+      "value": "cold_sweat:hoglin_boots",
+      "weight": 497.0,
+      "quality": 2.7186713218688965
+    },
+    {
+      "value": "create:cardboard_boots",
+      "weight": 2112.0,
+      "quality": 1.6790562868118286
+    },
+    {
+      "value": "create:copper_diving_boots",
+      "weight": 1488.0,
+      "quality": 1.8871111869812012
+    },
+    {
+      "value": "create:netherite_diving_boots",
+      "weight": 278.0,
+      "quality": 3.30047869682312
+    },
+    {
+      "value": "goingnuclear:hazmat_boots",
+      "weight": 925.0,
+      "quality": 2.210792064666748
+    },
+    {
+      "value": "goingnuclear:lead_boots",
+      "weight": 329.0,
+      "quality": 3.120516061782837
+    },
+    {
+      "value": "hybrid_aquatic:diving_boots",
+      "weight": 768.0,
+      "quality": 2.351970911026001
+    },
+    {
+      "value": "hybrid_aquatic:glowing_diving_boots",
+      "weight": 768.0,
+      "quality": 2.351970911026001
+    },
+    {
+      "value": "hybrid_aquatic:reinforced_diving_boots",
+      "weight": 241.0,
+      "quality": 3.4598960876464844
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_boots",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_boots_ash",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_boots_slate",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_boots",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_acacia",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_birch",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_dark_oak",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_jungle",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_mangrove",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_oak",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_snow",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_boots_spruce",
+      "weight": 319.0,
+      "quality": 3.150798797607422
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_commander_boots",
+      "weight": 129.0,
+      "quality": 4.263136386871338
+    },
+    {
+      "value": "packengine:fracturepoint_iz_boots_desert",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_iz_boots_forest",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_iz_boots_ops",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_iz_boots_snow",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_iz_boots_urban",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_boots",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_boots",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    },
+    {
+      "value": "packengine:fracturepoint_sso_boots",
+      "weight": 246.0,
+      "quality": 3.4346983432769775
+    }
+  ],
+  "LEGS": [
+    {
+      "value": "minecraft:chainmail_leggings",
+      "weight": 502.0,
+      "quality": 2.709024429321289
+    },
+    {
+      "value": "minecraft:diamond_leggings",
+      "weight": 214.0,
+      "quality": 3.6001369953155518
+    },
+    {
+      "value": "minecraft:golden_leggings",
+      "weight": 670.0,
+      "quality": 2.4616589546203613
+    },
+    {
+      "value": "minecraft:iron_leggings",
+      "weight": 373.0,
+      "quality": 2.990845203399658
+    },
+    {
+      "value": "minecraft:leather_leggings",
+      "weight": 1185.0,
+      "quality": 2.0359184741973877
+    },
+    {
+      "value": "minecraft:netherite_leggings",
+      "weight": 188.0,
+      "quality": 3.7566473484039307
+    },
+    {
+      "value": "alexscaves:diving_leggings",
+      "weight": 300.0,
+      "quality": 3.215880870819092
+    },
+    {
+      "value": "alexscaves:gingerbread_leggings",
+      "weight": 324.0,
+      "quality": 3.1357407569885254
+    },
+    {
+      "value": "alexscaves:hazmat_leggings",
+      "weight": 287.0,
+      "quality": 3.263518810272217
+    },
+    {
+      "value": "alexscaves:primordial_pants",
+      "weight": 564.0,
+      "quality": 2.60650897026062
+    },
+    {
+      "value": "born_in_chaos_v1:dark_metal_armor_leggings",
+      "weight": 121.0,
+      "quality": 4.351339817047119
+    },
+    {
+      "value": "born_in_chaos_v1:nightmare_mantleofthe_night_leggings",
+      "weight": 197.0,
+      "quality": 3.697057008743286
+    },
+    {
+      "value": "cataclysm:cursium_leggings",
+      "weight": 96.0,
+      "quality": 4.692988872528076
+    },
+    {
+      "value": "cataclysm:ignitium_leggings",
+      "weight": 81.0,
+      "quality": 4.973943710327148
+    },
+    {
+      "value": "cold_sweat:chameleon_leggings",
+      "weight": 329.0,
+      "quality": 3.118579626083374
+    },
+    {
+      "value": "cold_sweat:goat_fur_leggings",
+      "weight": 471.0,
+      "quality": 2.7673778533935547
+    },
+    {
+      "value": "cold_sweat:hoglin_leggings",
+      "weight": 259.0,
+      "quality": 3.378288507461548
+    },
+    {
+      "value": "create:cardboard_leggings",
+      "weight": 2112.0,
+      "quality": 1.6790562868118286
+    },
+    {
+      "value": "create_submarine:diving_leggings",
+      "weight": 336.0,
+      "quality": 3.097750425338745
+    },
+    {
+      "value": "goingnuclear:hazmat_leggings",
+      "weight": 618.0,
+      "quality": 2.5284016132354736
+    },
+    {
+      "value": "goingnuclear:lead_leggings",
+      "weight": 267.0,
+      "quality": 3.344947576522827
+    },
+    {
+      "value": "hybrid_aquatic:diving_leggings",
+      "weight": 469.0,
+      "quality": 2.7721869945526123
+    },
+    {
+      "value": "hybrid_aquatic:glowing_diving_leggings",
+      "weight": 469.0,
+      "quality": 2.7721869945526123
+    },
+    {
+      "value": "hybrid_aquatic:reinforced_diving_leggings",
+      "weight": 204.0,
+      "quality": 3.65665602684021
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_leggings_ash",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_leggings_slate",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_acacia",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_birch",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_dark_oak",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_jungle",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_mangrove",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_oak",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_snow",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_leggings_spruce",
+      "weight": 205.0,
+      "quality": 3.65057373046875
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_commander_leggings",
+      "weight": 113.0,
+      "quality": 4.453902721405029
+    },
+    {
+      "value": "packengine:fracturepoint_iz_leggings_desert",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_iz_leggings_forest",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_iz_leggings_ops",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_iz_leggings_snow",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_iz_leggings_urban",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_sso_machine_gunner_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_sso_soldier_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_sso_squad_leader_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    },
+    {
+      "value": "packengine:fracturepoint_tagilla_leggings",
+      "weight": 168.0,
+      "quality": 3.9034852981567383
+    }
+  ],
+  "CHEST": [
+    {
+      "value": "minecraft:chainmail_chestplate",
+      "weight": 530.0,
+      "quality": 2.6613543033599854
+    },
+    {
+      "value": "minecraft:diamond_chestplate",
+      "weight": 217.0,
+      "quality": 3.581102132797241
+    },
+    {
+      "value": "minecraft:elytra",
+      "weight": 1360.0,
+      "quality": 1.944161295890808
+    },
+    {
+      "value": "minecraft:golden_chestplate",
+      "weight": 532.0,
+      "quality": 2.658140182495117
+    },
+    {
+      "value": "minecraft:iron_chestplate",
+      "weight": 420.0,
+      "quality": 2.8749663829803467
+    },
+    {
+      "value": "minecraft:leather_chestplate",
+      "weight": 1082.0,
+      "quality": 2.098322868347168
+    },
+    {
+      "value": "minecraft:netherite_chestplate",
+      "weight": 194.0,
+      "quality": 3.7202258110046387
+    },
+    {
+      "value": "alexscaves:cloak_of_darkness",
+      "weight": 414.0,
+      "quality": 2.889698028564453
+    },
+    {
+      "value": "alexscaves:diving_chestplate",
+      "weight": 361.0,
+      "quality": 3.0238101482391357
+    },
+    {
+      "value": "alexscaves:gingerbread_chestplate",
+      "weight": 612.0,
+      "quality": 2.5371479988098145
+    },
+    {
+      "value": "alexscaves:hazmat_chestplate",
+      "weight": 514.0,
+      "quality": 2.6881866455078125
+    },
+    {
+      "value": "alexscaves:primordial_tunic",
+      "weight": 612.0,
+      "quality": 2.5371479988098145
+    },
+    {
+      "value": "born_in_chaos_v1:dark_metal_armor_chestplate",
+      "weight": 117.0,
+      "quality": 4.4020256996154785
+    },
+    {
+      "value": "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate",
+      "weight": 245.0,
+      "quality": 3.4398269653320312
+    },
+    {
+      "value": "born_in_chaos_v1:spiny_shell_armor_chestplate",
+      "weight": 265.0,
+      "quality": 3.353923797607422
+    },
+    {
+      "value": "cataclysm:bloom_stone_pauldrons",
+      "weight": 157.0,
+      "quality": 3.9888789653778076
+    },
+    {
+      "value": "cataclysm:bone_reptile_chestplate",
+      "weight": 115.0,
+      "quality": 4.424314498901367
+    },
+    {
+      "value": "cataclysm:cursium_chestplate",
+      "weight": 114.0,
+      "quality": 4.440305233001709
+    },
+    {
+      "value": "cataclysm:ignitium_chestplate",
+      "weight": 99.0,
+      "quality": 4.64816427230835
+    },
+    {
+      "value": "cataclysm:ignitium_elytra_chestplate",
+      "weight": 99.0,
+      "quality": 4.64816427230835
+    },
+    {
+      "value": "cbc_more_content:bomb_vest",
+      "weight": 291.0,
+      "quality": 3.248697280883789
+    },
+    {
+      "value": "cold_sweat:chameleon_chestplate",
+      "weight": 375.0,
+      "quality": 2.9856064319610596
+    },
+    {
+      "value": "cold_sweat:goat_fur_chestplate",
+      "weight": 493.0,
+      "quality": 2.7262086868286133
+    },
+    {
+      "value": "cold_sweat:hoglin_chestplate",
+      "weight": 299.0,
+      "quality": 3.220611333847046
+    },
+    {
+      "value": "create:cardboard_chestplate",
+      "weight": 2457.0,
+      "quality": 1.5964856147766113
+    },
+    {
+      "value": "create:copper_backtank",
+      "weight": 270.0,
+      "quality": 3.329268455505371
+    },
+    {
+      "value": "create:netherite_backtank",
+      "weight": 147.0,
+      "quality": 4.076083660125732
+    },
+    {
+      "value": "create_submarine:diving_chestplate",
+      "weight": 378.0,
+      "quality": 2.977729558944702
+    },
+    {
+      "value": "goingnuclear:hazmat_chestplate",
+      "weight": 614.0,
+      "quality": 2.534651279449463
+    },
+    {
+      "value": "goingnuclear:lead_chestplate",
+      "weight": 248.0,
+      "quality": 3.426666259765625
+    },
+    {
+      "value": "hybrid_aquatic:diving_suit",
+      "weight": 487.0,
+      "quality": 2.737795352935791
+    },
+    {
+      "value": "hybrid_aquatic:eel_scarf",
+      "weight": 1171.0,
+      "quality": 2.0435473918914795
+    },
+    {
+      "value": "hybrid_aquatic:glowing_diving_suit",
+      "weight": 487.0,
+      "quality": 2.737795352935791
+    },
+    {
+      "value": "hybrid_aquatic:manglerfish_fin",
+      "weight": 1171.0,
+      "quality": 2.0435473918914795
+    },
+    {
+      "value": "hybrid_aquatic:nautilus_pauldrons",
+      "weight": 570.0,
+      "quality": 2.5983245372772217
+    },
+    {
+      "value": "hybrid_aquatic:reinforced_diving_suit",
+      "weight": 193.0,
+      "quality": 3.7231028079986572
+    },
+    {
+      "value": "hybrid_aquatic:striped_eel_scarf",
+      "weight": 1171.0,
+      "quality": 2.0435473918914795
+    },
+    {
+      "value": "hybrid_aquatic:turtle_chestplate",
+      "weight": 565.0,
+      "quality": 2.605663299560547
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_chestplate_ash",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_chestplate_slate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_shoulderpads",
+      "weight": 321.0,
+      "quality": 3.1464643478393555
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_shoulderpads_ash",
+      "weight": 321.0,
+      "quality": 3.1464643478393555
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_shoulderpads_slate",
+      "weight": 321.0,
+      "quality": 3.1464643478393555
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_uniform",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_machine_gunner_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_soldier_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_squad_leader_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_uniform",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_acacia",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_birch",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_dark_oak",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_jungle",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_mangrove",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_oak",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_snow",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_chestplate_spruce",
+      "weight": 201.0,
+      "quality": 3.6733031272888184
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_acacia",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_birch",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_dark_oak",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_jungle",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_mangrove",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_oak",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_snow",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_uniform_spruce",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_commander_chestplate",
+      "weight": 130.0,
+      "quality": 4.251285076141357
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_commander_shoulderpads",
+      "weight": 238.0,
+      "quality": 3.471750497817993
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_commander_uniform",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_shturmovik_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_shturmovik_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_backpack_desert",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_iz_backpack_forest",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_iz_backpack_ops",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_iz_backpack_snow",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_iz_backpack_urban",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_iz_chestplate_desert",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_chestplate_forest",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_chestplate_ops",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_chestplate_snow",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_chestplate_urban",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_chestplate_desert",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_chestplate_forest",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_chestplate_ops",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_chestplate_snow",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_chestplate_urban",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_iz_uniform_desert",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_iz_uniform_forest",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_iz_uniform_ops",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_iz_uniform_snow",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_iz_uniform_urban",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_killa_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_mashinegunner_ru_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_mg_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_mg_chestplate_woodland",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_shoulderpads",
+      "weight": 321.0,
+      "quality": 3.1464643478393555
+    },
+    {
+      "value": "packengine:fracturepoint_nato_shoulderpads_woodland",
+      "weight": 321.0,
+      "quality": 3.1464643478393555
+    },
+    {
+      "value": "packengine:fracturepoint_nato_shturmovik2_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_shturmovik2_chestplate_woodland",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_shturmovik_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_shturmovik_chestplate_woodland",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_sqad_leader_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_nato_sqad_leader_backpack_woodland",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_nato_sqad_leader_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_sqad_leader_chestplate_woodland",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_ukr_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_nato_ukr_chestplate_woodland",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_6sh72",
+      "weight": 987.0,
+      "quality": 2.1637377738952637
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_chestplate_variant",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_crew_uniform",
+      "weight": 758.0,
+      "quality": 2.362621307373047
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_crew_uniform_camo",
+      "weight": 758.0,
+      "quality": 2.362621307373047
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_crew_vest",
+      "weight": 266.0,
+      "quality": 3.3476955890655518
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_uniform",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_uniform_variant",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_razvetchik_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_ru_shoulderpads",
+      "weight": 321.0,
+      "quality": 3.1464643478393555
+    },
+    {
+      "value": "packengine:fracturepoint_shturmovik_ru_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_shturmovik_ru_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_shturmovikv2_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_officer_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_soldier_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_soldier_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_uniform",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_squad_lider_ru_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_squad_lider_ru_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_sso_machine_gunner_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_sso_machine_gunner_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_sso_shoulderpads",
+      "weight": 321.0,
+      "quality": 3.1464643478393555
+    },
+    {
+      "value": "packengine:fracturepoint_sso_soldier_backpack",
+      "weight": 884.0,
+      "quality": 2.2446179389953613
+    },
+    {
+      "value": "packengine:fracturepoint_sso_soldier_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_sso_squad_leader_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "packengine:fracturepoint_sso_uniform",
+      "weight": 442.0,
+      "quality": 2.826435089111328
+    },
+    {
+      "value": "packengine:fracturepoint_tagilla_chestplate",
+      "weight": 173.0,
+      "quality": 3.861628532409668
+    },
+    {
+      "value": "powergrid:portable_battery",
+      "weight": 295.0,
+      "quality": 3.2352795600891113
+    }
+  ],
+  "HEAD": [
+    {
+      "value": "minecraft:chainmail_helmet",
+      "weight": 1111.0,
+      "quality": 2.079745054244995
+    },
+    {
+      "value": "minecraft:diamond_helmet",
+      "weight": 462.0,
+      "quality": 2.786609411239624
+    },
+    {
+      "value": "minecraft:golden_helmet",
+      "weight": 1042.0,
+      "quality": 2.125089168548584
+    },
+    {
+      "value": "minecraft:iron_helmet",
+      "weight": 1159.0,
+      "quality": 2.050731658935547
+    },
+    {
+      "value": "minecraft:leather_helmet",
+      "weight": 2094.0,
+      "quality": 1.6838921308517456
+    },
+    {
+      "value": "minecraft:netherite_helmet",
+      "weight": 370.0,
+      "quality": 2.9996273517608643
+    },
+    {
+      "value": "minecraft:shulker_shell",
+      "weight": 1666.0,
+      "quality": 1.8171205520629883
+    },
+    {
+      "value": "minecraft:turtle_helmet",
+      "weight": 1047.0,
+      "quality": 2.1215860843658447
+    },
+    {
+      "value": "aeronautics:aviators_goggles",
+      "weight": 3062.0,
+      "quality": 1.4836180210113525
+    },
+    {
+      "value": "alexscaves:diving_helmet",
+      "weight": 858.0,
+      "quality": 2.2666900157928467
+    },
+    {
+      "value": "alexscaves:gingerbread_helmet",
+      "weight": 933.0,
+      "quality": 2.204362392425537
+    },
+    {
+      "value": "alexscaves:hazmat_mask",
+      "weight": 760.0,
+      "quality": 2.3601036071777344
+    },
+    {
+      "value": "alexscaves:hood_of_darkness",
+      "weight": 367.0,
+      "quality": 3.0078117847442627
+    },
+    {
+      "value": "alexscaves:primordial_helmet",
+      "weight": 618.0,
+      "quality": 2.5292677879333496
+    },
+    {
+      "value": "born_in_chaos_v1:damned_demomans_hat_helmet",
+      "weight": 842.0,
+      "quality": 2.281187057495117
+    },
+    {
+      "value": "born_in_chaos_v1:dark_metal_armor_helmet",
+      "weight": 214.0,
+      "quality": 3.5985498428344727
+    },
+    {
+      "value": "born_in_chaos_v1:killer_rabbit_ears_helmet",
+      "weight": 811.0,
+      "quality": 2.3101699352264404
+    },
+    {
+      "value": "born_in_chaos_v1:lord_pumpkinheads_hat_helmet",
+      "weight": 285.0,
+      "quality": 3.271501302719116
+    },
+    {
+      "value": "born_in_chaos_v1:missionary_hat_helmet",
+      "weight": 482.0,
+      "quality": 2.746689558029175
+    },
+    {
+      "value": "born_in_chaos_v1:nightmare_mantleofthe_night_helmet",
+      "weight": 330.0,
+      "quality": 3.1174139976501465
+    },
+    {
+      "value": "born_in_chaos_v1:spiny_shell_armor_helmet",
+      "weight": 510.0,
+      "quality": 2.6953847408294678
+    },
+    {
+      "value": "born_in_chaos_v1:spiritual_guide_sombrero_helmet",
+      "weight": 484.0,
+      "quality": 2.7423715591430664
+    },
+    {
+      "value": "cataclysm:aptrgangr_head",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "cataclysm:bone_reptile_helmet",
+      "weight": 162.0,
+      "quality": 3.947141170501709
+    },
+    {
+      "value": "cataclysm:cursium_helmet",
+      "weight": 176.0,
+      "quality": 3.843170404434204
+    },
+    {
+      "value": "cataclysm:draugr_head",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "cataclysm:ignitium_helmet",
+      "weight": 139.0,
+      "quality": 4.153374195098877
+    },
+    {
+      "value": "cataclysm:kobolediator_skull",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "cataclysm:monstrous_helm",
+      "weight": 317.0,
+      "quality": 3.159336566925049
+    },
+    {
+      "value": "celestech:advanced_neural_visor",
+      "weight": 3504.0,
+      "quality": 1.4183179140090942
+    },
+    {
+      "value": "celestech:hyperadvanced_neural_visor",
+      "weight": 3504.0,
+      "quality": 1.4183179140090942
+    },
+    {
+      "value": "celestech:neural_visor",
+      "weight": 3504.0,
+      "quality": 1.4183179140090942
+    },
+    {
+      "value": "cold_sweat:chameleon_helmet",
+      "weight": 996.0,
+      "quality": 2.15692138671875
+    },
+    {
+      "value": "cold_sweat:goat_fur_helmet",
+      "weight": 1024.0,
+      "quality": 2.1370134353637695
+    },
+    {
+      "value": "cold_sweat:hoglin_helmet",
+      "weight": 441.0,
+      "quality": 2.828470468521118
+    },
+    {
+      "value": "create:cardboard_helmet",
+      "weight": 2795.0,
+      "quality": 1.5293992757797241
+    },
+    {
+      "value": "create:copper_diving_helmet",
+      "weight": 1221.0,
+      "quality": 2.0155649185180664
+    },
+    {
+      "value": "create:goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "create:netherite_diving_helmet",
+      "weight": 370.0,
+      "quality": 2.9996273517608643
+    },
+    {
+      "value": "create_submarine:pressure_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "createbigcannons:traffic_cone",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "createthrusters:physics_goggles",
+      "weight": 3402.0,
+      "quality": 1.4324175119400024
+    },
+    {
+      "value": "createthrusters:pilot_cap",
+      "weight": 3402.0,
+      "quality": 1.4324175119400024
+    },
+    {
+      "value": "goingnuclear:hazmat_helmet",
+      "weight": 1008.0,
+      "quality": 2.1486587524414062
+    },
+    {
+      "value": "goingnuclear:lead_helmet",
+      "weight": 465.0,
+      "quality": 2.7789881229400635
+    },
+    {
+      "value": "hybrid_aquatic:blue_hatxolotl",
+      "weight": 1470.0,
+      "quality": 1.8943730592727661
+    },
+    {
+      "value": "hybrid_aquatic:brown_hatxolotl",
+      "weight": 1470.0,
+      "quality": 1.8943730592727661
+    },
+    {
+      "value": "hybrid_aquatic:cyan_hatxolotl",
+      "weight": 1470.0,
+      "quality": 1.8943730592727661
+    },
+    {
+      "value": "hybrid_aquatic:diving_helmet",
+      "weight": 1043.0,
+      "quality": 2.1240334510803223
+    },
+    {
+      "value": "hybrid_aquatic:glowing_diving_helmet",
+      "weight": 1043.0,
+      "quality": 2.1240334510803223
+    },
+    {
+      "value": "hybrid_aquatic:gold_hatxolotl",
+      "weight": 1470.0,
+      "quality": 1.8943730592727661
+    },
+    {
+      "value": "hybrid_aquatic:manglerfish_lure",
+      "weight": 1470.0,
+      "quality": 1.8943730592727661
+    },
+    {
+      "value": "hybrid_aquatic:moon_jellyfish_hat",
+      "weight": 1470.0,
+      "quality": 1.8943730592727661
+    },
+    {
+      "value": "hybrid_aquatic:nautilus_helmet",
+      "weight": 879.0,
+      "quality": 2.2486488819122314
+    },
+    {
+      "value": "hybrid_aquatic:pink_hatxolotl",
+      "weight": 1470.0,
+      "quality": 1.8943730592727661
+    },
+    {
+      "value": "hybrid_aquatic:reinforced_diving_helmet",
+      "weight": 301.0,
+      "quality": 3.211618423461914
+    },
+    {
+      "value": "loconautics:black_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:black_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:blue_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:blue_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:brown_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:brown_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:cyan_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:cyan_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:gray_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:gray_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:green_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:green_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:light_blue_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:light_blue_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:light_gray_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:light_gray_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:lime_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:lime_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:magenta_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:magenta_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:orange_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:orange_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:pink_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:pink_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:purple_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:purple_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:red_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:red_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:white_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:white_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:yellow_conductors_goggles",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "loconautics:yellow_conductors_hat",
+      "weight": 80000.0,
+      "quality": 0.5
+    },
+    {
+      "value": "packengine:fracturepoint_balaclava_eye_slit",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_balaclava_eyes_mouth",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_balaclava_open_face",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_nvg_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_nvg_helmet_ash",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_beta7_nvg_helmet_slate",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_machine_gunner_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_panama",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_soldier_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_squad_leader_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_fsb_vkpo_cap",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_acacia",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_birch",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_dark_oak",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_jungle",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_mangrove",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_oak",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_snow",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_balaclava_spruce",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_acacia",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_birch",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_dark_oak",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_jungle",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_mangrove",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_oak",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_snow",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_ghillie_helmet_spruce",
+      "weight": 413.0,
+      "quality": 2.892240047454834
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_commander_helmet",
+      "weight": 202.0,
+      "quality": 3.6707050800323486
+    },
+    {
+      "value": "packengine:fracturepoint_insurgency_shturmovik_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_balaclava",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_iz_helmet_desert",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_helmet_forest",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_helmet_ops",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_helmet_snow",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_helmet_urban",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_helmet_desert",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_helmet_forest",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_helmet_ops",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_helmet_snow",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_iz_machine_gunner_helmet_urban",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_killa_helmet",
+      "weight": 258.0,
+      "quality": 3.3804891109466553
+    },
+    {
+      "value": "packengine:fracturepoint_nato_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_nato_helmet_woodland",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_nato_sqad_leader_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_nato_sqad_leader_helmet_woodland",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_nato_ukr_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_nato_ukr_helmet_woodland",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_crew_helmet",
+      "weight": 628.0,
+      "quality": 2.5156140327453613
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_ratnik_pmk-4",
+      "weight": 509.0,
+      "quality": 2.6981284618377686
+    },
+    {
+      "value": "packengine:fracturepoint_ru_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_rys_t_black_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_rys_t_camo_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_rys_t_olive_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_officer_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_soviet_soldier_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_sso_machine_gunner_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_sso_soldier_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_sso_squad_leader_helmet",
+      "weight": 331.0,
+      "quality": 3.1144440174102783
+    },
+    {
+      "value": "packengine:fracturepoint_tagilla_helmet",
+      "weight": 258.0,
+      "quality": 3.3804891109466553
+    }
+  ]
+}

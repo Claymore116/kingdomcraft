@@ -1,0 +1,10 @@
+[[rules]]
+id = "archipelago:stage_10_mods_use"
+effect = "lock"
+action = "use"
+priority = 200
+viewer = "show"
+targets.items = ["mod:createpropulsion", "mod:create_flight_control", "mod:create_submarine", "mod:crush_depth", "mod:dimensional_sable"]
+
+[recipes]
+locked_mods = ["createpropulsion", "create_flight_control", "create_submarine", "crush_depth", "dimensional_sable"]

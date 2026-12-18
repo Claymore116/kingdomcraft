@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:is_ocean",
+    "#minecraft:is_deep_ocean",
+    "#minecraft:is_beach",
+    "#minecraft:is_river",
+    "#minecraft:is_forest",
+    "#minecraft:is_jungle",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:savanna",
+    "minecraft:meadow",
+    "minecraft:mushroom_fields",
+    { "id": "terralith:tropical_jungle", "required": false },
+    { "id": "terralith:amethyst_rainforest", "required": false },
+    { "id": "terralith:lush_valley", "required": false },
+    { "id": "terralith:blooming_valley", "required": false },
+    { "id": "terralith:white_cliffs", "required": false },
+    { "id": "terralith:temperate_highlands", "required": false }
+  ]
+}

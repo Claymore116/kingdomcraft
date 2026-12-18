@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_7"
+display_name = "Stage 7: Magnetic Caves"
+description = "Unordered Stage — Unlock by defeating Magnetron (Magnetic Caves). Unlocks Create Crafts & Additions electricity, alternators, and Tesla coils."
+icon = "createaddition:alternator"
+dependencies = ["archipelago:stage_4"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#A78BFA"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "unordered"]
+
+[display]
+frame = "goal"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

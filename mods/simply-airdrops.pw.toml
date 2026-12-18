@@ -1,0 +1,13 @@
+name = "Simply Airdrops"
+filename = "rks_simple_airdrops-2.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/aLnr371z/versions/V3dO4Vhq/rks_simple_airdrops-2.0.0.jar"
+hash-format = "sha512"
+hash = "00137f3fb1ab40edbb4b402bbade487cbb384593dad68dfdcc0e1d3f437e7882e84732b26d77d060309f3c8293ecba0574faa49538d26e78675cdb2e1c2eb587"
+
+[update]
+[update.modrinth]
+mod-id = "aLnr371z"
+version = "V3dO4Vhq"

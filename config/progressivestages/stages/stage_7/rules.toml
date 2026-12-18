@@ -1,0 +1,10 @@
+[[rules]]
+id = "archipelago:stage_7_mods_use"
+effect = "lock"
+action = "use"
+priority = 170
+viewer = "show"
+targets.items = ["mod:createaddition"]
+
+[recipes]
+locked_mods = ["createaddition"]

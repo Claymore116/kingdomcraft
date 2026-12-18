@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "create:copper_diving_helmet", "required": false },
+    { "id": "create:copper_diving_boots", "required": false },
+    { "id": "create_submarine:diving_chestplate", "required": false },
+    { "id": "create_submarine:diving_leggings", "required": false }
+  ]
+}

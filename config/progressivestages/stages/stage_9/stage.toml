@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_9"
+display_name = "Stage 9: Forlorn Hollows"
+description = "Unordered Stage — Unlock by defeating The Forsaken (Forlorn Hollows). Unlocks Apothic Enchanting and TaCZ optics/gun lights."
+icon = "minecraft:enchanting_table"
+dependencies = ["archipelago:stage_4"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#6366F1"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "unordered"]
+
+[display]
+frame = "goal"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

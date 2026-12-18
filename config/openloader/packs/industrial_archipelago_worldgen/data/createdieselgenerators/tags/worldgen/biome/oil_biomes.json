@@ -1,0 +1,28 @@
+{
+  "replace": true,
+  "values": [
+    "#minecraft:is_mountain",
+    "#minecraft:is_badlands",
+    "minecraft:desert",
+    "minecraft:stony_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    { "id": "alexscaves:abyssal_chasm", "required": false },
+    { "id": "archipelago:abyssal_depths", "required": false },
+    { "id": "archipelago:abyssal_hydrothermal_vents", "required": false },
+    { "id": "archipelago:abyssal_trench_void", "required": false },
+    { "id": "terralith:desert_canyon", "required": false },
+    { "id": "terralith:red_oasis", "required": false },
+    { "id": "terralith:bryce_canyon", "required": false },
+    { "id": "terralith:painted_mountains", "required": false },
+    { "id": "terralith:rocky_mountains", "required": false },
+    { "id": "terralith:emerald_peaks", "required": false },
+    { "id": "terralith:scarlet_mountains", "required": false },
+    { "id": "terralith:stony_spires", "required": false },
+    { "id": "terralith:volcanic_peaks", "required": false },
+    { "id": "terralith:glacial_chasm", "required": false }
+  ]
+}

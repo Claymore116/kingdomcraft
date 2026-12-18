@@ -1,0 +1,10 @@
+[hullStrength]
+	pressureModel = "HYBRID"
+	globalMaxDepthCap = 700
+	maxDepthMultiplier = 1.0
+	implosionChanceMultiplier = 1.0
+	diverPressure = false
+
+[gameplay]
+	disableImplosion = false
+	implosionDepth = 700

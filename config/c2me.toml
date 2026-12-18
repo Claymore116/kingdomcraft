@@ -1,0 +1,8 @@
+version = 3
+defaultGlobalExecutorParallelismExpression = "default"
+threadPoolPriorityPreset = "default"
+globalExecutorParallelism = 6
+
+[fixes]
+	enforceSafeWorldRandomAccess = false
+	disableLoggingShutdownHook = "default"

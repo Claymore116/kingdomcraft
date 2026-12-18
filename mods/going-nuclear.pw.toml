@@ -1,0 +1,13 @@
+name = "Create: Going Nuclear"
+filename = "goingnuclear-0.512-6-1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "369074575f66a37a7f1f0f32036bf4060c03d8de"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9714992
+project-id = 1732437

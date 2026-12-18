@@ -1,0 +1,54 @@
+[[rules]]
+id = "archipelago:stage_12_items_use"
+effect = "lock"
+action = "use"
+priority = 221
+viewer = "show"
+targets.items = [
+  "celestech:rocket_shipyard",
+  "celestech:rocket_part",
+  "celestech:stellar_fabricator",
+  "celestech:stellar_cannon",
+  "celestech:plasma_arc_furnace",
+  "celestech:dwarf_reactor",
+  "celestech:penrose_engine",
+  "celestech:neural_visor",
+  "celestech:advanced_neural_visor",
+  "celestech:hyperadvanced_neural_visor",
+  "celestech:implant_table",
+  "celestech:implant_table_2",
+  "celestech:implant_table_3",
+  "celestech:implant_table_4",
+  "celestech:implant_table_5",
+  "celestech:quantum_circuit",
+  "celestech:nebula_condenser",
+  "celestech:nebula_core",
+  "celestech:supernova_chamber",
+  "celestech:quasar_crown",
+  "celestech:singularity_cell"
+]
+
+[recipes]
+locked_items = [
+  "celestech:rocket_shipyard",
+  "celestech:rocket_part",
+  "celestech:stellar_fabricator",
+  "celestech:stellar_cannon",
+  "celestech:plasma_arc_furnace",
+  "celestech:dwarf_reactor",
+  "celestech:penrose_engine",
+  "celestech:neural_visor",
+  "celestech:advanced_neural_visor",
+  "celestech:hyperadvanced_neural_visor",
+  "celestech:implant_table",
+  "celestech:implant_table_2",
+  "celestech:implant_table_3",
+  "celestech:implant_table_4",
+  "celestech:implant_table_5",
+  "celestech:quantum_circuit",
+  "celestech:nebula_condenser",
+  "celestech:nebula_core",
+  "celestech:supernova_chamber",
+  "celestech:quasar_crown",
+  "celestech:singularity_cell"
+]

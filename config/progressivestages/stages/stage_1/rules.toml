@@ -1,0 +1,52 @@
+[[rules]]
+id = "archipelago:stage_1_items_use"
+effect = "lock"
+action = "use"
+priority = 111
+viewer = "show"
+targets.items = [
+  "create:mechanical_press",
+  "create:mechanical_mixer",
+  "create:water_wheel",
+  "create:large_water_wheel",
+  "create:windmill_bearing",
+  "create:mechanical_saw",
+  "create:mechanical_drill",
+  "create:mechanical_harvester",
+  "create:mechanical_plough",
+  "create:encased_fan",
+  "create:millstone",
+  "create:crushing_wheel",
+  "create:basin",
+  "create:depot",
+  "create:belt_connector",
+  "create:andesite_casing",
+  "tacz:gun_smith_table",
+  "tacz:ammo",
+  "tacz:attachment",
+  "kubejs:fort_core"
+]
+
+[recipes]
+locked_items = [
+  "create:mechanical_press",
+  "create:mechanical_mixer",
+  "create:water_wheel",
+  "create:large_water_wheel",
+  "create:windmill_bearing",
+  "create:mechanical_saw",
+  "create:mechanical_drill",
+  "create:mechanical_harvester",
+  "create:mechanical_plough",
+  "create:encased_fan",
+  "create:millstone",
+  "create:crushing_wheel",
+  "create:basin",
+  "create:depot",
+  "create:belt_connector",
+  "create:andesite_casing",
+  "tacz:gun_smith_table",
+  "tacz:ammo",
+  "tacz:attachment",
+  "kubejs:fort_core"
+]

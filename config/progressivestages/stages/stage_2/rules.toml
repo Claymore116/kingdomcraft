@@ -1,0 +1,10 @@
+[[rules]]
+id = "archipelago:stage_2_mods_use"
+effect = "lock"
+action = "use"
+priority = 120
+viewer = "show"
+targets.items = ["mod:sable", "mod:aeronautics_bundled", "mod:aeronautics_utility_objects", "mod:lrtactical"]
+
+[recipes]
+locked_mods = ["sable", "aeronautics_bundled", "aeronautics_utility_objects", "lrtactical"]

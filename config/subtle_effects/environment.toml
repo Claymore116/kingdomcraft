@@ -1,0 +1,65 @@
+# Industrial Archipelago — Subtle Effects Environment Tuning
+# Disables BiomeEffectsManager per-tick getBiome() spam (~11-14% Render thread savings)
+version = 1
+biomeColorRain = true
+
+[biomes]
+mushroomSporeDensity = 0.0
+mushroomSporeBiomes = []
+pollenDensity = 0.0
+pollenBiomes = []
+sculkDustDensity = 0.0
+sculkDustBiomes = []
+
+[geysers]
+useUpdatedSmoke = false
+flameGeyserSpawnChance = 5
+flameGeyserSpawnableBlocks = [
+    "minecraft:netherrack",
+    "minecraft:blackstone",
+    "minecraft:soul_soil"
+]
+flameGeyserSoundVolume = 0.5
+flameGeyserActiveTime = 300
+flameGeyserInactiveTime = 500
+smokeGeyserSpawnChance = 5
+smokeGeyserSpawnableBlocks = [
+    "minecraft:netherrack",
+    "minecraft:blackstone",
+    "minecraft:soul_soil"
+]
+smokeGeyserSoundVolume = 0.2
+smokeGeyserActiveTime = 300
+smokeGeyserInactiveTime = 500
+bubbleGeyserSpawnChance = 0
+bubbleGeyserSpawnableBlocks = []
+bubbleGeyserSoundVolume = 0.0
+bubbleGeyserActiveTime = 300
+bubbleGeyserInactiveTime = 500
+
+[fireflies]
+firefliesEnabled = false
+dimensionBlocklist = []
+biomesBlocklist = []
+biomesAllowlist = []
+spawnableBlocks = []
+defaultDensity = 0
+ignoredSeasons = "DEFAULT"
+fireflyType = "ORIGINAL"
+fireflySoundVolume = 0.0
+onlyAllowInHabitatBiomes = true
+habitatBiomes = []
+habitatBiomeDensity = 0
+
+[waterfalls]
+waterfallsEnabled = false
+smallWaterfallsEnabled = false
+waterfallUpdateFrequency = 10
+randomizeWaterfallParticleRotation = false
+mediumWaterfallParticleDensity = 0.0
+mediumWaterfallHeightThreshold = 8
+forceSpawnMediumWaterfallParticles = false
+largeWaterfallsEnabled = false
+largeWaterfallParticleDensity = 0.0
+largeWaterfallHeightThreshold = 12
+forceSpawnLargeWaterfallParticles = false

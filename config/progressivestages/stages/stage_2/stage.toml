@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_2"
+display_name = "Stage 2: Sails & Shallows"
+description = "Unlock by defeating Karkinos in the Reef. Unlocks Sable vessels, balloons, coal engines, and tactical melee/throwables."
+icon = "minecraft:oak_boat"
+dependencies = ["archipelago:stage_1"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#38BDF8"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "linear"]
+
+[display]
+frame = "task"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

@@ -1,0 +1,13 @@
+name = "Immersive Healing"
+filename = "immersive_healing-1.0.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6fb3dcd1f00cf01b3fbe73fdb09212abe52d2580"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6921774
+project-id = 1333390

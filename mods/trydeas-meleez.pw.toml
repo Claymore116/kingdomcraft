@@ -1,0 +1,13 @@
+name = "Trydeas: Meleez"
+filename = "trydeas_meleez-1.5.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BAplbFER/versions/IKroaUkb/trydeas_meleez-1.5.1-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "314b24b420e849bec3d45dd83b838e803ffba4c9920b868bba205efe151bbf07c414985a4c35da48705c7c1779de54df3509b4866e3b7e71f0234915e981b00d"
+
+[update]
+[update.modrinth]
+mod-id = "BAplbFER"
+version = "IKroaUkb"

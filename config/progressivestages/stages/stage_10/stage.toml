@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_10"
+display_name = "Stage 10: Acropolis"
+description = "Unordered Stage — Unlock by defeating Scylla (Acropolis). Unlocks Create Propulsion, Flight Control, Submarines, Crush Depth, and Dimensional Sable."
+icon = "createpropulsion:thruster"
+dependencies = ["archipelago:stage_4"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#2DD4BF"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "unordered"]
+
+[display]
+frame = "goal"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

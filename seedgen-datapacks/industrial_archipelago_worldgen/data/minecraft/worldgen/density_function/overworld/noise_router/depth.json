@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "archipelago:abyss_trench_mask",
+  "min_inclusive": 0.3,
+  "max_exclusive": 2.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": "minecraft:y",
+    "min_inclusive": 22,
+    "max_exclusive": 2048,
+    "when_in_range": -0.5,
+    "when_out_of_range": 0.95
+  },
+  "when_out_of_range": {
+    "type": "minecraft:range_choice",
+    "input": "minecraft:y",
+    "min_inclusive": -28,
+    "max_exclusive": 2048,
+    "when_in_range": {
+      "type": "minecraft:min",
+      "argument1": "tectonic:depth",
+      "argument2": 0.65
+    },
+    "when_out_of_range": {
+      "type": "minecraft:min",
+      "argument1": 1.35,
+      "argument2": {
+        "type": "minecraft:max",
+        "argument1": 1.02,
+        "argument2": "tectonic:depth"
+      }
+    }
+  }
+}

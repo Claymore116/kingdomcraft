@@ -1,0 +1,16 @@
+{
+  "title": "Frontier & Class Constellation",
+  "description": "POE2-style passive constellation: 80 survival XP levels + 10 boss bonus points. Path through small marginal upgrades, Notable clusters, and Cross-Class Highways to Class Keystones. Craft Neural Reset Serum to respec.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "create:wrench"
+    }
+  },
+  "background": "minecraft:textures/block/deepslate_tiles.png",
+  "unlocked_by_default": true,
+  "starting_points": 2,
+  "exclusive_root": false,
+  "spent_points_limit": 95,
+  "erase_on_death": false
+}

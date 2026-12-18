@@ -1,0 +1,6 @@
+["Server Configs"]
+	["Server Configs"."Oil Config"]
+		"Disable normal oil chunks" = true
+		"Disable high oil chunks" = false
+		"Normal oil chunks oil amount multiplier" = 0.0
+		"High oil chunks oil amount multiplier" = 2.0

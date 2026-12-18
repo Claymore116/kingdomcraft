@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "alexscaves:abyssal_chasm",
+    "archipelago:abyssal_depths",
+    "archipelago:abyssal_hydrothermal_vents",
+    "archipelago:abyssal_trench_void"
+  ]
+}

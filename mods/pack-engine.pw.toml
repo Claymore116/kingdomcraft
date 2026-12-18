@@ -1,0 +1,13 @@
+name = "Pack Engine"
+filename = "packengine-neoforge-1.21.1-1.3.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "0178d1acd8a47bee04ce5f9dc6a9748b4789457d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9963864
+project-id = 1570669

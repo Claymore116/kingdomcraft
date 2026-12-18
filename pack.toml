@@ -1,0 +1,16 @@
+name = "Industrial Island"
+author = "MR_MIRV"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "0123909a6c28bb0b398cd6b711886a105435c019aee6ed84c600d5b734f7e663"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
+
+[options]
+datapack-folder = "config/openloader/packs"

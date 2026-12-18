@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_12"
+display_name = "Stage 12: CelesTech"
+description = "Unlock by obtaining an intro CelesTech item in Stage 11. Unlocks the full CelesTech endgame orbital & stellar suite."
+icon = "celestech:quantum_circuit"
+dependencies = ["archipelago:stage_11"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#EC4899"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "endgame"]
+
+[display]
+frame = "challenge"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

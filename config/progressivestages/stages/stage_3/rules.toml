@@ -1,0 +1,57 @@
+[[rules]]
+id = "archipelago:stage_3_mods_use"
+effect = "lock"
+action = "use"
+priority = 130
+viewer = "show"
+targets.items = ["mod:create_connected", "mod:sliceanddice", "mod:numismatics"]
+
+[[rules]]
+id = "archipelago:stage_3_items_use"
+effect = "lock"
+action = "use"
+priority = 131
+viewer = "show"
+targets.items = [
+  "create:brass_ingot",
+  "create:brass_sheet",
+  "create:brass_casing",
+  "create:brass_hand",
+  "create:brass_funnel",
+  "create:brass_tunnel",
+  "create:precision_mechanism",
+  "create:electron_tube",
+  "create:mechanical_crafter",
+  "create:rotation_speed_controller",
+  "create:steam_engine",
+  "create:blaze_burner",
+  "create:deployer",
+  "create:mechanical_arm",
+  "create:sequenced_gearshift",
+  "create:smart_chute",
+  "create:content_observer",
+  "create:stockpile_switch"
+]
+
+[recipes]
+locked_mods = ["create_connected", "sliceanddice", "numismatics"]
+locked_items = [
+  "create:brass_ingot",
+  "create:brass_sheet",
+  "create:brass_casing",
+  "create:brass_hand",
+  "create:brass_funnel",
+  "create:brass_tunnel",
+  "create:precision_mechanism",
+  "create:electron_tube",
+  "create:mechanical_crafter",
+  "create:rotation_speed_controller",
+  "create:steam_engine",
+  "create:blaze_burner",
+  "create:deployer",
+  "create:mechanical_arm",
+  "create:sequenced_gearshift",
+  "create:smart_chute",
+  "create:content_observer",
+  "create:stockpile_switch"
+]

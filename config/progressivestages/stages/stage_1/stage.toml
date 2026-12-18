@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_1"
+display_name = "Stage 1: Iron & Powder"
+description = "Unlock by crafting an Iron Pickaxe + Iron Ingots OR obtaining a starter TaCZ gun. Unlocks Andesite Create, TaCZ gunsmithing/ammo, and Frontier Fort Cores."
+icon = "minecraft:iron_pickaxe"
+dependencies = []
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#9CA3AF"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "linear"]
+
+[display]
+frame = "task"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

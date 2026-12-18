@@ -1,0 +1,6 @@
+﻿.packwiz-cache/
+logs/
+crash-reports/
+*.log
+custom_mods/
+world/

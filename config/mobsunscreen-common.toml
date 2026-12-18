@@ -1,0 +1,9 @@
+[General]
+	#Print all found mob IDS to the console, will cause spam
+	printIDs = false
+	#Protects all mobs from fire
+	protectAllMobs = false
+	#Protects these mods from fire (any mobs with these namespaces)
+	mods = []
+	#Protects these mobs from fire (any mobs with these ids (namespace:name))
+	mobs = ["minecraft:zombie", "minecraft:zombie_villager", "minecraft:husk", "minecraft:drowned", "minecraft:zombified_piglin", "rottencreatures:burned", "rottencreatures:dead_beard", "rottencreatures:frostbitten", "rottencreatures:glacial_hunter", "rottencreatures:immortal", "rottencreatures:mummy", "rottencreatures:swampy", "rottencreatures:undead_miner", "rottencreatures:zap", "rottencreatures:zombie_lackey", "born_in_chaos_v1:barrel_zombie", "born_in_chaos_v1:decaying_zombie", "born_in_chaos_v1:decaying_zombie_not_despawn", "born_in_chaos_v1:door_knight", "born_in_chaos_v1:door_knight_not_despawn", "born_in_chaos_v1:fallen_chaos_knight", "born_in_chaos_v1:zombie_bruiser", "born_in_chaos_v1:zombie_clown", "born_in_chaos_v1:zombie_clown_not_despawn", "born_in_chaos_v1:zombie_fisherman", "born_in_chaos_v1:pumpkin_bruiser", "born_in_chaos_v1:mr_pumpkin", "born_in_chaos_v1:senor_pumpkin", "cataclysm:draugr", "cataclysm:elite_draugr", "cataclysm:royal_draugr", "cataclysm:drowned_host"]

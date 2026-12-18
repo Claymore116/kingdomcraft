@@ -1,0 +1,10 @@
+[[rules]]
+id = "archipelago:stage_11_mods_use"
+effect = "lock"
+action = "use"
+priority = 210
+viewer = "show"
+targets.items = ["mod:goingnuclear", "mod:celestech"]
+
+[recipes]
+locked_mods = ["goingnuclear", "celestech"]

@@ -1,0 +1,22 @@
+#All turrets use the modern turret's stats and recipe, so turret types only change the look.
+identicalTurrets = false
+
+[modern]
+	#Whether this turret can be crafted, placed and spawn as a sentry turret.
+	enabled = true
+
+[industrial]
+	#Whether this turret can be crafted, placed and spawn as a sentry turret.
+	enabled = true
+
+[scrap]
+	#Whether this turret can be crafted, placed and spawn as a sentry turret.
+	enabled = false
+
+[tactical]
+	#Whether this turret can be crafted, placed and spawn as a sentry turret.
+	enabled = false
+
+[brass]
+	#Whether this turret can be crafted, placed and spawn as a sentry turret.
+	enabled = true

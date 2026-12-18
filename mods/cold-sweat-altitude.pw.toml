@@ -1,0 +1,13 @@
+name = "Cold Sweat: Altitude"
+filename = "coldsweat_altitude-0.8.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uicjJQyO/versions/qJf3fTXH/coldsweat_altitude-0.8.2.jar"
+hash-format = "sha512"
+hash = "02a2d8121a75c2711eaae596b78ad7927fd154250557723dec4d763a19054159c158a31acfa032b8338549efd3107ce8eb4db2b27b8dbbe7feb9882d74c409a9"
+
+[update]
+[update.modrinth]
+mod-id = "uicjJQyO"
+version = "qJf3fTXH"

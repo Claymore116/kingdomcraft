@@ -1,0 +1,53 @@
+# Industrial Archipelago — Mac Complementary Unbound Preset (r5.10.1, ACL Off)
+# Target: macOS / Apple Silicon (OpenGL 4.1 safe — ACL, WSR, puddles, anisotropic & improved rain disabled)
+# Tuned for: Per-biome weather/fog, high ocean opacity, dark Abyss water, CelesTech sky passthrough, ETF emissives, Geophilic foliage, Distant Horizons
+
+# Style & macOS Compatibility (ACL OFF)
+SHADER_STYLE=4
+RP_MODE=1
+COLORED_LIGHTING=0
+WORLD_SPACE_REFLECTIONS=-1
+RAIN_PUDDLES=0
+ANISOTROPIC_FILTER=0
+IMPROVED_RAIN_DEFINE=0
+
+# Performance & Shadows
+SHADOW_QUALITY=2
+shadowDistance=96.0
+ENTITY_SHADOW=-1
+PLAYER_SHADOW=1
+DETAIL_QUALITY=2
+CLOUD_QUALITY=2
+LIGHTSHAFT_QUALI_DEFINE=1
+WATER_REFLECT_QUALITY=2
+BLOCK_REFLECT_QUALITY=1
+SSAO_QUALI_DEFINE=2
+TAA_DEFINE=1
+FXAA_DEFINE=1
+
+# Atmosphere, Clouds & Per-Biome Fog (Cloud altitude raised for Tectonic max_y=576)
+CLOUD_STYLE_DEFINE=3
+CLOUD_ALT1=384
+SPECIAL_BIOME_WEATHER=true
+BORDER_FOG=true
+CAVE_FOG=true
+ATM_FOG_MULT=0.80
+ATM_FOG_DISTANCE=100
+ATM_FOG_ALTITUDE=63
+
+# Water (High ocean opacity & dark Abyss water; DETAIL_QUALITY>=2 required for WATER_ALPHA_MULT)
+WATERCOLOR_MODE=3
+WATER_ALPHA_MULT=220
+WATER_FOG_MULT=220
+BRIGHT_CAVE_WATER=false
+
+# CelesTech Sky Passthrough, Foliage, Emissives & Combat Clarity
+NIGHT_STAR_AMOUNT=1
+NIGHT_NEBULAE=-1
+WAVING_FOLIAGE=true
+WAVING_LEAVES=true
+IPBR_EMISSIVE_MODE=1
+BLOOM_ENABLED=1
+MOTION_BLUR_EFFECT=-1
+WORLD_BLUR=-1
+UNDERWATER_DISTORTION=false

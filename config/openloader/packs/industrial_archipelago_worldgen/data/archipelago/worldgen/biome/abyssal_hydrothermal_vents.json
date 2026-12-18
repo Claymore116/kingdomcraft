@@ -1,0 +1,116 @@
+{
+  "carvers": {},
+  "downfall": 0.5,
+  "has_precipitation": false,
+  "temperature": 0.85,
+  "effects": {
+    "ambient_sound": "alexscaves:abyssal_chasm_ambience",
+    "additions_sound": {
+      "sound": "alexscaves:abyssal_chasm_ambience_additions",
+      "tick_chance": 0.015
+    },
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "alexscaves:abyssal_chasm_ambience_mood",
+      "tick_delay": 4200
+    },
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "alexscaves:abyssal_chasm_music"
+    },
+    "sky_color": 131604,
+    "fog_color": 131604,
+    "water_color": 991538,
+    "water_fog_color": 263956
+  },
+  "features": [
+    [],
+    [],
+    [
+      "alexscaves:abyssal_boulder"
+    ],
+    [
+      "archipelago:abyss_black_vents",
+      "hybrid_aquatic:thermal_vent_trenches",
+      "archipelago:abyss_whalefalls"
+    ],
+    [
+      "alexscaves:deep_one_ruins"
+    ],
+    [],
+    [
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_redstone",
+      "minecraft:ore_copper",
+      "minecraft:underwater_magma",
+      "hybrid_aquatic:sulfur_deposit"
+    ],
+    [],
+    [],
+    [
+      "archipelago:abyss_tube_worms",
+      "alexscaves:mussel",
+      "archipelago:abyss_dusk_anemone",
+      "archipelago:abyss_twilight_anemone",
+      "hybrid_aquatic:deep_ocean_vegetation",
+      "hybrid_aquatic:glass_sponge_patch",
+      "hybrid_aquatic:giant_clam_patch"
+    ],
+    []
+  ],
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      { "type": "alexscaves:deep_one", "weight": 14, "minCount": 1, "maxCount": 2 },
+      { "type": "alexscaves:deep_one_knight", "weight": 8, "minCount": 1, "maxCount": 2 },
+      { "type": "alexscaves:deep_one_mage", "weight": 5, "minCount": 1, "maxCount": 1 }
+    ],
+    "underground_water_creature": [
+      { "type": "minecraft:glow_squid", "weight": 45, "minCount": 2, "maxCount": 5 },
+      { "type": "alexscaves:hullbreaker", "weight": 18, "minCount": 1, "maxCount": 1 }
+    ],
+    "water_ambient": [
+      { "type": "alexscaves:lanternfish", "weight": 85, "minCount": 8, "maxCount": 16 }
+    ],
+    "water_creature": [
+      { "type": "alexscaves:sea_pig", "weight": 60, "minCount": 2, "maxCount": 5 },
+      { "type": "alexscaves:tripodfish", "weight": 40, "minCount": 1, "maxCount": 3 },
+      { "type": "alexscaves:gossamer_worm", "weight": 20, "minCount": 1, "maxCount": 2 }
+    ],
+    "hybrid_aquatic:fish": [
+      { "type": "hybrid_aquatic:viperfish", "weight": 16, "minCount": 1, "maxCount": 2 },
+      { "type": "hybrid_aquatic:fangtooth", "weight": 16, "minCount": 1, "maxCount": 2 },
+      { "type": "hybrid_aquatic:anglerfish", "weight": 14, "minCount": 1, "maxCount": 2 },
+      { "type": "hybrid_aquatic:dragonfish", "weight": 12, "minCount": 1, "maxCount": 2 },
+      { "type": "hybrid_aquatic:flashlight_fish", "weight": 16, "minCount": 2, "maxCount": 5 },
+      { "type": "hybrid_aquatic:snailfish", "weight": 14, "minCount": 1, "maxCount": 3 }
+    ],
+    "hybrid_aquatic:cephalopod": [
+      { "type": "hybrid_aquatic:vampire_squid", "weight": 14, "minCount": 1, "maxCount": 2 },
+      { "type": "hybrid_aquatic:nautilus", "weight": 12, "minCount": 1, "maxCount": 2 },
+      { "type": "hybrid_aquatic:giant_squid", "weight": 5, "minCount": 1, "maxCount": 1 }
+    ],
+    "hybrid_aquatic:shark": [
+      { "type": "hybrid_aquatic:frilled_shark", "weight": 10, "minCount": 1, "maxCount": 1 },
+      { "type": "hybrid_aquatic:goblin_shark", "weight": 8, "minCount": 1, "maxCount": 1 },
+      { "type": "hybrid_aquatic:lantern_shark", "weight": 12, "minCount": 1, "maxCount": 2 }
+    ],
+    "hybrid_aquatic:crustacean": [
+      { "type": "hybrid_aquatic:yeti_crab", "weight": 22, "minCount": 2, "maxCount": 5 },
+      { "type": "hybrid_aquatic:spider_crab", "weight": 14, "minCount": 1, "maxCount": 3 }
+    ],
+    "hybrid_aquatic:jelly": [
+      { "type": "hybrid_aquatic:crown_jellyfish", "weight": 14, "minCount": 1, "maxCount": 3 }
+    ]
+  }
+}

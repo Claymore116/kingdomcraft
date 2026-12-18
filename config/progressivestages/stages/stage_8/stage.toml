@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_8"
+display_name = "Stage 8: Iron Bastion"
+description = "Unordered Stage (Hardest) — Unlock by defeating The Harbinger (Ancient Factory). Unlocks Walkers, Create Radars, and TaCZ Turrets."
+icon = "tacz_turrets:turret_block"
+dependencies = ["archipelago:stage_4"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#EF4444"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "unordered"]
+
+[display]
+frame = "challenge"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

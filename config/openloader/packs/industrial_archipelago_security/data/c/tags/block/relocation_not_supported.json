@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "lootr:lootr_chest", "required": false },
+    { "id": "lootr:lootr_trapped_chest", "required": false },
+    { "id": "lootr:lootr_barrel", "required": false },
+    { "id": "lootr:lootr_shulker", "required": false },
+    { "id": "lootr:lootr_inventory", "required": false },
+    { "id": "sophisticatedbackpacks:backpack", "required": false },
+    { "id": "sophisticatedbackpacks:copper_backpack", "required": false },
+    { "id": "sophisticatedbackpacks:iron_backpack", "required": false },
+    { "id": "sophisticatedbackpacks:gold_backpack", "required": false },
+    { "id": "sophisticatedbackpacks:diamond_backpack", "required": false },
+    { "id": "sophisticatedbackpacks:netherite_backpack", "required": false },
+    { "id": "numismatics:bank_terminal", "required": false },
+    { "id": "numismatics:blaze_banker", "required": false },
+    { "id": "numismatics:vendor", "required": false },
+    { "id": "numismatics:creative_vendor", "required": false },
+    { "id": "goingnuclear:reactor_controller", "required": false },
+    { "id": "goingnuclear:fuel_channel", "required": false },
+    { "id": "goingnuclear:rbmk_fuel_channel", "required": false },
+    { "id": "goingnuclear:corium", "required": false }
+  ]
+}

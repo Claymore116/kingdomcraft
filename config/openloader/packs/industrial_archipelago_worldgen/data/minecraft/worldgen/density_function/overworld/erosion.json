@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:range_choice",
+    "input": "archipelago:radius_sq",
+    "min_inclusive": 0.0,
+    "max_exclusive": 60.0,
+    "when_out_of_range": 0.95,
+    "when_in_range": {
+      "type": "minecraft:clamp",
+      "min": -1.0,
+      "max": 1.0,
+      "input": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "archipelago:warped_radius_sq",
+              "points": [
+                { "location": 0.0, "value": 0.08, "derivative": 0.0 },
+                { "location": 17.0, "value": 0.10, "derivative": 0.0 },
+                { "location": 22.5, "value": 0.12, "derivative": 0.0 },
+                { "location": 28.0, "value": -0.30, "derivative": 0.0 },
+                { "location": 35.5, "value": -0.76, "derivative": 0.0 },
+                { "location": 42.0, "value": -0.34, "derivative": 0.0 },
+                { "location": 47.5, "value": 0.85, "derivative": 0.0 }
+              ]
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -0.44,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": "archipelago:island_envelope",
+              "argument2": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": {
+                    "type": "minecraft:shifted_noise",
+                    "noise": "archipelago:big_islands",
+                    "xz_scale": 0.72,
+                    "y_scale": 0.0,
+                    "shift_x": "minecraft:shift_x",
+                    "shift_y": 0.0,
+                    "shift_z": "minecraft:shift_z"
+                  },
+                  "points": [
+                    { "location": 0.0, "value": 0.0, "derivative": 0.0 },
+                    { "location": 0.24, "value": 0.0, "derivative": 0.0 },
+                    { "location": 0.48, "value": 0.65, "derivative": 0.0 },
+                    { "location": 0.85, "value": 1.0, "derivative": 0.0 }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": 0.44,
+          "argument2": {
+            "type": "minecraft:shifted_noise",
+            "noise": "minecraft:erosion",
+            "xz_scale": 0.13,
+            "y_scale": 0.0,
+            "shift_x": "minecraft:shift_x",
+            "shift_y": 0.0,
+            "shift_z": "minecraft:shift_z"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_6"
+display_name = "Stage 6: Permafrost & Citadel"
+description = "Unordered Stage — Unlock by defeating Maledictus (Frosted Prison). Unlocks Fracture Point ballistic plates and heavy tactical armor."
+icon = "fracturepoint:steel_plate"
+dependencies = ["archipelago:stage_4"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#60A5FA"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "unordered"]
+
+[display]
+frame = "goal"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

@@ -1,0 +1,5 @@
+[misc]
+	crafterRedstonePollInterval = 8
+	sableLightEngineFix = true
+	sableScalableLuxOverride = false
+	gogglesCache = true

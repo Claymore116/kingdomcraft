@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_5"
+display_name = "Stage 5: Black Gold"
+description = "Unordered Stage — Unlock by defeating Ancient Remnant (Cursed Pyramid). Unlocks Pumpjacks, Heavy Diesel, CBC Modern Warfare/AT, and Drive-By-Wire."
+icon = "createdieselgenerators:pumpjack_head"
+dependencies = ["archipelago:stage_4"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#D97706"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "unordered"]
+
+[display]
+frame = "goal"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

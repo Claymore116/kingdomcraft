@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "crush_depth:abyssal_adaptation", "required": false },
+    { "id": "crush_depth:clearance", "required": false }
+  ]
+}

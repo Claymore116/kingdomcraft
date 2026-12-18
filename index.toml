@@ -1,0 +1,2806 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/CSC/config.toml"
+hash = "9e10257ba04396b468105bc7bd3ada38bb23fccf5d7e1deea5a972b856036bd2"
+
+[[files]]
+file = "config/DistantHorizons.toml"
+hash = "c2184a2655a26eaf70f6e40b44123f56dedf1d0df6d679f5013d6cb91e8624d3"
+
+[[files]]
+file = "config/aeroclaims-server.toml"
+hash = "b7fd0a91fefd2825e7272c85ad6613f47fb119f915d290a2efb5b55b5f407f79"
+
+[[files]]
+file = "config/alexscaves-client.toml"
+hash = "f21223f02998b29ca0ec84d966009e4befaf23518bb46f3d407581d443204a6f"
+
+[[files]]
+file = "config/alexscaves-general.toml"
+hash = "93f0a54e80312486fcc20c7c40013e523240e696bc7cf5ac76aca829745cfef4"
+
+[[files]]
+file = "config/alexscaves_biome_generation/.version"
+hash = "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+
+[[files]]
+file = "config/alexscaves_biome_generation/abyssal_chasm.json"
+hash = "f3c3e70d3e6507fe0113a59dcc138f1055a2f691d81c434a936808b6f1090e77"
+
+[[files]]
+file = "config/alexscaves_biome_generation/candy_cavity.json"
+hash = "bbe713320178167f56480bb80e6e4c9864ef0e46804829ddf177ce8749c41710"
+
+[[files]]
+file = "config/alexscaves_biome_generation/forlorn_hollows.json"
+hash = "44afca8141adecbf90d9ea34b509eda69990785c30c1af897da1a1bb8551811e"
+
+[[files]]
+file = "config/alexscaves_biome_generation/magnetic_caves.json"
+hash = "f268c574c601cd0cb03f1d82ea4539609ed5beada057559fe16f43857aeee254"
+
+[[files]]
+file = "config/alexscaves_biome_generation/primordial_caves.json"
+hash = "ff6e323359fdae070ea6c546d791cb97c0f7a62b93630e45282c9d5aa6ea3152"
+
+[[files]]
+file = "config/alexscaves_biome_generation/toxic_caves.json"
+hash = "69aa37b98d4ed7a2f8bb9cb75b669100bdbb3cefd361fa0598735e72cd07ed60"
+
+[[files]]
+file = "config/badmobs-common.toml"
+hash = "d1304b22a4bc16aa001d9bf8f4eb7d6e446aafcea038571f360d3e3bc6ab7004"
+
+[[files]]
+file = "config/c2me.toml"
+hash = "f56d374919545adce119d868c056b8b51c47daba7fd6731cbd2573d45c57d51d"
+
+[[files]]
+file = "config/catalyst-client.toml"
+hash = "86d80e5cf6e2a2e9f0e0b5b3fbc449dc926741c2e2da308ba2994f620a109599"
+
+[[files]]
+file = "config/cavedust.json"
+hash = "a25721e99f762a691a6f9e624507c8bc73cca6c05f79ebee15b3cadf09d2fb4d"
+
+[[files]]
+file = "config/constructionstick-startup.toml"
+hash = "8e32e26fcf58d27d530bbe7b8e259bcda4fa5d9f60777c6b49b4345c00b65d83"
+
+[[files]]
+file = "config/create-server.toml"
+hash = "11f67eaaaade5ade5e2b5382fdffb6550104b666b8676536783739cb79ccf0ef"
+
+[[files]]
+file = "config/create_submarine-common.toml"
+hash = "0ca7b141faa16a52b49b71de5dd1ee7a4b0cb7dd45c2af561fcbf91503d99d4d"
+
+[[files]]
+file = "config/crush_depth-client.toml"
+hash = "9beae2fa08d9617ecfab4de53fcaee9b14fe3dce4a8cece4f1c5b6be9c0f4762"
+
+[[files]]
+file = "config/crush_depth-common.toml"
+hash = "fcf8f5b40fa64127d32952090a1ce3d31bca68583639017b87f27ec64381c787"
+
+[[files]]
+file = "config/dndesires-server.toml"
+hash = "974d16b9d7e37a2b2a85a845d3464b754ae9aa85f91277b3bd55525bceb62365"
+
+[[files]]
+file = "config/enhancedai/common.toml"
+hash = "1508796e3e2bbfeabc69f5e0a40e09d2376575acb9d933f82418c048d6ec9bc4"
+
+[[files]]
+file = "config/enhancedai/server.toml"
+hash = "a93472a686cbb50b3d23e8bb75c7b6b41ff3a2944c5d51c0cd5ae6eded774480"
+
+[[files]]
+file = "config/goingnuclear-common.toml"
+hash = "2c0a6543eefd1fe5cfe4fe06ad8f4ec9619c221b28112319f360006b50675f94"
+
+[[files]]
+file = "config/hybrid_aquatic.json"
+hash = "585fa43433b2dc5245c3d892d08aef07c08aa9e2ab0d6b294253ecfb21b5abd7"
+
+[[files]]
+file = "config/improvedmobs/common.toml"
+hash = "2e90f9554a5d648f3a8939dab61d845486b3ced6e40953a082a9d576a4c2b3e0"
+
+[[files]]
+file = "config/improvedmobs/equipment.json"
+hash = "7bc9551f3b3dd6d6eaad53ea5c0e2df37597bed1779f17c2af412ad1bd6f7b38"
+
+[[files]]
+file = "config/make_bubbles_pop-client.toml"
+hash = "45f43741944c2ea74cf93b59d6febb28a442ee84f230ba81c0db97a7e2930f99"
+
+[[files]]
+file = "config/mobsunscreen-common.toml"
+hash = "c467afa616055a3e761fb1c0e62bb352494e964f007284250fa41f2682a7f2d8"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_security/data/c/tags/block/relocation_not_supported.json"
+hash = "f093b69dbad836ce4295e1a1ddbe681ac7cc190032094e58e0c4b96d75dbb7a9"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_security/data/create/tags/block/non_movable.json"
+hash = "4ad11af963252e314d1e139ec39b7c01ea279f28a6ba5f5c1f4b7663dbeed52b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_security/data/enhancedai/tags/block/miner_blacklist.json"
+hash = "4e37545856063188725fc3f2ff4830406567c664a5365a78427c0d62bf5d8365"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_security/data/enhancedai/tags/entity_type/mobs/can_mine.json"
+hash = "848a940f3222e7c2d600019a2ce930f327ce0b34b34da0a07300bf1396eb9b22"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_security/data/simulated/tags/block/non_movable.json"
+hash = "113b243281bef46c6d93a7d8981e937d3d00c9abdaf2753eadc66d0af85fb17d"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_security/pack.mcmeta"
+hash = "c68c697894a40a068ad9e7c078fbd0f83021fa65e81b52a7dc81e91a39942bdf"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_1.json"
+hash = "40927a22d3e9d7044b45ed148a5fbf67aeb50ab9b612ba1a9f9969b2caa97817"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_10.json"
+hash = "80be2fa98cdc903b3f0339ed2d40b1567ad2f7858a977008bafdf7f2dec375de"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_11.json"
+hash = "f4699090d3fd9b806f4bfdded2a22d2a79dfad509833314126cfd5d783ac44bd"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_12.json"
+hash = "37085e2b32a9d1953d77e7109a340515d37ea87d60a73fb4f08efaeb9486ba63"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_2.json"
+hash = "aeb2745e19d00945aa34150c8a42f5c2a59abc25dfd3fde8556b09075f5a70d3"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_3.json"
+hash = "4613988017fa688aa615b951cad3600085cc66c467dac7f7d865c1a3d722c04c"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_4.json"
+hash = "84b2b52e76f5bfffde7ac6c2f15d4027fd6fa89ba1e37ea2cd7707325f00e490"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_5.json"
+hash = "610e091a2268c0353a64aa4a5d2a570a81bd9c35b528cd5a8068dee244cd8968"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_6.json"
+hash = "2a5cd13fe1418df16e36edc9551dbd9fe83c8ea6f4886f2f92a095fa570db70b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_7.json"
+hash = "01b4fe162a6d522c951fd082cc61d0114a96315ddd31d2120b955d621c776678"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_8.json"
+hash = "d79cc0493b8e4b5f60f5ee2a0d534c59369ac873e1ca0451f26ba637a55a36a1"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_9.json"
+hash = "5610745e0ca4283d0a15c4c7dff5a99f12d0bde46d7ce0950efc3a8af6b10ce9"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/puffish_skills/categories/frontier/category.json"
+hash = "7b8d80c799ec4a985951be1bbae51dfb167119b166b0eb85e1e7113062212689"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/puffish_skills/categories/frontier/connections.json"
+hash = "40eaa0ad8e14217c666ab433725a518f7bd580e78c6d2c8fb19d3d5e6220f7e8"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/puffish_skills/categories/frontier/definitions.json"
+hash = "34e2de400513daec5b956024e98cbd52f31b6c525ac1447753eb3c5756978f19"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/puffish_skills/categories/frontier/experience.json"
+hash = "d5094c259a6e7ee93a9a579793e0d5343cf2afd8a6e612a7affc4546734e8f0b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/puffish_skills/categories/frontier/skills.json"
+hash = "b77186f864fe68ca5e0d519f41785c898beff1a0202da63fa9da4d16b1d4981a"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/puffish_skills/config.json"
+hash = "86df579ee48f759cd16af10fb6f7a56e93fd087f53a0423f9aed8889716722b1"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/pack.mcmeta"
+hash = "51adc2120163e47e486c2c735cb9857cb59a3a3c8a5028b924a59106cf8d87e4"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/biome/abyssal_chasm.json"
+hash = "7999ee9e2b31ec1d5c533d9d889871f2ec9f02c245a77bd784dbcc4c752e1081"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/configured_feature/caveman_house.json"
+hash = "a9139bcbd5803abf92b6d83e1b4a34b5527872d3592cfe035937361a3a7da79a"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/configured_feature/flytrap.json"
+hash = "a3ffbe5eb37f94c08cb20ef979bf3a350bb56e103b58043026de5e25f8ba2bc9"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/configured_feature/primordial_caves_grass.json"
+hash = "5fc602ee450ee1a7be156220ee35e80d69be8e66938d2aa7066a9a5259818ad0"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/abyssal_boulder.json"
+hash = "5610e959720b04703730594642e72a9ef1a0edb66f5650d0f6dd98b758e555f8"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/amber_monolith.json"
+hash = "32aff44dc0c6d70cb73eb014c74cf00291803504b382b3e935dbd4003797d635"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/ancient_tree.json"
+hash = "430cff90a650dfd7e61d7799e6609460e2389406092d0bb9ad315a97c0234359"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/archaic_vine.json"
+hash = "2f9dd892a43d80df9a8b2584700e91008590c1a2e7be7209be59f55c37430684"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/black_vent.json"
+hash = "209ac0b8e5264d2f6270b9839dbe45ac937a0b3233ed681e0b6f03516cf883e9"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/caveman_house.json"
+hash = "f95e1ce00450b59a9a124b6289783e569d658e7f8a301a69d4f34855ee4b6397"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/cycad.json"
+hash = "aaef4d3ba99db161b1cc1ebbbb62f620d9f26a73bb8be259a42a5c4732373c0b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/dusk_anemone.json"
+hash = "af08079a9156b3c27f92861a1e2a5de41666c27863751ff2b214deea3b098c25"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/flytrap.json"
+hash = "562b981394bc8d6c7d580db6c529256471e60ab790f8ab7716a1c4782b91e144"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/galena_hexagon_ceiling.json"
+hash = "58c10eb9deea719e180f691928d6138c999d68dc0de3f18ff12f36c2dcf38c20"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/galena_hexagon_floor.json"
+hash = "217d7c90580cd84f7d895f819b572f069b9063b048e79ee3194bb4a0e5d7c94f"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/galena_iron_ore.json"
+hash = "9a387ff1f13a22e329924845eaf895d9b20fd91fd6daeb1c179b8816d5c227d2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/giant_ancient_tree.json"
+hash = "3978cfb3f8f63e38efa7b45087757e7f7a3db8237dcde5bb16ea29785e5797b5"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/midnight_anemone.json"
+hash = "6e6d486fa15f38405c3e5a73ab2abfa0cda1fc713df959694cd7cca8c518a4bb"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/peering_coprolith.json"
+hash = "ab296da371b4798065cc1c206ed2aa357c66dab6cf8ecfb5dd29a6c60b3ef7b6"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/pewen_tree.json"
+hash = "3fabc0a4c843e123cb935ea7387bff0fe7c3ed234fd8e73cd9469cdc1f9e4218"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/ping_pong_sponge.json"
+hash = "768d8cc25e771edb0ed806226426c69883a22b359aaf21f66c5767fdd14645e2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/primordial_caves_grass.json"
+hash = "bf8d11178c2e7c14d773136e2d97442bec3d04b4257ee52e707ead519dba8996"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/primordial_caves_grass_vegetation.json"
+hash = "2a2385bee383b98649d5231ac35ad1388ea48c50a108e1d6db7bde6053858ef7"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/primordial_forest_rock.json"
+hash = "be1ed1619d9d0bef8e6753a11ffa9776ffd7c923678c9408c5cedd0108e7cfed"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/thornwood_roots.json"
+hash = "4e19f485828487048ba877673a973147f5a6950f24ca17e5b5bac4a4f0a78954"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/tube_worm.json"
+hash = "a1824ec6fb6b8e98d87e2206487877b7a7f3b1fa8f9f910ef5eafe3c4a4c54ec"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/twilight_anemone.json"
+hash = "4ea19f5b37acfeac14cdf812c1d1aa4a23f119cd036d30b93823f31f06769880"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/volcano_boulder.json"
+hash = "880708c0c36347c86432d2024259e4c4b0aa7cb7a1a0852d3465e12cc89fb3ed"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/whalefall.json"
+hash = "7d53f775c9289d70ccb80766b78a531303a8357c9466a2f0f778c32b9c7994af"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/abyssal_ruins.json"
+hash = "ebd7c2251f73073601896e6a994e9fc6fde30536eb5c901770f52bc446dc97e8"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/dino_bowl.json"
+hash = "76957f997f78a801b7ea1fd3496e8899afdab1b6bf03356c19db1509831d8d44"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/donut_arch.json"
+hash = "ccb99792318498b190ee91ee635564533c68d3409e9ab212724dac553c916356"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/ferrocave.json"
+hash = "5875ccab5ac4b8f4f2b310b77eb7a07a1a9ce609377cc5c810605324ce31dbfd"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/forlorn_bridge.json"
+hash = "af47115266b4378efafd496c28743499cc23bc99e889e96238d371f02041c941"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/forlorn_canyon.json"
+hash = "abf16a1cfa597aa1f76f32316fae290f3335c58770c8d0b0e44bd1046f55f148"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/ocean_trench.json"
+hash = "081442aa6bdede5bd9567126d5cde284ee59ad42eacd469089b129e4472cc3d4"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/volcano.json"
+hash = "295ba097b4ce2ae55fae489b41bf4f5d67f2ff59387401a57c054125afc351c9"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/abyssal_ruins.json"
+hash = "437b8767a8ddb681ea4eaba6da2b39462d8a766f2bfb7d1af25ded1693fdeff7"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/dino_bowl.json"
+hash = "14d47dbab3912156febea9f7385273ff89112ff321e3152f0885bf220c3bdd3e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/ferrocave.json"
+hash = "5eef132c3469ad715b282e92284155bfff3f568c0a76fb3dd5e6d1b0972fd500"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/forlorn_canyon.json"
+hash = "2150ea7a0f327c21bb629d8573ba39087e20df4cb8811b5692a316f499ea8e24"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/volcano.json"
+hash = "72b869b8ba64c444b9038d77cf2a7f7aea700f997cd10725973116656873f3da"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/dimension/the_abyss.json"
+hash = "0b56ae0448b7a9c820023fcd91028e1fc19e82bab7e5e31145be14f7fa4eb949"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/dimension_type/the_abyss.json"
+hash = "7b7cd57e019e4066c636712a756be7b5d15e972b8f2bd57d459b0cb330010724"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/boost_mountain_lategame_ores.json"
+hash = "03c4f838af0fdd28599a3f7e4f086cdcfe70c2635bc23f02a34d162cd5833435"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/strip_island_lategame_ores.json"
+hash = "1eeb823803eb87bf79f44dccde3417571bcd043144ec885c7e8643eea96dc649"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/cold_north_biomes.json"
+hash = "1041b7f820569cf67de97509aac8a84d8ce39b7a2499bb6b25df1469aa1d995d"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/hot_south_biomes.json"
+hash = "a09595638dd07a8925740484a517ff43cc28a0146d83c9bf1633d0ca3b0650ea"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/island_biomes.json"
+hash = "0337839fda8c23f00cc325733a30a1eee1692691f998ecffcfd70c94d5070a6b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/mountain_rich_biomes.json"
+hash = "11b6dc62734c98a59e5790ccf847e2b2e495e5064a5bcf7a34e0d37e4ef1dada"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/biome/abyssal_depths.json"
+hash = "9068f8cf930e8d57611bfd2b683b042296a33f10d64baac7a2ad023cb8c8d741"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/biome/abyssal_hydrothermal_vents.json"
+hash = "13855005ab7dda6967ef507bab44a7430d7240282fd83a198e206839be3d98b7"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/biome/abyssal_trench_void.json"
+hash = "8e457adb06366111e1945697e62caa3d3f0ff1ee05ecf8a508d61d8af9866c9c"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/mountain_diamond_vein.json"
+hash = "ce5d7214ab68f6c0a84fa3a661252e794b8f2407aea164ac87c504b482f8e10d"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/mountain_gold_vein.json"
+hash = "0f51db94d9201f861d8a7ff793d560959bc50b240a79c923e620986aa8911212"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_basin_mask.json"
+hash = "515edd2df380db333bf058343d409cbc9075c91df809d336c1750007640a8999"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_fracture_d2.json"
+hash = "d800128c457c32aa64e193a1b46254c484a739406bbfb090864b626a698cc60c"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_sinkhole_mask.json"
+hash = "3c762c0b57f8d8d08ec21e0003be704f05aa47008bfee1370248a470dda06f78"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_trench_mask.json"
+hash = "0520849a1d9ae3cb53addcf49c63d7fd4dfec3ef33182d4986514a7c3830428c"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/beyond_border_flat_continents.json"
+hash = "ca9cf429c0702b459cc2adbbcf7cb2f463a0201b1b412309946cc7ad027536fe"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/caldera_relief.json"
+hash = "327176573461a8662ab66e73c53b470a47be2f9e0b9866204a6fecf90c098a55"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/chasm_terrain.json"
+hash = "db07052b0a86e28abc8d38a61c8eccb4b13fbda656c09dfdc9621fc44a91eee7"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/cinematic_relief.json"
+hash = "56f5290f66e57ca0fd3c2787990751ab16f2ac8ab75603d6e4d1a05c86ad9309"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/coord_x.json"
+hash = "61e913cab884725f2e768d9f04be50cb1f943d0ac64e178693a75f8bdf204ac7"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/coord_z.json"
+hash = "135c98ad21f341fcf0f7870400704854f060f42277f0af2dda0f8dc6822322ee"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/island_envelope.json"
+hash = "bc4d8b640850b0806ec9281838caa6445aad9a5ebe9da563f4fed7a409097382"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/radius_sq.json"
+hash = "2a636813ccea7376bb16235a7f8e45ddcc81bb991447980c1671c5f69b928c7d"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/tectonic_base_final_density.json"
+hash = "8b816b8bd568ed79dc3aef72e6a8381ed85df77b1d7d0d36b2a08efaa4bd1a1f"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/tectonic_surface_terrain.json"
+hash = "62f89a30094a22d114d1e124e2df70dc6639caa07fbccec13d9edf086a59923f"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/trench_u.json"
+hash = "8258305cf70682999d79afe9d0c75440919e4f9947efb1f14b0c1d11362ad019"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/trench_v.json"
+hash = "9023a4fe51e10061543ece9a5aea09cd05b9863a0dcc6d9ac182c8a9defa23b6"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/volcano_island_mask.json"
+hash = "c2e707f854143e7293a7c1cff3ec33e789e3eb3c07af1e5879a56a2d5dffb6f6"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/warped_radius_sq.json"
+hash = "2223e4b3d8aa3833f35293963b20b6a917e45caf856df310374e4458adc8c64f"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/abyss_spires.json"
+hash = "0f2b34178c618ebb857bb7c7b8bf0f856284a9266861110ec5c1ddc5a652d34a"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/abyss_trench.json"
+hash = "b07459b0a34c422e191a131d3edce9ca2490271b8047b3269243d40e94ff7d46"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/big_islands.json"
+hash = "e665a40bc8f5d319288d66008e9916642bf5ccc67cca30b44c98e13c3d88a0b4"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/chasm_maze_a.json"
+hash = "55faff2bacf58f6fbf85292a16186b9c81ffc2797e48c58d641772252edb1f50"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/chasm_maze_b.json"
+hash = "55faff2bacf58f6fbf85292a16186b9c81ffc2797e48c58d641772252edb1f50"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/chasm_rugged.json"
+hash = "0d57fccf3f1978516917980645d75152b93698fbc93f1a5e4d8c778c94693207"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/climate_warp.json"
+hash = "1565a5e44867d588f2636c4b35987306043e899e39397751e8a6957431cc03fa"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/med_islands.json"
+hash = "8baa5655f98bb65fde2e0cf5cb8dce461a900cd718bb9d0d6d53a926fda430d4"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/ring_fjord.json"
+hash = "919ee8b6c23e197bf2f0ad4e58fae0b1c96295ce6962c252bd6814760a05e50b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/ring_warp_x.json"
+hash = "15fe2e2e610d91e05ad0a2bb313dca2c38983ec6a6802a98157e563f14e6865e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/ring_warp_z.json"
+hash = "15fe2e2e610d91e05ad0a2bb313dca2c38983ec6a6802a98157e563f14e6865e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/small_islands.json"
+hash = "f00ec3ad57885434050fd34e01c28f8ba3565fee331c29236f975a797cce096a"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise_settings/the_abyss.json"
+hash = "63f6c831220a7bc9a98cdbc4c130db5138a087e9c29ead10f8388178d6a11bb9"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_black_vents.json"
+hash = "08b00f327209e83c7b9845ec867989e7bb9a977909130da1412a85e4fd65ab8d"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_dusk_anemone.json"
+hash = "1ab04b80cd5d385f83825d3263cfff45c3794a8705b3518659be5763b3eeb5d2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_midnight_anemone.json"
+hash = "ab7cb12ef756df17d4abda11d8ed396171dfb8324ade2d7f32545502620f5e49"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_sponges.json"
+hash = "80193ac1a49e21284d74e4c67d7f7169b2eafda3107e03739e618227bf19a47e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_tube_worms.json"
+hash = "45adf9a851303e09c3ea6fab3fcf7e93bea4f6e2aadc1567c0e7e32f4e27f890"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_twilight_anemone.json"
+hash = "f22f88e3e3132b3f5a524083b6781aa3503fefb9613f4149ee97fe6b2617c0ba"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_whalefalls.json"
+hash = "82be6a703163aea1b18b8ab3ef3cccd79d7f4ec7e9b1802253456252bd87211c"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_diamond_vein.json"
+hash = "91a28f7929fd0eaacce76a9ff83c32e9c3b7be25129a7928fc18ffdb826364d3"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_gold_vein.json"
+hash = "adffbec193c25b35969ef5789ff0d64e7279e85364d7f39989fde663aef46142"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json"
+hash = "ab6c89785212c2be7c385c81dbca4d212001e9b7a3bbaef2ba32039d95a33c7d"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/ancient_factory_biomes.json"
+hash = "b1a01fc87d26561734bf9dd025084e196325b85b6962b64ee735cbf269124493"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/cursed_pyramid_biomes.json"
+hash = "58cda126cc2b7912902a8a938bb2fd279de800f6f0ffcf0b71b9ece7f8cf8312"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/frosted_prison_biomes.json"
+hash = "b1a01fc87d26561734bf9dd025084e196325b85b6962b64ee735cbf269124493"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/sunken_city_biomes.json"
+hash = "4d98276bf858d9fa4d6e6e2ae85a8022aa476854a24b35830f72b7ef48c8772e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/required_sunken_city_surrounding.json"
+hash = "0f0ff5424d6d23e09f6396c63d1aaf11f40cc3b2cbb33b5d753e76d4ff7b8ec8"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/worldgen/structure/sunken_city.json"
+hash = "77874dd8b8cf5bc84f2c833915488b1fde663b0b49351c547b9e278c12664010"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/createdieselgenerators/tags/worldgen/biome/deny_oil_biomes.json"
+hash = "ffc5fc4f9360d36bb63ed189fe345db2eaad10b1944c2b8331653d9249d8eda2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/createdieselgenerators/tags/worldgen/biome/oil_biomes.json"
+hash = "b546de26d12d23e8cc5512d94d6f48e230a064e9963636beb5b984607ff6e7d0"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/lootr/tags/block/convert/blacklist.json"
+hash = "cdede83fa69443732e83f746e12174b77b1d4237e9877077533f07415a669854"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/lootr/tags/block/convert/gravels.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/lootr/tags/block/convert/sands.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/lootr/tags/block_entity_type/convert/blacklist.json"
+hash = "7eba7bcfc66f10fccb73bd1b82719c5d59182c2bd273f34baeb8d471c1740551"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/dimension/overworld.json"
+hash = "827db60bdee7ad97e54ab398543dc036480c0ee1874b70ae202b2582d9a1efa7"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/tags/enchantment/in_enchanting_table.json"
+hash = "418333bc651a8722d6fe8d10490772469e7b480c0c8d7aab3f3e0e99e33114e6"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/tags/item/enchantable/armor.json"
+hash = "f0c2f0644dd9dae579f3b9d5598521d7d98a7f460ed3a1c4d9fa21ca8e732576"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/continents.json"
+hash = "8f958ea081877cf2c4d856b0392b6638cae52add8611b0da13e458c076207fed"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/erosion.json"
+hash = "f2a47cfdc808da1fca0de11304dc4290235bd74ef0cd11ff281e6a5a90521c8f"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/continents.json"
+hash = "32b02bbb59a15a355dc351dcfbea1b8aa2d4c6c11f0677cc1681d4719ae2431f"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/depth.json"
+hash = "a7d2a847937ee5be0d3faa91957bbfcd436ec0e48ea5f54da8f8841b8f96a171"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/erosion.json"
+hash = "01f5d1aba440f85de0ca1400252b70a8e16f3b0d643093c7ee031b243873379f"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/final_density.json"
+hash = "2032bb517f2a76338abd6698607d790737f989ed3545dbe88415813cf0e73ef2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/fluid_level_floodedness.json"
+hash = "c08a63644d9e5d3d7994ca220afa61d835cd5414d49ec3df7f326ebfc3caa96e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/lava.json"
+hash = "690ade0bd75b994555dadbb99f60d00856a839bed79b30838807c376a9d20017"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/ridges.json"
+hash = "4c43cfec8bf4527116d9bfa9ea948663fa10adeb6ce7a93528190e4965ee1017"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/ridges.json"
+hash = "3af55c9034abce2c6745889e603b4e8b92380f3a89228f0caaae0566f28d417d"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/temperature.json"
+hash = "f29f04a8f5921634cd711db11f40fc4f3442c8706ab18107b9521b0288ad0d88"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/vegetation.json"
+hash = "b03b31b143b9dcd4e60dc404e110ac30a1cfe23f5ad1c040b33204d8c47e8002"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/world_preset/flat.json"
+hash = "84e4e62ba89ba73b6bed53e8510c6f8cc4517bbc728663a6cf309d227e1ebfa2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/biome_parameter/erosion.json"
+hash = "f8eb6d2e02bdff57f5c963fb727444ed735e8898d0961d4eab420f8133951975"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/biome_parameter/ridges.json"
+hash = "4f5b6c4d298e67153a73afb02e6f63bda219427f4cb9a636c684fa56be32cc53"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/island_selector.json"
+hash = "f0169f9075608f9f747f7fca0ca2b95d1160e968c45e6e3fdf1c6a5dbc13676e"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/continent/erosion.json"
+hash = "abfe640e7968eb0c55be5378813633851462b9b3f0398650daaa11cd550b3e43"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/continent/ridges.json"
+hash = "4f5b6c4d298e67153a73afb02e6f63bda219427f4cb9a636c684fa56be32cc53"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/full_continents.json"
+hash = "6a45e292268388c6f243b327779ec42c625474af15d53b6de1fc164ac10740dd"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/raw_continents.json"
+hash = "6a45e292268388c6f243b327779ec42c625474af15d53b6de1fc164ac10740dd"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/terrain_spline/factor/continents.json"
+hash = "2367cbca7a2dc17a11d05690b7d908cfdbf418c6f9b3650b96287de5c0186259"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/terrain_spline/offset/continents.json"
+hash = "44018fd696982fd14fed38027833a57dfdffe1743472f06bf26bcb95b533f375"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/terrain_spline/offset/final.json"
+hash = "33a196adf9a4f1d20226f968b49fa29f6d73ec8293933b671de7eda0660ef6dd"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/underground_river/parameters.json"
+hash = "c2441ac9ee162bd4cbdbd80112ddf0d9ebada989b455f4919ed5f608d8d88b75"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/underground_river/spline/erosion.json"
+hash = "bd8720d488d711a66353323f7385deac333faad15babdac8a9a7dbe8b184fab0"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/terralith/worldgen/density_function/overworld/extra_terrain_base.json"
+hash = "f26e881df498f51b40e7be477c9ae72e3c115d3325559f6e93e6a9302b777247"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/terralith/worldgen/density_function/overworld/extra_terrain_sum.json"
+hash = "f26e881df498f51b40e7be477c9ae72e3c115d3325559f6e93e6a9302b777247"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/terralith/worldgen/density_function/overworld/spike/total.json"
+hash = "f26e881df498f51b40e7be477c9ae72e3c115d3325559f6e93e6a9302b777247"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/pack.mcmeta"
+hash = "231d7c7ea85fefdfe8f26e43ba49dceda53fcbbd199dc328b95aaf30639a9343"
+
+[[files]]
+file = "config/openpartiesandclaims-server.toml"
+hash = "9570ba34e73fbb59e357b5adb756e116686621ccaceae435358195883e6c6b3f"
+
+[[files]]
+file = "config/particle_core_config.toml"
+hash = "a9c009893876649518076494ef74fc7b82bd21bce7594afd520a15f9ab86f92b"
+
+[[files]]
+file = "config/particle_core_disabled_optimizations_v2.json"
+hash = "f15f984c748247983a8bbbe4edd23750c2720c0c182906c9849bcb34592d00fe"
+
+[[files]]
+file = "config/progressivestages/progressivestages.toml"
+hash = "827269301489f45cf67881a40edebd396a18386281b46768cc138290b2bdf676"
+
+[[files]]
+file = "config/progressivestages/stages/stage_1/rules.toml"
+hash = "094f44ef6468571bda0e814ba539df1e03c7fe7125978c611874c2f25487bf3b"
+
+[[files]]
+file = "config/progressivestages/stages/stage_1/stage.toml"
+hash = "cac8f16aa0864958ee46767df2b10a4448c7b948484b20b83904bf27a4d429aa"
+
+[[files]]
+file = "config/progressivestages/stages/stage_10/rules.toml"
+hash = "ef2d4fe28637bf6fd701aebc635b46303d868c6ee94e098a4e4cbd0413672df4"
+
+[[files]]
+file = "config/progressivestages/stages/stage_10/stage.toml"
+hash = "f395530a812609ac70a93a0cff307097dbd2d4319f7caf3121ec0d37512a6cb5"
+
+[[files]]
+file = "config/progressivestages/stages/stage_11/rules.toml"
+hash = "e78af8e6d1d55e22e5166944636881f9404aede20cde8a713e91fb1f2baa003f"
+
+[[files]]
+file = "config/progressivestages/stages/stage_11/stage.toml"
+hash = "ee032fb75fff0460bd6c3ef9816fd02dd91c771cbb5f0f1be2a4cbdc9c727150"
+
+[[files]]
+file = "config/progressivestages/stages/stage_12/rules.toml"
+hash = "069938026b7886d32a49cafe55b58513b40e2706d61f9e218667d8cc2b3351f3"
+
+[[files]]
+file = "config/progressivestages/stages/stage_12/stage.toml"
+hash = "c7eb4a39846ed3016e9db74a43311876d5dd2ce152abd17940679e124c35d23c"
+
+[[files]]
+file = "config/progressivestages/stages/stage_2/rules.toml"
+hash = "a1d17b7c3fa6dea1568d14f099e1d95674a97c2d40d53902b8fd9592a2291825"
+
+[[files]]
+file = "config/progressivestages/stages/stage_2/stage.toml"
+hash = "32a190af9e51ee500a7e1f6c52fb34e34292c2a47dbf84331ae4f9afee1f75d8"
+
+[[files]]
+file = "config/progressivestages/stages/stage_3/rules.toml"
+hash = "3e970e7c0e52b3d69767497fb0f6084a16ed11fa691f5a8580c217483e36cdd5"
+
+[[files]]
+file = "config/progressivestages/stages/stage_3/stage.toml"
+hash = "082f96d645cb7014c87d049c9f962419f710df89fe4be7209864241ff05c246a"
+
+[[files]]
+file = "config/progressivestages/stages/stage_4/rules.toml"
+hash = "9b6ea56de5143724604894a976533172da74f37a4158e866f97e37ed6aa494c0"
+
+[[files]]
+file = "config/progressivestages/stages/stage_4/stage.toml"
+hash = "73cf3a846130632a181a193bfbdbfabfa35eeba6efdaa926d74dc5a593dce8b5"
+
+[[files]]
+file = "config/progressivestages/stages/stage_5/rules.toml"
+hash = "0b59c9e7e11664625ceda70e4cb0ab2567fa38c741f59383ed055bc50b379003"
+
+[[files]]
+file = "config/progressivestages/stages/stage_5/stage.toml"
+hash = "64a5e1f729a120c1fc68f68e61262fa9f1d3c998e149dc283527382661544e64"
+
+[[files]]
+file = "config/progressivestages/stages/stage_6/rules.toml"
+hash = "1c4d54fcac42c27a1b9d5fdc0893787d02306fa2ea58095111db73dedb77f93e"
+
+[[files]]
+file = "config/progressivestages/stages/stage_6/stage.toml"
+hash = "ea84223e1c7dbfa6a72ff923522b24768cf9a9d5d94f1834afad2819ce19bf3e"
+
+[[files]]
+file = "config/progressivestages/stages/stage_7/rules.toml"
+hash = "fd6a41dab61a47ff8a35633509b3a012325862d01c3aecec6053e0c6c74a783d"
+
+[[files]]
+file = "config/progressivestages/stages/stage_7/stage.toml"
+hash = "a56b5b2641d0a9e7333b1ed8d5398f7861a6115b5ae2a59b206ab27b4851f961"
+
+[[files]]
+file = "config/progressivestages/stages/stage_8/rules.toml"
+hash = "65f83e7de4643465134cca05ba001f03d30bb8c613b1fadb005b6d8954213715"
+
+[[files]]
+file = "config/progressivestages/stages/stage_8/stage.toml"
+hash = "32df7bf83026d819ca692c327c22ba96918ba0bf4decf69547c7506d30fc7511"
+
+[[files]]
+file = "config/progressivestages/stages/stage_9/rules.toml"
+hash = "0be139ab60363f9f1c1e39434366cb56f5d527f4b80809cfd0d68013d930224d"
+
+[[files]]
+file = "config/progressivestages/stages/stage_9/stage.toml"
+hash = "e49dc12b1647848d956ac97e0144375e19a3b2f5d830f38daf8cc9b7423abe69"
+
+[[files]]
+file = "config/rks_airdrops.json"
+hash = "3455e0bbfc8ca052ed484a7262e075b7ae3341d2c063d71ff9fa92c2070ae318"
+
+[[files]]
+file = "config/seedgen.json"
+hash = "846f0c57c6064831b93f7b372e2ad1dda39144fc40668b5491ebf3b2e8244144"
+
+[[files]]
+file = "config/sparsestructures.json5"
+hash = "14bd3fd52b62e0cdbfcc55ab8e804ce740b648b7d9ca710699b791f59789de39"
+
+[[files]]
+file = "config/streamsreflowing-client.properties"
+hash = "067798a0a1e25f82efc153d6037a695223371d7c98f2e613256608e97fac9a14"
+
+[[files]]
+file = "config/streamsreflowing.properties"
+hash = "ad00798480955f785ece1dbcb3894b58f828112e3c14678c5ce8f3179945a301"
+
+[[files]]
+file = "config/subtle_effects/environment.toml"
+hash = "e9d7bd41504ccd6c015f840c0171da78bc5aecd952d2e720277c105db76a0b1d"
+
+[[files]]
+file = "config/tacz_turrets-common.toml"
+hash = "7ae8fd14fddf8c8c06f904ed2586552fd20fab972795a10539721cefcddb8dc4"
+
+[[files]]
+file = "config/tacz_turrets-server.toml"
+hash = "df46a5a3e2fa49c9a5041f8bbce120734fafa714aefc6b258de31dd6968e1464"
+
+[[files]]
+file = "config/tectonic.json"
+hash = "257978b02afcee8da841a3c44ee04fbc268207a126f30309277a8e645684fa77"
+
+[[files]]
+file = "defaultconfigs/create_submarine-server.toml"
+hash = "55657c6e3dd0742f58f6fb642c1e553b0498ace3bd5a8610e39208000b61bcfd"
+
+[[files]]
+file = "defaultconfigs/createdieselgenerators-server.toml"
+hash = "f52c773f20e7102aa0016a704fb09feebdec3270671b05445146fa13ddf56dad"
+
+[[files]]
+file = "defaultconfigs/openpartiesandclaims-default-player-config.toml"
+hash = "604b3dcea4f9493a5d0c46cb27c1e10d66d5969b53c0f776e5c75e8120171ce9"
+
+[[files]]
+file = "defaultconfigs/tacz_turrets-server.toml"
+hash = "df46a5a3e2fa49c9a5041f8bbce120734fafa714aefc6b258de31dd6968e1464"
+
+[[files]]
+file = "kubejs/server_scripts/00_ia_core.js"
+hash = "9d9ee1f460c3f74e22d587855c11f39fd09ce842c54af44d555585c131504f0f"
+
+[[files]]
+file = "kubejs/server_scripts/01_ia_difficulty_progression.js"
+hash = "de83767b6e6de8e835cb3d0bb91f72d1adf4b3811087d321fb6ac057ca8e46ee"
+
+[[files]]
+file = "kubejs/server_scripts/01b_ia_spawn_control.js"
+hash = "ce6e824dc4dbe59d71577ee8dee4731c8bd2b956e11547f851b7ef4499429f1c"
+
+[[files]]
+file = "kubejs/server_scripts/01c_ia_zombie_gear.js"
+hash = "bea2ee580bd0fc5ae2a116b5e2ff6bb6d9e4e02cc95c6341b8f7bc9f547fccd7"
+
+[[files]]
+file = "kubejs/server_scripts/02_ia_loot_system.js"
+hash = "714975ef5124bac8be52bfdaab5b4851a77e4210c0bc854780b41e7de616a22a"
+
+[[files]]
+file = "kubejs/server_scripts/03_ia_encounters.js"
+hash = "ac26e42df9c7b4e147ea2b2992fe6d7fa3da2e5135b6b3d8d45640cfda6d3ea1"
+
+[[files]]
+file = "kubejs/server_scripts/04_ia_siege_fort.js"
+hash = "d685078999b6576855dacf0d900ffb2c4d8b6dada507e0bd92345732293b2fbb"
+
+[[files]]
+file = "kubejs/server_scripts/04b_ia_fort_menu.js"
+hash = "964b6198252f1e7dcdec363803e3158db97875e8b4d918ff802df141d1ab9555"
+
+[[files]]
+file = "kubejs/server_scripts/04c_ia_siege_breach_ice.js"
+hash = "3e9efdb1f38a414e717ed1479f7a11faea8d660ed321214c10b8a7537a910f7c"
+
+[[files]]
+file = "kubejs/server_scripts/05_ia_airdrops.js"
+hash = "850b23ff0dfbb0831e38c0120a60f17a50dcbda125fe99ec3e012040f900a02f"
+
+[[files]]
+file = "kubejs/server_scripts/06_ia_wandering_raids.js"
+hash = "86021aebe86822fdd6f287efea63a69855cca533f770e10bfba43b7dbd2d22ab"
+
+[[files]]
+file = "kubejs/server_scripts/07_ia_skill_synergies.js"
+hash = "6cead6b03eed769198ebe68cede6b385cd09d1de14e7d2b797c00792fca4f69a"
+
+[[files]]
+file = "kubejs/server_scripts/08_ia_commands.js"
+hash = "d3e95b48b6b00bf854545586db464c88bae44c6d23440ec7d3aa24fd4b4aa958"
+
+[[files]]
+file = "kubejs/server_scripts/anti_exploits.js"
+hash = "46e744ce6584bbbda8cd34201c4ce96e0d547d401c0638fe54a1c3fb3f7a6a41"
+
+[[files]]
+file = "kubejs/server_scripts/aquatic_mob_cap.js"
+hash = "1900d16544386decf37bc464278b129dde891411adac1c4b93714d3a22eebf4f"
+
+[[files]]
+file = "kubejs/startup_scripts/ia_items.js"
+hash = "b855da1e5f8b82626de4ad5041a3c7a767db6f809a3e0ba76d188c5b125e3f27"
+
+[[files]]
+file = "mods/advancement-plaques.pw.toml"
+hash = "2b02594380f31aa857c89d296afb53bec67621b491956be09a54ab6845552e2a"
+metafile = true
+
+[[files]]
+file = "mods/aeroclaims.pw.toml"
+hash = "78137effbcf3f8d93f64aa10f365a225b8439c0a0f49ea61cd99d4d6836aaeb1"
+metafile = true
+
+[[files]]
+file = "mods/aeronautics-display-link-fix.pw.toml"
+hash = "6fe789b947efd8c7bb6e3f9351dfc59afdc9bf1e0184949d040aec59b9322df1"
+metafile = true
+
+[[files]]
+file = "mods/aeronautics-hot-air-fix.pw.toml"
+hash = "55c8aefec97caf982304d74c1e7b5e0bc45b34da5be45afe9a1c9e23cfd144b3"
+metafile = true
+
+[[files]]
+file = "mods/alexs-caves-unofficial-port.pw.toml"
+hash = "e3ea6c1ae49cfdb68008b673687d013a8b75d53fc2cc66ba2d1677dc51b929b0"
+metafile = true
+
+[[files]]
+file = "mods/almanac.pw.toml"
+hash = "48dc30b2906d2a2523443d47395d4d222390297fafbc24e3d2658479e0b4b0a5"
+metafile = true
+
+[[files]]
+file = "mods/alternate-current.pw.toml"
+hash = "82a03261a6006cda13232610752623abf41552203e26309f4e899de8ad87ace4"
+metafile = true
+
+[[files]]
+file = "mods/ambientsounds.pw.toml"
+hash = "1801f6f6bf0bd7eaf33544c0ad137f9162aa35239a030efe29a899f5c28bddfa"
+metafile = true
+
+[[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "8f5f05a72596ecc0dd11be483785c8a521e987dc2fe6d2fef212c2a382a0c779"
+metafile = true
+
+[[files]]
+file = "mods/apothic-enchanting.pw.toml"
+hash = "0d3ca07f510b7674932be8e109f394ab23aa4cd1aee04020ea0d509a0d1dd619"
+metafile = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "716d930feff599bf9ce732e05979fbae8025dc8a3c13ccf4f1cb207a70883bc6"
+metafile = true
+
+[[files]]
+file = "mods/archipelago_caves_fix-1.0.0.jar"
+hash = "f1937923a64ebcd935c2463547da82dc3d39e86478a40eb95a6c4839a1804033"
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "9412ae80a3b8633c4b8507402610c4d8ad3e27809a27a9a76263d16fa7347b2e"
+metafile = true
+
+[[files]]
+file = "mods/attributes.pw.toml"
+hash = "acebd1b64e0dd1a2dbd112629cc6df124d11ea902a1bf9bfa7ee4a7f864428f2"
+metafile = true
+
+[[files]]
+file = "mods/bad-mobs.pw.toml"
+hash = "c8a08191201ee2d3261b8493d308502068a6f3f0d92cc92f370389a3371c0a9a"
+metafile = true
+
+[[files]]
+file = "mods/badoptimizations.pw.toml"
+hash = "039e611740e4495025891315da7e89779e5aee9243591a6b06e2c02b36075abf"
+metafile = true
+
+[[files]]
+file = "mods/baguettelib.pw.toml"
+hash = "ad964c7bc216dc509aba7cc617456a340e7746565e79d0cd4fab8a4d31ec95ed"
+metafile = true
+
+[[files]]
+file = "mods/better-advanced-tooltips.pw.toml"
+hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
+metafile = true
+
+[[files]]
+file = "mods/better-combat.pw.toml"
+hash = "438170e7e704a1b8ed67bf0521dc5d77cdeeaabf6f729dba9f8dfdad75330acf"
+metafile = true
+
+[[files]]
+file = "mods/blur-plus.pw.toml"
+hash = "a73d8679c4bfd8fcb09b3c1397ee437fe22486db2a5819fad0a5a09fb281d952"
+metafile = true
+
+[[files]]
+file = "mods/bookshelf-lib.pw.toml"
+hash = "68d6016fa3707c434b3aca5db041c7518c70feb53d0183faa2502cc6efd4c827"
+metafile = true
+
+[[files]]
+file = "mods/borderline.pw.toml"
+hash = "6f1496405421d26761e0ad58744bce3b7892e64f3db55bf2a38997c8ce5eb8ca"
+metafile = true
+
+[[files]]
+file = "mods/borninchaos.pw.toml"
+hash = "a2c8cf1a4fc5faed55ca1f8d04f7abaa1c8282b9bcd70e1b3e607181923f48d9"
+metafile = true
+
+[[files]]
+file = "mods/brewin-and-chewin.pw.toml"
+hash = "22d9510588b081cf9905f6549d24bc11012aa8d9c7d38a8619ab9db5ccb7b9a8"
+metafile = true
+
+[[files]]
+file = "mods/c2me-neoforge.pw.toml"
+hash = "97c1ad521ac48aaf6c07a54339dc94ba400df670ec5d98f3d81d14bd728586e4"
+metafile = true
+
+[[files]]
+file = "mods/cave-dust-rethinking.pw.toml"
+hash = "5376aa1d5929ccf5b5e3a0574291cb89009997e5ef0da9b48863f86b20642c7a"
+metafile = true
+
+[[files]]
+file = "mods/cbc-neo-warfare.pw.toml"
+hash = "372291300bbf4e4a0589d5c6bc9b075d28b70d5bf247d1b64ab6f520b68e3e7b"
+metafile = true
+
+[[files]]
+file = "mods/celestech.pw.toml"
+hash = "d07eef2a2b800605e0cb5d3308ab73fe36ed7b020c5e2b8d14ed98d418c8dca8"
+metafile = true
+
+[[files]]
+file = "mods/chat-heads.pw.toml"
+hash = "80455b28c3010ad153ccabc2998cb445b9854b26b386628243a9c8160b8d7e8e"
+metafile = true
+
+[[files]]
+file = "mods/chatanimation.pw.toml"
+hash = "fcfacd2acbc4c9d3e62406ff7d212412324dd7767a0fd2ff4f58c91ac51c8850"
+metafile = true
+
+[[files]]
+file = "mods/chunky.pw.toml"
+hash = "68cc51e721e993a8b7a2cbaf45369933b22b07a9c82327ab14757ee10684aa81"
+metafile = true
+
+[[files]]
+file = "mods/citadel-1.21.1-port.pw.toml"
+hash = "80d7af83c244304212b8d95ab2e3525b3eeae02f31e41474c2cdec2f4d370723"
+metafile = true
+
+[[files]]
+file = "mods/clientsort.pw.toml"
+hash = "bc8f73d505924c9e0f05da43e0a232532b845287b26aa27abde2410971b0e278"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "9ee624f820caf21d82e85b82e14834285db3191aa718c5eddb8df1e07f405b04"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "2acaff560bbda5741538528a2967355ec86a8f7564adba0b2316989c66892374"
+metafile = true
+
+[[files]]
+file = "mods/cold-sweat-altitude.pw.toml"
+hash = "442d49a3425af8292b413cd90c86c7cfb3c8b8f071ff063de9109f7de7268cfa"
+metafile = true
+
+[[files]]
+file = "mods/cold-sweat.pw.toml"
+hash = "9e1ebf962e6178fc60a416fd43d8b8dc5368fecf0127d93c73346fd73d0919a7"
+metafile = true
+
+[[files]]
+file = "mods/colorwheel-patcher.pw.toml"
+hash = "caab0399294fca902849b8eb653f56840bc107d5dbd0b0cbaab3d60ca4cc01f9"
+metafile = true
+
+[[files]]
+file = "mods/colorwheel.pw.toml"
+hash = "c7f9286eabbfd298a73a92dc91031a27a8551a7cda8656f2173a4ba8cc0ac1a2"
+metafile = true
+
+[[files]]
+file = "mods/configurable.pw.toml"
+hash = "c78a54a2b4bba4671d15f6d248a7a87d16c0d68bdfa553915b1f154186b3e952"
+metafile = true
+
+[[files]]
+file = "mods/construction-sticks.pw.toml"
+hash = "bbaa507f7bf75d33bf14b6bbfd62a58590ff47eef12060b635d87635d9f8cec4"
+metafile = true
+
+[[files]]
+file = "mods/controlling.pw.toml"
+hash = "457183ffa57dbc41080df031a87117e511b6d5fa5c488bf21bbd2c02cb0c919b"
+metafile = true
+
+[[files]]
+file = "mods/copycats.pw.toml"
+hash = "af68f400faa4564bfaa16509dedcb2dbafb8c3a0154d6e4e0b1443bcb4c6d536"
+metafile = true
+
+[[files]]
+file = "mods/corpse-x-curios-api-compat.pw.toml"
+hash = "1037ac6a92d34495262aaae74054f8530cd953beaef6b36738ff19b3cca08c38"
+metafile = true
+
+[[files]]
+file = "mods/corpse.pw.toml"
+hash = "50f0fe22bec82ed6336a259931394271a1ebb71bb77e682ee233d96134305ccd"
+metafile = true
+
+[[files]]
+file = "mods/cosmetic-armor-reworked.pw.toml"
+hash = "b65ee01fec17228645121952de6dec75053b0b4c59a8c8036d6fa7829819f3f9"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-constraint-fix.pw.toml"
+hash = "608390b7be33f4dc517880c54c98abd6c382a176359c9936438803590863a5b3"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-transmission-linkage.pw.toml"
+hash = "0444cab2b465f9a1ed5fff83edfe5453efe75a0b1257492e10302465897b3a93"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics.pw.toml"
+hash = "19005d189b90d95b5b981784480f1a39bf24022535f71b9afd7175e17216a038"
+metafile = true
+
+[[files]]
+file = "mods/create-big-cannons-advanced-technologies.pw.toml"
+hash = "2de7339944ca4d988001c6cf30e9bf793cce8e18b6519fa3209afa8fb6ee3f94"
+metafile = true
+
+[[files]]
+file = "mods/create-big-cannons.pw.toml"
+hash = "a0e9ff95570cd9af3374ca8b44aa095447baf94e565f46ae99819d52a9b48dc1"
+metafile = true
+
+[[files]]
+file = "mods/create-bugfix-clipboard-patch.pw.toml"
+hash = "3e72e7ef47d3a2b281c5e255e07088958ed2b7b9e0a17b12acc83f43d20b4637"
+metafile = true
+
+[[files]]
+file = "mods/create-catalyst.pw.toml"
+hash = "20c31bb56946f30462c8f2010ad9ea97e6ca95803051e3cf800828bc396202e2"
+metafile = true
+
+[[files]]
+file = "mods/create-cobblestone.pw.toml"
+hash = "265c47a67d9e22610bcad5418fcdf0d08fc0f051822d8a744947c97fe451ea53"
+metafile = true
+
+[[files]]
+file = "mods/create-connected.pw.toml"
+hash = "9a8d8543f796a15a67f2e03acb9395cda6eadfe6d6a69a0e5cf479c60b3245ff"
+metafile = true
+
+[[files]]
+file = "mods/create-deco.pw.toml"
+hash = "67a405e6307f900d168deaa954a4309c3b44a6025e4efd7b8e774b6f9d3a69cd"
+metafile = true
+
+[[files]]
+file = "mods/create-deep-seas-lava-fix.pw.toml"
+hash = "cdee1d0e7cdd515fd5f9171ab4f553a127850d5a584685d125495712db0e94e9"
+metafile = true
+
+[[files]]
+file = "mods/create-deep-seas.pw.toml"
+hash = "e64dfee39791ca0193760cc862a58a1d563317788d6e556e8c2c76fa1dcb3aae"
+metafile = true
+
+[[files]]
+file = "mods/create-diesel-generators.pw.toml"
+hash = "c9a4c5929341af6f88616f13151b3efdc44eb868db7d9c01ba5300ef96d9b8a3"
+metafile = true
+
+[[files]]
+file = "mods/create-dreams-and-desires.pw.toml"
+hash = "c308b557b01b6e6cc25ee8d6a1a7c78bca2b71be3ae645e40d10cf25259fabcd"
+metafile = true
+
+[[files]]
+file = "mods/create-dreams-desires-fixed-bore-blocks.pw.toml"
+hash = "ec440dec7cbf36fd551cb84a585edac4941c5453ca24f46d58088ea247c54664"
+metafile = true
+
+[[files]]
+file = "mods/create-dup-fix.pw.toml"
+hash = "518c575e25233c2fa577470152e89fdd7fdec3d642355ccd48cc9ab8d03a9015"
+metafile = true
+
+[[files]]
+file = "mods/create-flight-control.pw.toml"
+hash = "ee0169c5308cad4f1dcc425f5c0980b86a3c6752d7b05bc9ad571b747c3438ad"
+metafile = true
+
+[[files]]
+file = "mods/create-lightworks.pw.toml"
+hash = "bb1d1f6cf256d9e7b3feca23e57f12c0a4352a07cbb7b3db14f6b269f242c8c5"
+metafile = true
+
+[[files]]
+file = "mods/create-more-parallel-pipes.pw.toml"
+hash = "fe642f391d1da67b5308987fb8ed3f4e1914d92bb181d8c05c6f5635e886b635"
+metafile = true
+
+[[files]]
+file = "mods/create-propulsion-simulated.pw.toml"
+hash = "b577c9af1b50462a1a6ac81c41dc31812df51fafeccfe7a60a8fedf5fe302fba"
+metafile = true
+
+[[files]]
+file = "mods/create-radars-mp-compatibility-patch.pw.toml"
+hash = "84842667015b9834da37fcd6198c2d1eef4549ceac1329a844fd046b995d3697"
+metafile = true
+
+[[files]]
+file = "mods/create-radars.pw.toml"
+hash = "6b4dec337714fc0a642b808627c7d67f183ed48c47229fa7381026d68b78607e"
+metafile = true
+
+[[files]]
+file = "mods/create-shuffle-filter.pw.toml"
+hash = "2d2083fc8d2149da8c43947c9577f69dcd0d05abbddf7347e33e7bca3ca94e64"
+metafile = true
+
+[[files]]
+file = "mods/create-tracks-plus.pw.toml"
+hash = "b5d7bf5c707e49e0ad5f266fc440ad6bdfeb86c2774e9b3574ea17c35d33082d"
+metafile = true
+
+[[files]]
+file = "mods/create-warnautics.pw.toml"
+hash = "134f02a1af52c0c1942956faddd80b1610b832d13b30da99773c5a2a1234a7f5"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "4b0ca63279620ec9ba4c63820a9d4f9ceea9b717227137ea19e5c420c820f858"
+metafile = true
+
+[[files]]
+file = "mods/create_collision_fix.pw.toml"
+hash = "3e2c2a1acfa7af2647e0e5f79a59047980987d39387856f559f32ebe8a7bcc74"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "e5052e0fcba9af1e3c6c0734829b441bc5a23012108bf203ca01825ca12ff6b1"
+metafile = true
+
+[[files]]
+file = "mods/createschematicchecker.pw.toml"
+hash = "2d67fafb3e6119b7c2a3b9c7ff81f2e4f0f9a1ccb55f4e3d5a33c5aa5cdc4aac"
+metafile = true
+
+[[files]]
+file = "mods/creativecore.pw.toml"
+hash = "067067f4e296b49aca18b107a2ef4a127b5624cd605614907d37392b035ca613"
+metafile = true
+
+[[files]]
+file = "mods/crush-depth.pw.toml"
+hash = "eb0ccac69c8dfee968f0a0da3b65df8fb1d275791de6a7b0078a179ddc7fd018"
+metafile = true
+
+[[files]]
+file = "mods/cupboard.pw.toml"
+hash = "ef48a95bf1f14a6139202eed363af829569a93c45842d18d6dec91cd5dd2b974"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "c2121765fa3c0ec67eb205911cddd28db3ab08ad1c5d55336a9fd7b4fa88b626"
+metafile = true
+
+[[files]]
+file = "mods/dashpanels.pw.toml"
+hash = "98a3e5e767d9c3bff9754c76082a40cce70745005a18c0f2f0e9dbe13345287e"
+metafile = true
+
+[[files]]
+file = "mods/dimensional-sable.pw.toml"
+hash = "d8a85c0db6134d8a7d2f8422663cfa10d95c076d95debd17135b59f6101f10f8"
+metafile = true
+
+[[files]]
+file = "mods/disable-villager-trades.pw.toml"
+hash = "d798bdedc499fe670f181218cb13b9d11043eaa8f6acff49a999023f28d355d5"
+metafile = true
+
+[[files]]
+file = "mods/distant-horizons-seedgen.pw.toml"
+hash = "b9788c7248ce8898cfdfc489cc994619dd545fdd9ee72fc5a610c638b579e354"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "0c20fea3407ed0db85b4b171f1820a24987f2659946fadd30bae044205041b09"
+metafile = true
+
+[[files]]
+file = "mods/drive-by-wire-sable.pw.toml"
+hash = "dfcf0ef42d5dc33213781ebd3bc2c5e0debd9bb6540006d9941a02906fb33601"
+metafile = true
+
+[[files]]
+file = "mods/durability-tooltip.pw.toml"
+hash = "91044869b5c597936f6841e23975c4a5082a6f7f7faf0d151a5b1a491d4ffc5f"
+metafile = true
+
+[[files]]
+file = "mods/easy-anvils.pw.toml"
+hash = "9f511e824978b45d8d90244e921dafcbb9bc01d1e4aced66afac71740ffa5ff6"
+metafile = true
+
+[[files]]
+file = "mods/eating-animation-forge.pw.toml"
+hash = "3485e57b49995ddf28c5df98f2e20021566bedf7f3234c5094f5905970bcb55b"
+metafile = true
+
+[[files]]
+file = "mods/emf-compat-better-combat.pw.toml"
+hash = "3aa90155cbddf61f7c45544aefe86142c9982bae77523ede74a212989f67cd71"
+metafile = true
+
+[[files]]
+file = "mods/emf-compat-core.pw.toml"
+hash = "02da0e08e5e62158b20f6c613562a273d5561d0e55340885049d4d09d701b94e"
+metafile = true
+
+[[files]]
+file = "mods/emi.pw.toml"
+hash = "8491436f99726aff4cd90644496679665f910b51822d9aac38401d0c70dfc61a"
+metafile = true
+
+[[files]]
+file = "mods/enchantment-descriptions.pw.toml"
+hash = "889b8b58391e2e6652dd4e8f2c24b3119026a02a30bb3b9de264890f747581cf"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-ai.pw.toml"
+hash = "c5fd08546861923fcf215cd16c3ee4f8168ea81c79e6ad91f1b2da0f29dcf8f9"
+metafile = true
+
+[[files]]
+file = "mods/entity-model-features.pw.toml"
+hash = "adcd983ec0c4db18922364042bc96ba9db4d2b69abdf2f46b069be775a09ee22"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
+metafile = true
+
+[[files]]
+file = "mods/entitytexturefeatures.pw.toml"
+hash = "d4d15ce3e1672fcab304cf971524023e3c099f86d67073921adffb6e2ac0d5d0"
+metafile = true
+
+[[files]]
+file = "mods/essential.pw.toml"
+hash = "d22716ce357af6e0685aadbfc4ecf78a97a7b922eb87fc8a8a9a48aa6408d2d2"
+metafile = true
+
+[[files]]
+file = "mods/farmers-delight.pw.toml"
+hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
+metafile = true
+
+[[files]]
+file = "mods/fastsuite.pw.toml"
+hash = "74bccd4c7648915909147d3eb80190b35eaa261a3383e257300b73354ef361eb"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/fracture-point.pw.toml"
+hash = "b45db17a22bdbaab0cecb4c59d5d9ff133eca0543ac2eb119b4ade8ca6da7033"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library-forge.pw.toml"
+hash = "1c653566b0cea97e9282c23458a28b7de879e5fd226f5bb3455502adabfc839d"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests-forge.pw.toml"
+hash = "4c973a826e4e866c3fb4d1813ebdf649526af21a332a83856ae4a2fd57362283"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams-forge.pw.toml"
+hash = "d1665d3000a0857df2d4ea5d3b3a6c5e2b0a60b0c83f8c0f30f05b5305b1878f"
+metafile = true
+
+[[files]]
+file = "mods/fusion-connected-textures.pw.toml"
+hash = "ed3ea4a28a0e9c706c4d69a9cec0211caa51883068a9df631c53176fc06a4096"
+metafile = true
+
+[[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "03e0f9ad9cc9d5376496eb72566890aa32cfbbaa94dedea6588dc6d841e94121"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
+metafile = true
+
+[[files]]
+file = "mods/geophilic.pw.toml"
+hash = "a25c9bea00a19293f8b2c5958dea71e60fbe6db7800693862c3e8f624750f4b6"
+metafile = true
+
+[[files]]
+file = "mods/gml.pw.toml"
+hash = "889db9e3f38acd68abdb5cc5f1b3cd752a279d9f58f23716513815a4bfd2072c"
+metafile = true
+
+[[files]]
+file = "mods/going-nuclear.pw.toml"
+hash = "ee7a7f2c37abfc81721db2bdc9ad6014460ee14b501b8afd1932c0ef9eed83d1"
+metafile = true
+
+[[files]]
+file = "mods/handcrafted.pw.toml"
+hash = "0004feab868f7b873c12db05aae0d0dac6c87b497490b48bb66480e7c8d0f340"
+metafile = true
+
+[[files]]
+file = "mods/hybrid-api.pw.toml"
+hash = "d9dcb694d5b425170563796de784801f1614d6be410df4ca68f64c239024c496"
+metafile = true
+
+[[files]]
+file = "mods/hybrid-aquatic.pw.toml"
+hash = "faa2f12af4407fed7f995833ac3093447a3ae8c47e83499734f0b104fff1c169"
+metafile = true
+
+[[files]]
+file = "mods/iceberg.pw.toml"
+hash = "019fea93516a470bbcad284dd0cbad6f4e2914d96221c86e3f87c12fe6321e10"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "4601b9be31b6e131dca8a148c974d015444bcac7c82fcb66fbd8751a67933a5d"
+metafile = true
+
+[[files]]
+file = "mods/immersive-healing.pw.toml"
+hash = "6e47739dfbff0810d894a00d4381c29f6e907e012b68669d27c856b8c2d85079"
+metafile = true
+
+[[files]]
+file = "mods/immersive-melodies.pw.toml"
+hash = "39cd237dbf3da57a49ca7fd0db1a5a4ed65179e8a1c242677059fcdc721fa3db"
+metafile = true
+
+[[files]]
+file = "mods/improved-mobs.pw.toml"
+hash = "ab0928c81d3f51116315f3733bc92fe44abc6dbf1e1ea5433de22e6b1692e37c"
+metafile = true
+
+[[files]]
+file = "mods/insanelib.pw.toml"
+hash = "63d89b0713245a37cddae401b89ce3518e1eea8f0e8a6b11c845d1d289b36619"
+metafile = true
+
+[[files]]
+file = "mods/iris.pw.toml"
+hash = "db1c1e6382878b78e994dba1b9026935f8d1c5ca685c89d2437858e0a0dcab58"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "4de3e4a1a49e332c1ad313283e0403c4273b628d634c17a9ff0c9da3d6b67f9a"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
+metafile = true
+
+[[files]]
+file = "mods/just-zoom.pw.toml"
+hash = "4c64dc39ebe1d44d39b5876848695d3f8d4670be71019509bf74905309ac2791"
+metafile = true
+
+[[files]]
+file = "mods/konkrete.pw.toml"
+hash = "5707b722541648df013644f3b4d50083c77965d536f219df9fac5026f6103777"
+metafile = true
+
+[[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "52be2f8af37fa9a10f817b3a676e56c9cdf33a3632048d8e922312878244b794"
+metafile = true
+
+[[files]]
+file = "mods/kubejs-create.pw.toml"
+hash = "531aa276b74eabc24566c57412527767238c74ee16b9c646dff511f56dba990c"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
+metafile = true
+
+[[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "f262b49b1038ef9f67704e0629da6aafa84cf4f760273589f5d73530ca5d74b5"
+metafile = true
+
+[[files]]
+file = "mods/leaves-be-gone.pw.toml"
+hash = "583a335211bc3a21bb379394344b67d64bffea421e7f7942c254903e1d607814"
+metafile = true
+
+[[files]]
+file = "mods/legendary-tooltips.pw.toml"
+hash = "9ca14134538c66b6d8ef74107f6b15ba9487ec632d984427e84ad38aa47afa60"
+metafile = true
+
+[[files]]
+file = "mods/let-it-walk-walker-pistons.pw.toml"
+hash = "338fe0c2c923939358169f1cc439b70f1ab435f7f75df927b74e8ccd383be6f8"
+metafile = true
+
+[[files]]
+file = "mods/let-it-walk.pw.toml"
+hash = "70a0eb5a18960b563c4dd96c9f6f1571c545065838bc0cae0caf933bdd1967e3"
+metafile = true
+
+[[files]]
+file = "mods/lexiconfig.pw.toml"
+hash = "db0fdc6b9fdea926727a9220890c12541557f733f2fda7c3cb1a62f1e1bf0c4f"
+metafile = true
+
+[[files]]
+file = "mods/linear-bearing.pw.toml"
+hash = "e92248ff7e47d94175ee315550946858967e9f1076653468a1d10a6aa53a4d82"
+metafile = true
+
+[[files]]
+file = "mods/linear-bearings-fix.pw.toml"
+hash = "210e07b6cd9ef4bbd7bb6327f5c1903f2075a684240cc4f7a629d4afe73fa4e6"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "51e129832b04acd57da470fc41725bad5e101b6a6b1d4901fd8ea7a92b14e13d"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
+metafile = true
+
+[[files]]
+file = "mods/lmd.pw.toml"
+hash = "3a7ce6901bb81cff9fe73366613defe50708cb401dc03daa27e7abe918089d7b"
+metafile = true
+
+[[files]]
+file = "mods/loconautics.pw.toml"
+hash = "310b6b4073500a52c4f5162d6808b8e3153b1d48de665782e7adfedc88985e9b"
+metafile = true
+
+[[files]]
+file = "mods/lootr.pw.toml"
+hash = "0d3683a8c533e1fb67bf0b1668089a322fc5f594f9610d441657378ab4f64383"
+metafile = true
+
+[[files]]
+file = "mods/lr-tactical.pw.toml"
+hash = "24436e93d9db79711bf06b8b6f03f270c053eacc97f7004e9eb64f7f1f0b8cb3"
+metafile = true
+
+[[files]]
+file = "mods/make_bubbles_pop.pw.toml"
+hash = "8c5d6a4e7804c630aee2c3f9555dd2ca809198cfbeac7eb278cee536cad7d6af"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "f1fecbcbee6806a14efb3bd38ccf10166b48004967fbe72b6c31224e5e9fc5ea"
+metafile = true
+
+[[files]]
+file = "mods/midnightlib.pw.toml"
+hash = "5c4078f8ff8f2ec7aeba3e6b4066a9a67e0d57be42afe16871fd32f0c4429347"
+metafile = true
+
+[[files]]
+file = "mods/mob-sunscreen.pw.toml"
+hash = "79199a3c4a02bbfd81f6e7ef98dc78f8d4d9fb474ec7e469914fecb046827403"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "8eab9f6fec8c18bea930589bb4f2c65406092f503bed2f96c5c1ad7885dfdebc"
+metafile = true
+
+[[files]]
+file = "mods/moogs-structure-lib.pw.toml"
+hash = "688cd01a382d8000a1834783d1802954538f6982be67b6f28c87753a92bd7456"
+metafile = true
+
+[[files]]
+file = "mods/moonlight.pw.toml"
+hash = "4023d2b03e2aa543ea666bfdb12fbaa81d921ce1098f12313fcb7a0b15362acd"
+metafile = true
+
+[[files]]
+file = "mods/more-density-functions.pw.toml"
+hash = "b6e8ae2daa9f2c75ce4e0b59caba87fba179f9a18cd456c65c3ccc31c1a688cd"
+metafile = true
+
+[[files]]
+file = "mods/mos-moogs-ocean-structures.pw.toml"
+hash = "0ae7dcb3a7ee420c535ce4fdbfcf7f9addc34fdbb51894ac40bb5440ed577126"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "6bc414cc0f2d4c078fe83f384d786343f701f371d657c5279b5b0df1595804bd"
+metafile = true
+
+[[files]]
+file = "mods/neruina.pw.toml"
+hash = "eef63248bfcc431639c650beb9e8106b518c7b13b301387ac26128e89ab85f1e"
+metafile = true
+
+[[files]]
+file = "mods/no-night-skip.pw.toml"
+hash = "78e1677952bc1b6878507d54579232e8820adb508dcbdd39bc1674498a7f8974"
+metafile = true
+
+[[files]]
+file = "mods/not-enough-animations.pw.toml"
+hash = "fd84fcf376910b659fdfbcc2401aa545400b0d7c65834eb2fe22bae3a3c921c2"
+metafile = true
+
+[[files]]
+file = "mods/numismatics.pw.toml"
+hash = "840eb517a83c586b9f543ab9781d4c8529b6fedf2d679f411577c7a583e50fe5"
+metafile = true
+
+[[files]]
+file = "mods/open-loader.pw.toml"
+hash = "904c4adb3f8087a2c5381efd5d210183484934540372a5c839ab4790325e5cff"
+metafile = true
+
+[[files]]
+file = "mods/open-parties-and-claims.pw.toml"
+hash = "a4aeeafd790acf92d91b48c7c3518b6c76100ecebc1e23e8be6dc051a3a29c32"
+metafile = true
+
+[[files]]
+file = "mods/pack-engine.pw.toml"
+hash = "752eafa26e18fd413da5f2cec42685c6240575df3c5acb85164262f066dc030c"
+metafile = true
+
+[[files]]
+file = "mods/packet-fixer.pw.toml"
+hash = "84cb0dcad9ac46d22adba4fb7924951affa6ac5e46027a3b25fa9a0db8d91b2b"
+metafile = true
+
+[[files]]
+file = "mods/particle-core.pw.toml"
+hash = "7333c29c224d843384e26b2c7d9af1d31dada870d776fb1ad8f3d8c3040b313d"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "c92f51b4a25cfc1508d6ff893e77ad3585b2081d370e3576fbc36f6193b61299"
+metafile = true
+
+[[files]]
+file = "mods/pf-neoforge.pw.toml"
+hash = "1ef7ce6d5fe6e584914680f5463508996f0dd1c2bdbc051b8b3b050c85e134ff"
+metafile = true
+
+[[files]]
+file = "mods/pick-up-notifier.pw.toml"
+hash = "a1b19740a94f43405c4a9d303e9313911b3d12e48958699bfeaed3dafc57a24f"
+metafile = true
+
+[[files]]
+file = "mods/placebo.pw.toml"
+hash = "d94791108548d174758d587440c656f1a56884083fa3151bf90b515126482435"
+metafile = true
+
+[[files]]
+file = "mods/platform.pw.toml"
+hash = "a76b6068b10171b1fc244d5cb0a9dfbd0694b33e25c62eeeb5726c73d297cd3d"
+metafile = true
+
+[[files]]
+file = "mods/playeranimator.pw.toml"
+hash = "93284ca7f2f23f0bb76d42b797cabf2aea1914ee9825bec82bf6ffe4c60dda0d"
+metafile = true
+
+[[files]]
+file = "mods/polymorph.pw.toml"
+hash = "d935e4ce118d15c88b10809df85e801f0e9577855f870f3c28e5a0bd5e7fecf6"
+metafile = true
+
+[[files]]
+file = "mods/prickle.pw.toml"
+hash = "c99c5bac469e8d6ece5aae80f08635e3bbb8367f0c586b6288573c725faefe69"
+metafile = true
+
+[[files]]
+file = "mods/prism-lib.pw.toml"
+hash = "d9b38ba42434eb436d036b1c8add839bee003240dc85cc54ec626aac58c59070"
+metafile = true
+
+[[files]]
+file = "mods/progressivestages.pw.toml"
+hash = "1bc694759172d886b95fbfba338992c8842223dd2dbc70749cbb6060a9c73782"
+metafile = true
+
+[[files]]
+file = "mods/puzzles-lib.pw.toml"
+hash = "d465abcc806c0d4fdeefb6a5e774cca4fff0ffd27d7c75954ab4688f4c9eaf05"
+metafile = true
+
+[[files]]
+file = "mods/reeses-sodium-options.pw.toml"
+hash = "195f7b3fc29f010350348c0a89166fff363880e93cb3a0fa5873ef7fce7b5faf"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-config.pw.toml"
+hash = "27721caca5a03b743bf25888e1d984142948069dace31453f103f94f7f24d2ce"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "c0b066684294c33972d562e0cb08ea17b2d31bcf86cd1d6c63b8e968f0eac7a2"
+metafile = true
+
+[[files]]
+file = "mods/respawning-structures-forge-fabric.pw.toml"
+hash = "5c62cb56e0fa60fce2b32ce03b8c0ed1628263f6a2bb7674d7309cebb63d5e5f"
+metafile = true
+
+[[files]]
+file = "mods/rhino.pw.toml"
+hash = "e55ca32b338a0e0540f4fec5170675d860566255ae0f45692a00cb4ebf2eb535"
+metafile = true
+
+[[files]]
+file = "mods/rolled-homongenous-forked.pw.toml"
+hash = "ae96c29451ce6c11aebec185e64ddd15d4dd6584733d2dc7bcd7b24849ca2b44"
+metafile = true
+
+[[files]]
+file = "mods/rottencreatures.pw.toml"
+hash = "fffc4ce08823b44a89f5117fc3feabfa4a5ec92abf3ce18debd6017e04331aaf"
+metafile = true
+
+[[files]]
+file = "mods/rpl.pw.toml"
+hash = "7815e5a589de0c02a62ae83590e1f75f4d0c269e48f2435ce2ac448976ddf49f"
+metafile = true
+
+[[files]]
+file = "mods/sable-explosions-fix.pw.toml"
+hash = "ed6fdd7e6d36fa0d4d9ca28e77277da286410efc8f0e6e947770e2b9c71fdeec"
+metafile = true
+
+[[files]]
+file = "mods/sable-fix-mod.pw.toml"
+hash = "204e2f1c98a6538a8c6d39b302ba21f20a3443740a53c5ad68f221a638c167c0"
+metafile = true
+
+[[files]]
+file = "mods/sable-lag-fix.pw.toml"
+hash = "f148413fdc1703abb3c0ed11312f951f903fef4a70e646958b647db9adffaf4c"
+metafile = true
+
+[[files]]
+file = "mods/sable.pw.toml"
+hash = "fadb5c9cfe145e51992894fe57209fc8f1696ef892ee9702a24c6205f042e9b2"
+metafile = true
+
+[[files]]
+file = "mods/searchables.pw.toml"
+hash = "ce9ddada6ffd55a512149cc474c6a453281a997a5fdf1b7b4a2cc73f875e704a"
+metafile = true
+
+[[files]]
+file = "mods/servercore.pw.toml"
+hash = "33454564d216f62d011ac78fc0aa2a49977ac1161f10f4accb1d33a9934969df"
+metafile = true
+
+[[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "ff2b1b18b45cd200ed7f17e37f9ad714f56986675d0ca70d6e5e78a6753da18e"
+metafile = true
+
+[[files]]
+file = "mods/simple-voice-radio.pw.toml"
+hash = "377a3a4ced672bac9a1680a22da48fe6c76dccb14e4a0caf64e565d883e94792"
+metafile = true
+
+[[files]]
+file = "mods/simply-airdrops.pw.toml"
+hash = "19ba91792b1fd947b0cd7f464aa2e346201f497773a0d7d2c8bb5e5c8cea1f36"
+metafile = true
+
+[[files]]
+file = "mods/skills.pw.toml"
+hash = "77e3c81c00c0a4c61aedea5e57760dac58f181788d670012e66f60614365def3"
+metafile = true
+
+[[files]]
+file = "mods/slice-and-dice.pw.toml"
+hash = "3c24accda8011a6a5e04c49c40e39617bb04ab3a549d8f2e8180d3246fddac39"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
+metafile = true
+
+[[files]]
+file = "mods/smooth-chunk-save.pw.toml"
+hash = "f55c7ab7ad4f395f058a271fbe05505397e009fddcfe395fe15eb81f5acf3960"
+metafile = true
+
+[[files]]
+file = "mods/smooth-swapping.pw.toml"
+hash = "c29444a15935e622aaf6a8849cbed78095c1f9328315383a382859b3872d97ee"
+metafile = true
+
+[[files]]
+file = "mods/sodium-extra.pw.toml"
+hash = "b2652a820301e1f47c3e6f37e217a30e9b2560f50823412ac73af7092bcd2233"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "fd7473a15dd771e7a7f53159840799afffc62dda2abc4ee95d7ee0cbeac569b2"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "8062a4b543571ca0ea341ca25b8e65da3ee447a125316ba8398e9539d41f578e"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "c3f830995508e4d3c6603c8a2eebe65c1578f5fa8b70856f7b6f436a8b68bb3a"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics-remastered.pw.toml"
+hash = "848923e74def7cd3996f95ac7f6a9c3fe47c3030f43ae650a74b0a77df96ee49"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
+metafile = true
+
+[[files]]
+file = "mods/sparsestructures.pw.toml"
+hash = "993b4e4970e1a5ef2fe7c6712212f57a84dcf8b31d4b6863540b6395c4f9ce09"
+metafile = true
+
+[[files]]
+file = "mods/spice-of-life-lime-pie-edition.pw.toml"
+hash = "84986cb8f31c8cd78a4c1ab15a1fb580be0a7a793c239149ac428e587d6ed0b7"
+metafile = true
+
+[[files]]
+file = "mods/ssrd.pw.toml"
+hash = "0c176ae13506bbf3f637f4ad39a68ac21dfb1e6eddc15c5745904d29282fcfbb"
+metafile = true
+
+[[files]]
+file = "mods/streams-reflowing.pw.toml"
+hash = "2d411b12c4877129c1b17963fb7b106c0311d87719b4dff8e5639e947f0454f5"
+metafile = true
+
+[[files]]
+file = "mods/structure-layout-optimizer.pw.toml"
+hash = "a84f7b320926970b11a158f1eb734d9b4127188883d20945ed4d33ffe13da7a1"
+metafile = true
+
+[[files]]
+file = "mods/stygion-optimize.pw.toml"
+hash = "4aed278ae017d776062ed61112708cae242103807c78bbf37f1d9acfd08b294c"
+metafile = true
+
+[[files]]
+file = "mods/subtle-effects.pw.toml"
+hash = "15abf543edbdd5f0c96d43f9595ea53b80e309b4ba823fa202f6cdfbf00617e4"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-config-lib.pw.toml"
+hash = "3e785b076f036be93dd0023da0f716bbedce87cfe67669ab8228e2217d6bcfd6"
+metafile = true
+
+[[files]]
+file = "mods/supplementaries.pw.toml"
+hash = "e9f37eb4b771b2eaf99452bfd94c1b202f2a2bc057d41bde404eea02ac76a8c4"
+metafile = true
+
+[[files]]
+file = "mods/tacz-aeronautics-compat.pw.toml"
+hash = "9b0efc6327054eae3121ba7a29bb8e78d337f387d915785e2bfc4852a7728dc3"
+metafile = true
+
+[[files]]
+file = "mods/tacz-structure-loot.pw.toml"
+hash = "ddc9e25b2360cbc43966529c31b573ec1217d79360b57185787fdf7e0d5bd247"
+metafile = true
+
+[[files]]
+file = "mods/tacz-turrets.pw.toml"
+hash = "2ccb141d87162933438269a7f911da71b6fbac4340e32789ab0be9be6cbc4f8d"
+metafile = true
+
+[[files]]
+file = "mods/tacz-x-guns-lights-addon.pw.toml"
+hash = "5009fbdae84d605175eb7fd37546d9634301a8d7afdbe63affab82e41325f8c5"
+metafile = true
+
+[[files]]
+file = "mods/tectonic.pw.toml"
+hash = "dd46fad79cf33a00123be0a74c73581da72cd98503ef23822a624a08f4b10ff2"
+metafile = true
+
+[[files]]
+file = "mods/tenshilib.pw.toml"
+hash = "584bb0949e80ae13565cfc33ec2bcf2f3a0aa1242a8ef7346cddf4bc0fa2ee45"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "da7ee99189ad35aac094919fe33cac647d98533b23c228f10d4811f08989e2b8"
+metafile = true
+
+[[files]]
+file = "mods/terraphilic.pw.toml"
+hash = "2adf25ec00711d16b41c883e468df80e55448740b300d694364dd50744d76605"
+metafile = true
+
+[[files]]
+file = "mods/timeless-and-classics-zero.pw.toml"
+hash = "baf4f5ed4105657012392ba79ec683543f7f08761d65edb7f2fe0085537b8df5"
+metafile = true
+
+[[files]]
+file = "mods/tnew-apocalypse-structure-tnas.pw.toml"
+hash = "745782b4d64abe9f0bfd9e5571c04e5b229a69aa8d8ea23632863165851c6d1d"
+metafile = true
+
+[[files]]
+file = "mods/toast-control.pw.toml"
+hash = "fa20fcc5ccc407316719932b62a59b7caa6829c28c28b7fd149ea82aa838b68f"
+metafile = true
+
+[[files]]
+file = "mods/travelers-titles.pw.toml"
+hash = "01cab903b1a7f77aa4f28c7fab24e7fa09b376b18c77b487b7ba34e0afc57813"
+metafile = true
+
+[[files]]
+file = "mods/trydeas-meleez.pw.toml"
+hash = "5726666e8e85b7fba9bf4e34d98cfd2980bbd573247c08ab4dc5a21d72ac898e"
+metafile = true
+
+[[files]]
+file = "mods/underground-bunkers.pw.toml"
+hash = "b0068e7fd29567d1c9b2219f8ee24079e9f14e1a03e387795baae339fb6d8825"
+metafile = true
+
+[[files]]
+file = "mods/wavey-capes.pw.toml"
+hash = "215ae0d445df462bd276febe9a4cf7cdd0342ff055d7570fa93d6c87c30c0a3e"
+metafile = true
+
+[[files]]
+file = "mods/when-dungeons-arise.pw.toml"
+hash = "485906ff55a5d6ad06070abb80663d6adadc3e4b32f8b52240d8596e7aaef9fa"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "aba95d9a82a7cedda4c0ce936ead9c764d0ffbc10483f0648d022213df7bb703"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "f4bc20e3483a7a935b9ee674227aad73d24ecc4ea93e6c2d99955927a2197b20"
+metafile = true
+
+[[files]]
+file = "mods/yungs-api.pw.toml"
+hash = "dde31f05114c72cb2f58e522417487730b872e456f77fdd02c032c9235791f6c"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-nether-fortresses.pw.toml"
+hash = "50c1731148d91a4ef05cfc47f759ca8fb3dad254e15ce4ecc5732d6fbfa68637"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-ocean-monuments.pw.toml"
+hash = "a2d7176026abf4a68a663b375811a603c508f36062cc7fb5b45416e1462682a8"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations.pw.toml"
+hash = "742f4b07528ec106652d911587cc261a8f1a9d9c1fb1fa378058185a5f2f9ca9"
+metafile = true
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/biome/abyssal_chasm.json"
+hash = "7999ee9e2b31ec1d5c533d9d889871f2ec9f02c245a77bd784dbcc4c752e1081"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/configured_feature/caveman_house.json"
+hash = "a9139bcbd5803abf92b6d83e1b4a34b5527872d3592cfe035937361a3a7da79a"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/configured_feature/flytrap.json"
+hash = "a3ffbe5eb37f94c08cb20ef979bf3a350bb56e103b58043026de5e25f8ba2bc9"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/configured_feature/primordial_caves_grass.json"
+hash = "5fc602ee450ee1a7be156220ee35e80d69be8e66938d2aa7066a9a5259818ad0"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/abyssal_boulder.json"
+hash = "5610e959720b04703730594642e72a9ef1a0edb66f5650d0f6dd98b758e555f8"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/amber_monolith.json"
+hash = "32aff44dc0c6d70cb73eb014c74cf00291803504b382b3e935dbd4003797d635"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/ancient_tree.json"
+hash = "430cff90a650dfd7e61d7799e6609460e2389406092d0bb9ad315a97c0234359"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/archaic_vine.json"
+hash = "2f9dd892a43d80df9a8b2584700e91008590c1a2e7be7209be59f55c37430684"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/black_vent.json"
+hash = "209ac0b8e5264d2f6270b9839dbe45ac937a0b3233ed681e0b6f03516cf883e9"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/caveman_house.json"
+hash = "f95e1ce00450b59a9a124b6289783e569d658e7f8a301a69d4f34855ee4b6397"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/cycad.json"
+hash = "aaef4d3ba99db161b1cc1ebbbb62f620d9f26a73bb8be259a42a5c4732373c0b"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/dusk_anemone.json"
+hash = "af08079a9156b3c27f92861a1e2a5de41666c27863751ff2b214deea3b098c25"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/flytrap.json"
+hash = "562b981394bc8d6c7d580db6c529256471e60ab790f8ab7716a1c4782b91e144"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/galena_hexagon_ceiling.json"
+hash = "58c10eb9deea719e180f691928d6138c999d68dc0de3f18ff12f36c2dcf38c20"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/galena_hexagon_floor.json"
+hash = "217d7c90580cd84f7d895f819b572f069b9063b048e79ee3194bb4a0e5d7c94f"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/galena_iron_ore.json"
+hash = "9a387ff1f13a22e329924845eaf895d9b20fd91fd6daeb1c179b8816d5c227d2"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/giant_ancient_tree.json"
+hash = "3978cfb3f8f63e38efa7b45087757e7f7a3db8237dcde5bb16ea29785e5797b5"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/midnight_anemone.json"
+hash = "6e6d486fa15f38405c3e5a73ab2abfa0cda1fc713df959694cd7cca8c518a4bb"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/peering_coprolith.json"
+hash = "ab296da371b4798065cc1c206ed2aa357c66dab6cf8ecfb5dd29a6c60b3ef7b6"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/pewen_tree.json"
+hash = "3fabc0a4c843e123cb935ea7387bff0fe7c3ed234fd8e73cd9469cdc1f9e4218"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/ping_pong_sponge.json"
+hash = "768d8cc25e771edb0ed806226426c69883a22b359aaf21f66c5767fdd14645e2"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/primordial_caves_grass.json"
+hash = "bf8d11178c2e7c14d773136e2d97442bec3d04b4257ee52e707ead519dba8996"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/primordial_caves_grass_vegetation.json"
+hash = "2a2385bee383b98649d5231ac35ad1388ea48c50a108e1d6db7bde6053858ef7"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/primordial_forest_rock.json"
+hash = "be1ed1619d9d0bef8e6753a11ffa9776ffd7c923678c9408c5cedd0108e7cfed"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/thornwood_roots.json"
+hash = "4e19f485828487048ba877673a973147f5a6950f24ca17e5b5bac4a4f0a78954"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/tube_worm.json"
+hash = "a1824ec6fb6b8e98d87e2206487877b7a7f3b1fa8f9f910ef5eafe3c4a4c54ec"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/twilight_anemone.json"
+hash = "4ea19f5b37acfeac14cdf812c1d1aa4a23f119cd036d30b93823f31f06769880"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/volcano_boulder.json"
+hash = "880708c0c36347c86432d2024259e4c4b0aa7cb7a1a0852d3465e12cc89fb3ed"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/placed_feature/whalefall.json"
+hash = "7d53f775c9289d70ccb80766b78a531303a8357c9466a2f0f778c32b9c7994af"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/abyssal_ruins.json"
+hash = "ebd7c2251f73073601896e6a994e9fc6fde30536eb5c901770f52bc446dc97e8"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/dino_bowl.json"
+hash = "76957f997f78a801b7ea1fd3496e8899afdab1b6bf03356c19db1509831d8d44"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/donut_arch.json"
+hash = "ccb99792318498b190ee91ee635564533c68d3409e9ab212724dac553c916356"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/ferrocave.json"
+hash = "5875ccab5ac4b8f4f2b310b77eb7a07a1a9ce609377cc5c810605324ce31dbfd"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/forlorn_bridge.json"
+hash = "af47115266b4378efafd496c28743499cc23bc99e889e96238d371f02041c941"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/forlorn_canyon.json"
+hash = "abf16a1cfa597aa1f76f32316fae290f3335c58770c8d0b0e44bd1046f55f148"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/ocean_trench.json"
+hash = "081442aa6bdede5bd9567126d5cde284ee59ad42eacd469089b129e4472cc3d4"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure/volcano.json"
+hash = "295ba097b4ce2ae55fae489b41bf4f5d67f2ff59387401a57c054125afc351c9"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/abyssal_ruins.json"
+hash = "437b8767a8ddb681ea4eaba6da2b39462d8a766f2bfb7d1af25ded1693fdeff7"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/dino_bowl.json"
+hash = "14d47dbab3912156febea9f7385273ff89112ff321e3152f0885bf220c3bdd3e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/ferrocave.json"
+hash = "5eef132c3469ad715b282e92284155bfff3f568c0a76fb3dd5e6d1b0972fd500"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/forlorn_canyon.json"
+hash = "2150ea7a0f327c21bb629d8573ba39087e20df4cb8811b5692a316f499ea8e24"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/alexscaves/worldgen/structure_set/volcano.json"
+hash = "72b869b8ba64c444b9038d77cf2a7f7aea700f997cd10725973116656873f3da"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/dimension/the_abyss.json"
+hash = "0b56ae0448b7a9c820023fcd91028e1fc19e82bab7e5e31145be14f7fa4eb949"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/dimension_type/the_abyss.json"
+hash = "7b7cd57e019e4066c636712a756be7b5d15e972b8f2bd57d459b0cb330010724"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/boost_mountain_lategame_ores.json"
+hash = "03c4f838af0fdd28599a3f7e4f086cdcfe70c2635bc23f02a34d162cd5833435"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/strip_island_lategame_ores.json"
+hash = "1eeb823803eb87bf79f44dccde3417571bcd043144ec885c7e8643eea96dc649"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/cold_north_biomes.json"
+hash = "1041b7f820569cf67de97509aac8a84d8ce39b7a2499bb6b25df1469aa1d995d"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/hot_south_biomes.json"
+hash = "a09595638dd07a8925740484a517ff43cc28a0146d83c9bf1633d0ca3b0650ea"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/island_biomes.json"
+hash = "0337839fda8c23f00cc325733a30a1eee1692691f998ecffcfd70c94d5070a6b"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/mountain_rich_biomes.json"
+hash = "11b6dc62734c98a59e5790ccf847e2b2e495e5064a5bcf7a34e0d37e4ef1dada"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/biome/abyssal_depths.json"
+hash = "9068f8cf930e8d57611bfd2b683b042296a33f10d64baac7a2ad023cb8c8d741"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/biome/abyssal_hydrothermal_vents.json"
+hash = "13855005ab7dda6967ef507bab44a7430d7240282fd83a198e206839be3d98b7"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/biome/abyssal_trench_void.json"
+hash = "8e457adb06366111e1945697e62caa3d3f0ff1ee05ecf8a508d61d8af9866c9c"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/mountain_diamond_vein.json"
+hash = "ce5d7214ab68f6c0a84fa3a661252e794b8f2407aea164ac87c504b482f8e10d"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/mountain_gold_vein.json"
+hash = "0f51db94d9201f861d8a7ff793d560959bc50b240a79c923e620986aa8911212"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_basin_mask.json"
+hash = "515edd2df380db333bf058343d409cbc9075c91df809d336c1750007640a8999"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_fracture_d2.json"
+hash = "d800128c457c32aa64e193a1b46254c484a739406bbfb090864b626a698cc60c"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_sinkhole_mask.json"
+hash = "3c762c0b57f8d8d08ec21e0003be704f05aa47008bfee1370248a470dda06f78"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_trench_mask.json"
+hash = "0520849a1d9ae3cb53addcf49c63d7fd4dfec3ef33182d4986514a7c3830428c"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/beyond_border_flat_continents.json"
+hash = "ca9cf429c0702b459cc2adbbcf7cb2f463a0201b1b412309946cc7ad027536fe"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/caldera_relief.json"
+hash = "327176573461a8662ab66e73c53b470a47be2f9e0b9866204a6fecf90c098a55"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/chasm_terrain.json"
+hash = "db07052b0a86e28abc8d38a61c8eccb4b13fbda656c09dfdc9621fc44a91eee7"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/cinematic_relief.json"
+hash = "56f5290f66e57ca0fd3c2787990751ab16f2ac8ab75603d6e4d1a05c86ad9309"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/coord_x.json"
+hash = "61e913cab884725f2e768d9f04be50cb1f943d0ac64e178693a75f8bdf204ac7"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/coord_z.json"
+hash = "135c98ad21f341fcf0f7870400704854f060f42277f0af2dda0f8dc6822322ee"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/island_envelope.json"
+hash = "bc4d8b640850b0806ec9281838caa6445aad9a5ebe9da563f4fed7a409097382"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/radius_sq.json"
+hash = "2a636813ccea7376bb16235a7f8e45ddcc81bb991447980c1671c5f69b928c7d"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/tectonic_base_final_density.json"
+hash = "8b816b8bd568ed79dc3aef72e6a8381ed85df77b1d7d0d36b2a08efaa4bd1a1f"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/tectonic_surface_terrain.json"
+hash = "62f89a30094a22d114d1e124e2df70dc6639caa07fbccec13d9edf086a59923f"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/trench_u.json"
+hash = "8258305cf70682999d79afe9d0c75440919e4f9947efb1f14b0c1d11362ad019"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/trench_v.json"
+hash = "9023a4fe51e10061543ece9a5aea09cd05b9863a0dcc6d9ac182c8a9defa23b6"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/volcano_island_mask.json"
+hash = "c2e707f854143e7293a7c1cff3ec33e789e3eb3c07af1e5879a56a2d5dffb6f6"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/warped_radius_sq.json"
+hash = "2223e4b3d8aa3833f35293963b20b6a917e45caf856df310374e4458adc8c64f"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/abyss_spires.json"
+hash = "0f2b34178c618ebb857bb7c7b8bf0f856284a9266861110ec5c1ddc5a652d34a"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/abyss_trench.json"
+hash = "b07459b0a34c422e191a131d3edce9ca2490271b8047b3269243d40e94ff7d46"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/big_islands.json"
+hash = "e665a40bc8f5d319288d66008e9916642bf5ccc67cca30b44c98e13c3d88a0b4"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/chasm_maze_a.json"
+hash = "55faff2bacf58f6fbf85292a16186b9c81ffc2797e48c58d641772252edb1f50"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/chasm_maze_b.json"
+hash = "55faff2bacf58f6fbf85292a16186b9c81ffc2797e48c58d641772252edb1f50"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/chasm_rugged.json"
+hash = "0d57fccf3f1978516917980645d75152b93698fbc93f1a5e4d8c778c94693207"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/climate_warp.json"
+hash = "1565a5e44867d588f2636c4b35987306043e899e39397751e8a6957431cc03fa"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/med_islands.json"
+hash = "8baa5655f98bb65fde2e0cf5cb8dce461a900cd718bb9d0d6d53a926fda430d4"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/ring_fjord.json"
+hash = "919ee8b6c23e197bf2f0ad4e58fae0b1c96295ce6962c252bd6814760a05e50b"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/ring_warp_x.json"
+hash = "15fe2e2e610d91e05ad0a2bb313dca2c38983ec6a6802a98157e563f14e6865e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/ring_warp_z.json"
+hash = "15fe2e2e610d91e05ad0a2bb313dca2c38983ec6a6802a98157e563f14e6865e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise/small_islands.json"
+hash = "f00ec3ad57885434050fd34e01c28f8ba3565fee331c29236f975a797cce096a"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/noise_settings/the_abyss.json"
+hash = "63f6c831220a7bc9a98cdbc4c130db5138a087e9c29ead10f8388178d6a11bb9"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_black_vents.json"
+hash = "08b00f327209e83c7b9845ec867989e7bb9a977909130da1412a85e4fd65ab8d"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_dusk_anemone.json"
+hash = "1ab04b80cd5d385f83825d3263cfff45c3794a8705b3518659be5763b3eeb5d2"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_midnight_anemone.json"
+hash = "ab7cb12ef756df17d4abda11d8ed396171dfb8324ade2d7f32545502620f5e49"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_sponges.json"
+hash = "80193ac1a49e21284d74e4c67d7f7169b2eafda3107e03739e618227bf19a47e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_tube_worms.json"
+hash = "45adf9a851303e09c3ea6fab3fcf7e93bea4f6e2aadc1567c0e7e32f4e27f890"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_twilight_anemone.json"
+hash = "f22f88e3e3132b3f5a524083b6781aa3503fefb9613f4149ee97fe6b2617c0ba"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/abyss_whalefalls.json"
+hash = "82be6a703163aea1b18b8ab3ef3cccd79d7f4ec7e9b1802253456252bd87211c"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_diamond_vein.json"
+hash = "91a28f7929fd0eaacce76a9ff83c32e9c3b7be25129a7928fc18ffdb826364d3"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_gold_vein.json"
+hash = "adffbec193c25b35969ef5789ff0d64e7279e85364d7f39989fde663aef46142"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json"
+hash = "ab6c89785212c2be7c385c81dbca4d212001e9b7a3bbaef2ba32039d95a33c7d"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/ancient_factory_biomes.json"
+hash = "b1a01fc87d26561734bf9dd025084e196325b85b6962b64ee735cbf269124493"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/cursed_pyramid_biomes.json"
+hash = "58cda126cc2b7912902a8a938bb2fd279de800f6f0ffcf0b71b9ece7f8cf8312"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/frosted_prison_biomes.json"
+hash = "b1a01fc87d26561734bf9dd025084e196325b85b6962b64ee735cbf269124493"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/sunken_city_biomes.json"
+hash = "4d98276bf858d9fa4d6e6e2ae85a8022aa476854a24b35830f72b7ef48c8772e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/required_sunken_city_surrounding.json"
+hash = "0f0ff5424d6d23e09f6396c63d1aaf11f40cc3b2cbb33b5d753e76d4ff7b8ec8"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/cataclysm/worldgen/structure/sunken_city.json"
+hash = "77874dd8b8cf5bc84f2c833915488b1fde663b0b49351c547b9e278c12664010"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/createdieselgenerators/tags/worldgen/biome/deny_oil_biomes.json"
+hash = "ffc5fc4f9360d36bb63ed189fe345db2eaad10b1944c2b8331653d9249d8eda2"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/createdieselgenerators/tags/worldgen/biome/oil_biomes.json"
+hash = "b546de26d12d23e8cc5512d94d6f48e230a064e9963636beb5b984607ff6e7d0"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/lootr/tags/block/convert/blacklist.json"
+hash = "cdede83fa69443732e83f746e12174b77b1d4237e9877077533f07415a669854"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/lootr/tags/block/convert/gravels.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/lootr/tags/block/convert/sands.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/lootr/tags/block_entity_type/convert/blacklist.json"
+hash = "7eba7bcfc66f10fccb73bd1b82719c5d59182c2bd273f34baeb8d471c1740551"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/dimension/overworld.json"
+hash = "827db60bdee7ad97e54ab398543dc036480c0ee1874b70ae202b2582d9a1efa7"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/tags/enchantment/in_enchanting_table.json"
+hash = "418333bc651a8722d6fe8d10490772469e7b480c0c8d7aab3f3e0e99e33114e6"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/tags/item/enchantable/armor.json"
+hash = "f0c2f0644dd9dae579f3b9d5598521d7d98a7f460ed3a1c4d9fa21ca8e732576"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/continents.json"
+hash = "8f958ea081877cf2c4d856b0392b6638cae52add8611b0da13e458c076207fed"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/erosion.json"
+hash = "f2a47cfdc808da1fca0de11304dc4290235bd74ef0cd11ff281e6a5a90521c8f"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/continents.json"
+hash = "32b02bbb59a15a355dc351dcfbea1b8aa2d4c6c11f0677cc1681d4719ae2431f"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/depth.json"
+hash = "a7d2a847937ee5be0d3faa91957bbfcd436ec0e48ea5f54da8f8841b8f96a171"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/erosion.json"
+hash = "01f5d1aba440f85de0ca1400252b70a8e16f3b0d643093c7ee031b243873379f"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/final_density.json"
+hash = "2032bb517f2a76338abd6698607d790737f989ed3545dbe88415813cf0e73ef2"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/fluid_level_floodedness.json"
+hash = "c08a63644d9e5d3d7994ca220afa61d835cd5414d49ec3df7f326ebfc3caa96e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/lava.json"
+hash = "690ade0bd75b994555dadbb99f60d00856a839bed79b30838807c376a9d20017"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/noise_router/ridges.json"
+hash = "4c43cfec8bf4527116d9bfa9ea948663fa10adeb6ce7a93528190e4965ee1017"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/ridges.json"
+hash = "3af55c9034abce2c6745889e603b4e8b92380f3a89228f0caaae0566f28d417d"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/temperature.json"
+hash = "f29f04a8f5921634cd711db11f40fc4f3442c8706ab18107b9521b0288ad0d88"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/vegetation.json"
+hash = "b03b31b143b9dcd4e60dc404e110ac30a1cfe23f5ad1c040b33204d8c47e8002"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/minecraft/worldgen/world_preset/flat.json"
+hash = "84e4e62ba89ba73b6bed53e8510c6f8cc4517bbc728663a6cf309d227e1ebfa2"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/biome_parameter/erosion.json"
+hash = "f8eb6d2e02bdff57f5c963fb727444ed735e8898d0961d4eab420f8133951975"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/biome_parameter/ridges.json"
+hash = "4f5b6c4d298e67153a73afb02e6f63bda219427f4cb9a636c684fa56be32cc53"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/island_selector.json"
+hash = "f0169f9075608f9f747f7fca0ca2b95d1160e968c45e6e3fdf1c6a5dbc13676e"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/continent/erosion.json"
+hash = "abfe640e7968eb0c55be5378813633851462b9b3f0398650daaa11cd550b3e43"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/continent/ridges.json"
+hash = "4f5b6c4d298e67153a73afb02e6f63bda219427f4cb9a636c684fa56be32cc53"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/full_continents.json"
+hash = "6a45e292268388c6f243b327779ec42c625474af15d53b6de1fc164ac10740dd"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/noise/raw_continents.json"
+hash = "6a45e292268388c6f243b327779ec42c625474af15d53b6de1fc164ac10740dd"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/terrain_spline/factor/continents.json"
+hash = "2367cbca7a2dc17a11d05690b7d908cfdbf418c6f9b3650b96287de5c0186259"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/terrain_spline/offset/continents.json"
+hash = "44018fd696982fd14fed38027833a57dfdffe1743472f06bf26bcb95b533f375"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/terrain_spline/offset/final.json"
+hash = "33a196adf9a4f1d20226f968b49fa29f6d73ec8293933b671de7eda0660ef6dd"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/underground_river/parameters.json"
+hash = "c2441ac9ee162bd4cbdbd80112ddf0d9ebada989b455f4919ed5f608d8d88b75"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/tectonic/worldgen/density_function/underground_river/spline/erosion.json"
+hash = "bd8720d488d711a66353323f7385deac333faad15babdac8a9a7dbe8b184fab0"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/terralith/worldgen/density_function/overworld/extra_terrain_base.json"
+hash = "f26e881df498f51b40e7be477c9ae72e3c115d3325559f6e93e6a9302b777247"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/terralith/worldgen/density_function/overworld/extra_terrain_sum.json"
+hash = "f26e881df498f51b40e7be477c9ae72e3c115d3325559f6e93e6a9302b777247"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/data/terralith/worldgen/density_function/overworld/spike/total.json"
+hash = "f26e881df498f51b40e7be477c9ae72e3c115d3325559f6e93e6a9302b777247"
+
+[[files]]
+file = "seedgen-datapacks/industrial_archipelago_worldgen/pack.mcmeta"
+hash = "231d7c7ea85fefdfe8f26e43ba49dceda53fcbbd199dc328b95aaf30639a9343"
+
+[[files]]
+file = "shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt"
+hash = "44ec47ebb81310003a4e3fd5f4efcccbcfb62d9685f53b15ac93eb2eae173b73"
+
+[[files]]
+file = "shaderpacks/IA_1_Bliss_Low.zip.txt"
+hash = "7542ef047d85cd7a17ce7ed905520e4847ad46b7d1d025d078795e2b5a7667cf"
+
+[[files]]
+file = "shaderpacks/IA_2_Bliss_Medium.zip.txt"
+hash = "df13a613dafbcf4a8f1db5c154155a846ea3148423d84b01b9db726c8d243e57"
+
+[[files]]
+file = "shaderpacks/IA_3_Bliss_High.zip.txt"
+hash = "4744b59f76a5bdbe12ffd687649d31b56b73eb8dddb53625fc388a8d3594bb52"
+
+[[files]]
+file = "shaderpacks/IA_4_Mac_Complementary_Unbound.zip.txt"
+hash = "f45b8b41d4bc8f64ed706ba5432d42d23473179af1abaa6a7305ae23cc2c7bdf"
+
+[[files]]
+file = "shaderpacks/Solas Shader V3.9.zip.txt"
+hash = "419e105bcd53b54780153e0f86b92c1502709fc4697d58ffb822d79a97eca2f3"
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "49a78441f92ca290d17cbbb288c96e058f5cf34950b459eef79f92d002d7b80a"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ia-1-bliss-low.pw.toml"
+hash = "89ef49aafc5f54426f6d7d95ed2ff7e0bfc3a7a96f46059748204be6fe79493e"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ia-2-bliss-medium.pw.toml"
+hash = "245566e732c550d7a443630ef4932780f596741b675836cbc121e2b6a6c23e24"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ia-3-bliss-high.pw.toml"
+hash = "65bae67e2110607ca493386c243507ebe14cc71faa5d4e6c15b8d91e3b782c6d"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ia-4-mac-complementary-unbound.pw.toml"
+hash = "91feb0c5193993e6b6b90c431cb9c9b3ccae67b08bd075737510c7449148a2ac"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "1e4109987a9d4b0bab4302601e08b365b0e3d5b3a39b14b7134f8655c29a6bcc"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon_v1.4.zip.txt"
+hash = "f029fd050f4c546f165d950c212ca17fd8a989ca4f870cefbe8e69fb7d4fdf42"
+
+[[files]]
+file = "shaderpacks/presets/Bliss_High.txt"
+hash = "4744b59f76a5bdbe12ffd687649d31b56b73eb8dddb53625fc388a8d3594bb52"
+
+[[files]]
+file = "shaderpacks/presets/Bliss_Low.txt"
+hash = "7542ef047d85cd7a17ce7ed905520e4847ad46b7d1d025d078795e2b5a7667cf"
+
+[[files]]
+file = "shaderpacks/presets/Bliss_Medium.txt"
+hash = "df13a613dafbcf4a8f1db5c154155a846ea3148423d84b01b9db726c8d243e57"
+
+[[files]]
+file = "shaderpacks/presets/Mac_Complementary_Unbound.txt"
+hash = "f45b8b41d4bc8f64ed706ba5432d42d23473179af1abaa6a7305ae23cc2c7bdf"
+
+[[files]]
+file = "shaderpacks/presets/README.txt"
+hash = "800b75ac65bb60147130d0e87e9f18444e932e47f840df2ec9ffaa61f63984c9"
+
+[[files]]
+file = "shaderpacks/solas-shader.pw.toml"
+hash = "085114584baeb503e8e92c8f1c440a3aa4414a85093043bbde627d268766d482"
+metafile = true

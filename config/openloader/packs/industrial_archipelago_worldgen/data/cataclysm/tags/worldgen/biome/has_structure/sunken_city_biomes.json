@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "archipelago:abyssal_depths",
+    "archipelago:abyssal_trench_void",
+    "archipelago:abyssal_hydrothermal_vents"
+  ]
+}

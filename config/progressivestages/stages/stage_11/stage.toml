@@ -1,0 +1,22 @@
+[schema]
+version = 4
+
+[stage]
+id = "archipelago:stage_11"
+display_name = "Stage 11: Crush Depth"
+description = "Unlock by defeating The Leviathan in The Abyss. Unlocks Going Nuclear and CelesTech intro materials."
+icon = "minecraft:heart_of_the_sea"
+dependencies = ["archipelago:stage_4"]
+dependency_mode = "all"
+dependency_count = 1
+category = "Industrial Archipelago"
+color = "#0EA5E9"
+duration = ""
+hidden = false
+scope = "team"
+tags = ["archipelago", "endgame"]
+
+[display]
+frame = "challenge"
+reveal = "always"
+background = "minecraft:textures/gui/advancements/backgrounds/stone.png"

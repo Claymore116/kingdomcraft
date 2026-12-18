@@ -1,0 +1,123 @@
+# CSC config tailored for Industrial Archipelago (NeoForge 1.21.1)
+ConfigVersion = "3.30.63"
+Language = "en_us"
+UUID = ""
+
+[core]
+    Enable = true
+    DelayTime = 10
+    WhiteListModEnable = true
+    ShowWhitelistModeNotice = false
+    WhiteListModList = [
+        "create",
+        "minecraft",
+        "createdieselgenerators",
+        "copycats",
+        "simulated",
+        "aeronautics",
+        "offroad",
+        "create_connected",
+        "createdeco",
+        "rha",
+        "createbigcannons",
+        "cbcmodernwarfare",
+        "cbc_at",
+        "create_radar",
+        "createpropulsion",
+        "powergrid",
+        "create_submarine",
+        "loconautics",
+        "tracks_plus",
+        "drivebywire",
+        "create_flight_control",
+        "gadgets_and_gizmos",
+        "create_aeronautics_transmission_linkage",
+        "dndesires",
+        "create_the_air_wars",
+        "let_it_walk",
+        "walker_pistons",
+        "createcobblestone",
+        "cmparallelpipes",
+        "create_shufflefilter",
+        "sliceanddice" ]
+    BanBlock = [
+        "create:creative_crate",
+        "create:creative_fluid_tank",
+        "create:creative_motor",
+        "create:creative_blaze_cake",
+        "create:handheld_worldshaper",
+        "create_connected:creative_fluid_vessel",
+        "createbigcannons:creative_autocannon_ammo_container",
+        "dndesires:creative_gear_motor",
+        "createpropulsion:creative_thruster",
+        "createpropulsion:creative_vector_thruster",
+        "createpropulsion:assembler_stick",
+        "createpropulsion:auto_glue",
+        "createpropulsion:glued_contraption_mover",
+        "createpropulsion:glued_contraption_cloner",
+        "createpropulsion:contraption_remover",
+        "numismatics:creative_vendor",
+        "numismatics:blaze_banker",
+        "numismatics:vendor",
+        "numismatics:bank_terminal",
+        "lootr:lootr_chest",
+        "lootr:lootr_trapped_chest",
+        "lootr:lootr_barrel",
+        "lootr:lootr_shulker",
+        "lootr:lootr_inventory",
+        "goingnuclear:reactor_controller",
+        "goingnuclear:fuel_channel",
+        "goingnuclear:rbmk_fuel_channel",
+        "goingnuclear:corium",
+        "Item.of('tacz:ammo_box', '{Creative:1b}')",
+        "Item.of('tacz:ammo_box', '{AllTypeCreative:1b}')",
+        "minecraft:spawner",
+        "minecraft:trial_spawner",
+        "minecraft:vault",
+        "minecraft:bedrock",
+        "minecraft:command_block",
+        "minecraft:chain_command_block",
+        "minecraft:repeating_command_block",
+        "minecraft:structure_block",
+        "minecraft:jigsaw",
+        "minecraft:kelp" ]
+    BanTag = [
+        "AttributeModifiers",
+        "run_command",
+        "using_converts_to",
+        "bundle_contents",
+        "minecraft:container",
+        "minecraft:attribute_modifiers" ]
+    KillEntity = true
+    BanEntity = [
+        "minecraft:armor_stand",
+        "create:crafting_blueprint" ]
+    whitelistEntity = [
+        "create:super_glue" ]
+
+[debug]
+    DebugTotalBlock = false
+    DebugCheatFind = true
+    EnableBackup = true
+    problem = false
+
+[function]
+    checkBelt = true
+    TryRemoveBeltNotKill = true
+    TryRemoveFluidTankNotKill = true
+    fixQuarkLavaFluidloggedDuplication = false
+    validateChainConveyorRidingPacket = true
+    validateFilterScreenPacket = true
+    blockRadialWrenchMenuPacket = false
+    maxBeltCheatLimit = 10
+    maxConveyorCheatDistanceLimit = 50
+    maxConveyorCheatLimit = 10
+    maxConveyorAllowDegree = 45
+
+[online]
+    enableAutoUpdate = false
+    enableManualConfig = false
+    UpdateInfo = false
+    report = false
+    reportEndpoint = "https://api.torqueflux.com/v2/uploadfile/"
+    reportToken = ""
