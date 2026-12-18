@@ -1388,9 +1388,8 @@ hash = "067067f4e296b49aca18b107a2ef4a127b5624cd605614907d37392b035ca613"
 metafile = true
 
 [[files]]
-file = "mods/crush-depth.pw.toml"
-hash = "eb0ccac69c8dfee968f0a0da3b65df8fb1d275791de6a7b0078a179ddc7fd018"
-metafile = true
+file = "mods/crush-depth-1.11.1.jar"
+hash = "50b4b3f2a7851f1d2d08c547c08b719c2b14f598275f951a9e58a96082e5b678"
 
 [[files]]
 file = "mods/cupboard.pw.toml"
