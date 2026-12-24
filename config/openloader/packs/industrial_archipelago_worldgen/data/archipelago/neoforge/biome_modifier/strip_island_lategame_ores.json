@@ -6,20 +6,8 @@
     "minecraft:ore_diamond_medium",
     "minecraft:ore_diamond_large",
     "minecraft:ore_diamond_buried",
-    "minecraft:ore_emerald",
-    "minecraft:ore_gold",
-    "minecraft:ore_gold_lower",
-    "minecraft:ore_redstone",
-    "minecraft:ore_redstone_lower",
-    "goingnuclear:uranium_vein",
-    "goingnuclear:lead_ore",
-    "goingnuclear:radioactive_cavern",
     "born_in_chaos_v1:infected_diamond_ore_feature",
-    "born_in_chaos_v1:infected_deepslate_diamond_ore_feature",
-    "createpropulsion:ore_platinum",
-    "createpropulsion:ore_platinum_buried",
-    "createpropulsion:ore_platinum_large",
-    "createpropulsion:ore_platinum_medium"
+    "born_in_chaos_v1:infected_deepslate_diamond_ore_feature"
   ],
   "step": "underground_ores"
 }

@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#archipelago:iron_rich_biomes",
+  "features": [
+    "archipelago:desert_mountain_iron_vein"
+  ],
+  "step": "underground_ores"
+}

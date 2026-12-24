@@ -54,7 +54,7 @@ hash = "d1304b22a4bc16aa001d9bf8f4eb7d6e446aafcea038571f360d3e3bc6ab7004"
 
 [[files]]
 file = "config/borderline.json"
-hash = "6a1073faf9f562886be40a4a0189b23d3153604dd1a55478b613cb888743f2c6"
+hash = "1ebde019511ec7d6a8c1c74a47552dac4abf1d7c95a25daa490c8b98fdb39ac7"
 
 [[files]]
 file = "config/c2me.toml"
@@ -453,12 +453,20 @@ file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago
 hash = "7b7cd57e019e4066c636712a756be7b5d15e972b8f2bd57d459b0cb330010724"
 
 [[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/boost_desert_mountain_iron.json"
+hash = "a0722b65878c88c1a0b81f208d9ecc9ab1395d1ee4ac5b795ebb35841b136c02"
+
+[[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/boost_mountain_lategame_ores.json"
 hash = "03c4f838af0fdd28599a3f7e4f086cdcfe70c2635bc23f02a34d162cd5833435"
 
 [[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/boost_mountain_peak_iron.json"
+hash = "3750434d8981999aa7c50c04a3f18c9ac0db0ac7ca7bfd53dd1afebdcd26d539"
+
+[[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/neoforge/biome_modifier/strip_island_lategame_ores.json"
-hash = "1eeb823803eb87bf79f44dccde3417571bcd043144ec885c7e8643eea96dc649"
+hash = "2e9e53de82db3189893a202d62793a1a414f36f511fc182d32a2147bd5175a53"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/cold_north_biomes.json"
@@ -469,8 +477,16 @@ file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago
 hash = "a09595638dd07a8925740484a517ff43cc28a0146d83c9bf1633d0ca3b0650ea"
 
 [[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/iron_rich_biomes.json"
+hash = "4cfa97cc7a45e0104f75e8bb7788775aa296beaf1e1246f69d4bd655992d3e4a"
+
+[[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/island_biomes.json"
 hash = "0337839fda8c23f00cc325733a30a1eee1692691f998ecffcfd70c94d5070a6b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/mountain_peak_biomes.json"
+hash = "a78f2856a84ea005600f7ed400097588f71d2bf70d7e1ac16f3963fd11d7851f"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/tags/worldgen/biome/mountain_rich_biomes.json"
@@ -489,12 +505,20 @@ file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago
 hash = "8e457adb06366111e1945697e62caa3d3f0ff1ee05ecf8a508d61d8af9866c9c"
 
 [[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/desert_mountain_iron_vein.json"
+hash = "f3683e55b164f4bd0e1f87ddcf62ff589a25f64a57d51a2d1da6058fa0a17f2c"
+
+[[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/mountain_diamond_vein.json"
 hash = "ce5d7214ab68f6c0a84fa3a661252e794b8f2407aea164ac87c504b482f8e10d"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/mountain_gold_vein.json"
 hash = "0f51db94d9201f861d8a7ff793d560959bc50b240a79c923e620986aa8911212"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/configured_feature/mountain_peak_iron_vein.json"
+hash = "a116876eb26876efb4c47e21d94b85192b674733a0146f39e10e2f435c564853"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/abyss_basin_mask.json"
@@ -518,7 +542,7 @@ hash = "ca9cf429c0702b459cc2adbbcf7cb2f463a0201b1b412309946cc7ad027536fe"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/caldera_relief.json"
-hash = "327176573461a8662ab66e73c53b470a47be2f9e0b9866204a6fecf90c098a55"
+hash = "f0169f9075608f9f747f7fca0ca2b95d1160e968c45e6e3fdf1c6a5dbc13676e"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/chasm_terrain.json"
@@ -562,7 +586,7 @@ hash = "9023a4fe51e10061543ece9a5aea09cd05b9863a0dcc6d9ac182c8a9defa23b6"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/volcano_island_mask.json"
-hash = "c2e707f854143e7293a7c1cff3ec33e789e3eb3c07af1e5879a56a2d5dffb6f6"
+hash = "f0169f9075608f9f747f7fca0ca2b95d1160e968c45e6e3fdf1c6a5dbc13676e"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/warped_radius_sq.json"
@@ -649,12 +673,20 @@ file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago
 hash = "82be6a703163aea1b18b8ab3ef3cccd79d7f4ec7e9b1802253456252bd87211c"
 
 [[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/desert_mountain_iron_vein.json"
+hash = "6796226a71bb0feb1b154d1089d9de9f44c195a92c1734b8ccffa5a26badff71"
+
+[[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_diamond_vein.json"
-hash = "91a28f7929fd0eaacce76a9ff83c32e9c3b7be25129a7928fc18ffdb826364d3"
+hash = "31b5a14d8fc013a8b246aa69280ab5303d6d959a4fcfc488a887d7370bdb04ab"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_gold_vein.json"
 hash = "adffbec193c25b35969ef5789ff0d64e7279e85364d7f39989fde663aef46142"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_peak_iron_vein.json"
+hash = "57c644676b6e730d3c26312d03862c92621d528421f853080a9217d6130f5f01"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json"
@@ -686,11 +718,11 @@ hash = "77874dd8b8cf5bc84f2c833915488b1fde663b0b49351c547b9e278c12664010"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/createdieselgenerators/tags/worldgen/biome/deny_oil_biomes.json"
-hash = "ffc5fc4f9360d36bb63ed189fe345db2eaad10b1944c2b8331653d9249d8eda2"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/createdieselgenerators/tags/worldgen/biome/oil_biomes.json"
-hash = "b546de26d12d23e8cc5512d94d6f48e230a064e9963636beb5b984607ff6e7d0"
+hash = "ae9037224a3fb2986e6c0f04da9e97d31c8a54f209dc8ea971f2c3928f01b258"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/lootr/tags/block/convert/blacklist.json"
@@ -711,6 +743,10 @@ hash = "7eba7bcfc66f10fccb73bd1b82719c5d59182c2bd273f34baeb8d471c1740551"
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/dimension/overworld.json"
 hash = "827db60bdee7ad97e54ab398543dc036480c0ee1874b70ae202b2582d9a1efa7"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/dimension_type/the_nether.json"
+hash = "3b4c892019f42c8560eac4c1156cd51c4c8b6ecfd9982016dec6e56f7b7d693d"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/tags/enchantment/in_enchanting_table.json"
@@ -767,6 +803,46 @@ hash = "f29f04a8f5921634cd711db11f40fc4f3442c8706ab18107b9521b0288ad0d88"
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/vegetation.json"
 hash = "b03b31b143b9dcd4e60dc404e110ac30a1cfe23f5ad1c040b33204d8c47e8002"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_coal_upper.json"
+hash = "3b92a51d47cda8b6c24bfd3feeb7742986e7908b2ea6bc0596b43fd56c7daede"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_diamond.json"
+hash = "f71418cfbd5cf743537cbc21dc4136338e9dad9b2ebb5a097f88db28ffc075aa"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_diamond_buried.json"
+hash = "807d8b15eaf6de94db7dc5b52861e81c0051d40917fa21c6a7e4df2faeec3202"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_diamond_large.json"
+hash = "cfbcf71e49f84658a698ab2e70d158598cb2da38d9eea948a925c9cca498a498"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_gold.json"
+hash = "1397cb17ccf946b6254f79364dddce6901a070a355a508a8aac0788d81c08a00"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_iron_small.json"
+hash = "5a7e60599f5d9e20b03068c978d8693fa8bc83f8e930ba86b9d30ff0e2617da5"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_lapis.json"
+hash = "a569ff14bc46bcd30dbd41a7d7e00f0a4651526aa811d48353e76d09521d54dc"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_lapis_buried.json"
+hash = "71c917390729001ed18ac5d63cf9b639b494bb5922df0d382cca83d8c49a6290"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_redstone.json"
+hash = "e77a07c540430bc75c3ab8915983a486b1d0aee431c77fcabf2d886c4d860548"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/placed_feature/ore_redstone_lower.json"
+hash = "eca2eefa7452c5b79055d66e06d93658ccbc28f330009b4399b3389cd212c32e"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/world_preset/flat.json"
@@ -1073,6 +1149,10 @@ file = "kubejs/server_scripts/08_ia_commands.js"
 hash = "4b0dc536b0216e0102912e53cbec27da8999ac7e3759df01b06d5675dd6ba3c0"
 
 [[files]]
+file = "kubejs/server_scripts/09_ia_feedback.js"
+hash = "18a1c04a42a3066eef60eb06eaae31c8e9ffe767fcbf0de9f794f6b0b9951c64"
+
+[[files]]
 file = "kubejs/server_scripts/anti_exploits.js"
 hash = "46e744ce6584bbbda8cd34201c4ce96e0d547d401c0638fe54a1c3fb3f7a6a41"
 
@@ -1145,7 +1225,7 @@ metafile = true
 
 [[files]]
 file = "mods/archipelago_caves_fix-1.0.0.jar"
-hash = "51b2e5e617dbc776f31cb914dad34438933f433b4e112db3cfd1889b8f56649f"
+hash = "8e6c5573707cc8910d909e5003cf0590a760920aa4dc7df0bec6535da8662a36"
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
@@ -2483,7 +2563,7 @@ hash = "ca9cf429c0702b459cc2adbbcf7cb2f463a0201b1b412309946cc7ad027536fe"
 
 [[files]]
 file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/caldera_relief.json"
-hash = "327176573461a8662ab66e73c53b470a47be2f9e0b9866204a6fecf90c098a55"
+hash = "f0169f9075608f9f747f7fca0ca2b95d1160e968c45e6e3fdf1c6a5dbc13676e"
 
 [[files]]
 file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/chasm_terrain.json"
@@ -2527,7 +2607,7 @@ hash = "9023a4fe51e10061543ece9a5aea09cd05b9863a0dcc6d9ac182c8a9defa23b6"
 
 [[files]]
 file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/volcano_island_mask.json"
-hash = "c2e707f854143e7293a7c1cff3ec33e789e3eb3c07af1e5879a56a2d5dffb6f6"
+hash = "f0169f9075608f9f747f7fca0ca2b95d1160e968c45e6e3fdf1c6a5dbc13676e"
 
 [[files]]
 file = "seedgen-datapacks/industrial_archipelago_worldgen/data/archipelago/worldgen/density_function/warped_radius_sq.json"

@@ -3,7 +3,7 @@
   "skipWhenUnbounded": true,
   "nether": {
     "enabled": true,
-    "sizeScale": 0.125,
+    "sizeScale": 10.0,
     "centerScale": 1.0
   },
   "end": {
