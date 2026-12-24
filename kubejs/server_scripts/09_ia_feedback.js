@@ -103,7 +103,7 @@
   function writeMarkdownInbox(bugs, suggestions) {
     if (!FileUtils) return
     try {
-      var lines = ['# Industrial Archipelago - Feedback Inbox', '']
+      var lines = ['# Altitude Zero - Feedback Inbox', '']
       lines.push('## Bugs (' + bugs.length + ')')
       for (var i = 0; i < bugs.length; i++) {
         var b = bugs[i]

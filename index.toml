@@ -934,7 +934,7 @@ hash = "094f44ef6468571bda0e814ba539df1e03c7fe7125978c611874c2f25487bf3b"
 
 [[files]]
 file = "config/progressivestages/stages/stage_1/stage.toml"
-hash = "cac8f16aa0864958ee46767df2b10a4448c7b948484b20b83904bf27a4d429aa"
+hash = "b54a7c8de1e27e8e68735462dec3173effbb0336b2ebff5a36bc91acffa19e05"
 
 [[files]]
 file = "config/progressivestages/stages/stage_10/rules.toml"
@@ -942,7 +942,7 @@ hash = "ef2d4fe28637bf6fd701aebc635b46303d868c6ee94e098a4e4cbd0413672df4"
 
 [[files]]
 file = "config/progressivestages/stages/stage_10/stage.toml"
-hash = "f395530a812609ac70a93a0cff307097dbd2d4319f7caf3121ec0d37512a6cb5"
+hash = "e390fa2b47a9dd9f72ef4867027112ed5613270d85daec282de7c713af9e6fa3"
 
 [[files]]
 file = "config/progressivestages/stages/stage_11/rules.toml"
@@ -950,7 +950,7 @@ hash = "e78af8e6d1d55e22e5166944636881f9404aede20cde8a713e91fb1f2baa003f"
 
 [[files]]
 file = "config/progressivestages/stages/stage_11/stage.toml"
-hash = "ee032fb75fff0460bd6c3ef9816fd02dd91c771cbb5f0f1be2a4cbdc9c727150"
+hash = "e75509212dbc960635fcbf7b12eb05fee151a5e8c3b0d936b9104244a6e6f43e"
 
 [[files]]
 file = "config/progressivestages/stages/stage_12/rules.toml"
@@ -958,7 +958,7 @@ hash = "069938026b7886d32a49cafe55b58513b40e2706d61f9e218667d8cc2b3351f3"
 
 [[files]]
 file = "config/progressivestages/stages/stage_12/stage.toml"
-hash = "c7eb4a39846ed3016e9db74a43311876d5dd2ce152abd17940679e124c35d23c"
+hash = "a80ce7da9e45b5ef4bc6c165aab4fa12b0a16a49e6a46fc8d879d035f4fb255a"
 
 [[files]]
 file = "config/progressivestages/stages/stage_2/rules.toml"
@@ -966,7 +966,7 @@ hash = "a1d17b7c3fa6dea1568d14f099e1d95674a97c2d40d53902b8fd9592a2291825"
 
 [[files]]
 file = "config/progressivestages/stages/stage_2/stage.toml"
-hash = "32a190af9e51ee500a7e1f6c52fb34e34292c2a47dbf84331ae4f9afee1f75d8"
+hash = "c9acf5e10e8f1edf611c81638b107d72dc7c3cc3261f94da66b4632770b2f8f6"
 
 [[files]]
 file = "config/progressivestages/stages/stage_3/rules.toml"
@@ -974,7 +974,7 @@ hash = "3e970e7c0e52b3d69767497fb0f6084a16ed11fa691f5a8580c217483e36cdd5"
 
 [[files]]
 file = "config/progressivestages/stages/stage_3/stage.toml"
-hash = "082f96d645cb7014c87d049c9f962419f710df89fe4be7209864241ff05c246a"
+hash = "accb5bc7a48aabfedbf7b8529e4db6c771051288b44bcc75119d5184c072bb44"
 
 [[files]]
 file = "config/progressivestages/stages/stage_4/rules.toml"
@@ -982,7 +982,7 @@ hash = "9b6ea56de5143724604894a976533172da74f37a4158e866f97e37ed6aa494c0"
 
 [[files]]
 file = "config/progressivestages/stages/stage_4/stage.toml"
-hash = "73cf3a846130632a181a193bfbdbfabfa35eeba6efdaa926d74dc5a593dce8b5"
+hash = "e813b0e5ddea219df54565db8661fa45eb411e0cd0d14427ed86d3105937ce83"
 
 [[files]]
 file = "config/progressivestages/stages/stage_5/rules.toml"
@@ -990,7 +990,7 @@ hash = "0b59c9e7e11664625ceda70e4cb0ab2567fa38c741f59383ed055bc50b379003"
 
 [[files]]
 file = "config/progressivestages/stages/stage_5/stage.toml"
-hash = "64a5e1f729a120c1fc68f68e61262fa9f1d3c998e149dc283527382661544e64"
+hash = "3fa9910312fc82456ca510999ef022980f2c8b9231433bfc5402b36bc2805fa6"
 
 [[files]]
 file = "config/progressivestages/stages/stage_6/rules.toml"
@@ -998,7 +998,7 @@ hash = "1c4d54fcac42c27a1b9d5fdc0893787d02306fa2ea58095111db73dedb77f93e"
 
 [[files]]
 file = "config/progressivestages/stages/stage_6/stage.toml"
-hash = "ea84223e1c7dbfa6a72ff923522b24768cf9a9d5d94f1834afad2819ce19bf3e"
+hash = "bf3c5de6321977cbb9e974e5ce2129f7adc6d8331eeafa4d7153d4210f30cc03"
 
 [[files]]
 file = "config/progressivestages/stages/stage_7/rules.toml"
@@ -1006,7 +1006,7 @@ hash = "fd6a41dab61a47ff8a35633509b3a012325862d01c3aecec6053e0c6c74a783d"
 
 [[files]]
 file = "config/progressivestages/stages/stage_7/stage.toml"
-hash = "a56b5b2641d0a9e7333b1ed8d5398f7861a6115b5ae2a59b206ab27b4851f961"
+hash = "85653a08d80ca550a7843c0ec20788d7dccab72648e4d6b8077c3530461d269b"
 
 [[files]]
 file = "config/progressivestages/stages/stage_8/rules.toml"
@@ -1014,7 +1014,7 @@ hash = "65f83e7de4643465134cca05ba001f03d30bb8c613b1fadb005b6d8954213715"
 
 [[files]]
 file = "config/progressivestages/stages/stage_8/stage.toml"
-hash = "32df7bf83026d819ca692c327c22ba96918ba0bf4decf69547c7506d30fc7511"
+hash = "30acf23e59697350069de9cfc718476d4dd21d763f2c76a660477c669d41cb66"
 
 [[files]]
 file = "config/progressivestages/stages/stage_9/rules.toml"
@@ -1022,7 +1022,7 @@ hash = "0be139ab60363f9f1c1e39434366cb56f5d527f4b80809cfd0d68013d930224d"
 
 [[files]]
 file = "config/progressivestages/stages/stage_9/stage.toml"
-hash = "e49dc12b1647848d956ac97e0144375e19a3b2f5d830f38daf8cc9b7423abe69"
+hash = "2c7e8a85bb80b1710ff1a3c054d897f6fb1614d043f3a9d8641fa12a2bcdfaaa"
 
 [[files]]
 file = "config/respawningstructures.json"
@@ -1150,7 +1150,7 @@ hash = "4b0dc536b0216e0102912e53cbec27da8999ac7e3759df01b06d5675dd6ba3c0"
 
 [[files]]
 file = "kubejs/server_scripts/09_ia_feedback.js"
-hash = "18a1c04a42a3066eef60eb06eaae31c8e9ffe767fcbf0de9f794f6b0b9951c64"
+hash = "086e10eb296e0233641c8b9f9fdc45fb4f2457169b236afc6b4a7a26f9a005ff"
 
 [[files]]
 file = "kubejs/server_scripts/anti_exploits.js"

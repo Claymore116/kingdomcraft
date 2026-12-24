@@ -27,12 +27,8 @@ jobs:
       - name: Post changelog to Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
-          EVENT_NAME: ${{ github.event_name }}
           INPUT_TITLE: ${{ inputs.title }}
           INPUT_NOTES: ${{ inputs.notes }}
-          REPO: ${{ github.repository }}
-          SHA: ${{ github.sha }}
-          REF_NAME: ${{ github.ref_name }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.error, datetime
@@ -40,7 +36,6 @@ jobs:
           webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
           if not webhook:
               print("DISCORD_CHANGELOG_WEBHOOK secret is not set yet.")
-              print("Add it in GitHub -> Settings -> Secrets and variables -> Actions.")
               raise SystemExit(0)
 
           event_path = os.environ.get("GITHUB_EVENT_PATH", "")
@@ -51,71 +46,33 @@ jobs:
 
           commits = event.get("commits", [])
           lines = []
-          changed_files = set()
-          for c in commits[:15]:
-              short = (c.get("id") or "")[:7]
+          for c in commits[:20]:
               msg = (c.get("message") or "").strip().splitlines()[0]
-              author = (c.get("author") or {}).get("username") or (c.get("author") or {}).get("name") or "dev"
-              url = c.get("url") or ""
-              sha_md = f"[`{short}`]({url})" if url else f"`{short}`"
-              lines.append(f"• {msg} — {sha_md} ({author})")
-              for k in ("added", "modified", "removed"):
-                  for f in c.get(k, []) or []:
-                      changed_files.add(f)
+              if msg:
+                  lines.append(f"• {msg}")
 
           extra = os.environ.get("INPUT_NOTES", "").strip()
           if extra:
-              lines.append("")
+              if lines:
+                  lines.append("")
               lines.append(extra)
 
           if not lines:
-              short = os.environ.get("SHA", "")[:7]
-              lines.append(f"• Manual changelog update triggered on `{os.environ.get('REF_NAME', 'main')}` (`{short}`)")
+              lines.append("• Update posted")
 
-          # Categorize touched areas briefly
-          areas = []
-          if any(f.startswith("kubejs/") for f in changed_files):
-              areas.append("KubeJS")
-          if any(f.startswith("mods/") for f in changed_files):
-              areas.append("Mods")
-          if any("openloader" in f for f in changed_files):
-              areas.append("Datapacks/Worldgen")
-          if any(f.startswith("config/") and "openloader" not in f for f in changed_files):
-              areas.append("Configs")
-          if any(f.startswith("shaderpacks/") for f in changed_files):
-              areas.append("Shaders")
-
-          title = os.environ.get("INPUT_TITLE", "").strip()
-          if not title:
-              count = len(commits)
-              title = f"Industrial Archipelago Update ({count} commit{'s' if count != 1 else ''})" if count else "Industrial Archipelago Update"
+          title = os.environ.get("INPUT_TITLE", "").strip() or "Altitude Zero — Update"
 
           desc = "\n".join(lines)
           if len(desc) > 3900:
               desc = desc[:3897] + "..."
 
-          fields = []
-          if areas:
-              fields.append({
-                  "name": "Areas Updated",
-                  "value": ", ".join(areas),
-                  "inline": True
-              })
-          fields.append({
-              "name": "How to Update",
-              "value": "Restart Prism Launcher (Packwiz auto-syncs)",
-              "inline": True
-          })
-
           payload = {
-              "username": "Industrial Archipelago Bot",
+              "username": "Altitude Zero",
               "embeds": [{
                   "title": title,
                   "description": desc,
                   "color": 0xF59E0B,
-                  "fields": fields,
-                  "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                  "footer": {"text": f"{os.environ.get('REPO', '')} • main"}
+                  "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
               }]
           }
 
@@ -124,7 +81,7 @@ jobs:
               data=json.dumps(payload).encode("utf-8"),
               headers={
                   "Content-Type": "application/json",
-                  "User-Agent": "Industrial-Archipelago-Changelog/1.0"
+                  "User-Agent": "Altitude-Zero-Changelog/1.0"
               },
               method="POST"
           )

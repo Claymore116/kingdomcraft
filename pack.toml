@@ -1,4 +1,4 @@
-name = "Industrial Island"
+name = "Altitude Zero"
 author = "MR_MIRV"
 version = "1.0.0"
 pack-format = "packwiz:1.1.0"
@@ -6,7 +6,7 @@ pack-format = "packwiz:1.1.0"
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "87a468a939c180c567799f806b914b60550cc0b5b864d3c40e81734147f6b032"
+hash = "9be89cdf68afd05d3d521a7fe7397c6fb0c92348acedf7b8998bf5c97b2bfc0a"
 
 [versions]
 minecraft = "1.21.1"
