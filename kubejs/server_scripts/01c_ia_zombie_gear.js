@@ -246,6 +246,11 @@
     mob.addTag('ia_standard_zombie')
     mob.addTag('ia_staged_gear')
 
+    // Preserve Heavy Siege Miner's custom pickaxe & armor
+    if (role === 'heavy_miner' || (mob.tags && mob.tags.contains('ia_siege_heavy_miner'))) {
+      return { stage: stage, diff: diff, armor: [], mainhand: null, offhand: null }
+    }
+
     // Stage 0: strictly 0% gear
     if (stage <= 0) {
       return { stage: stage, diff: diff, armor: [], mainhand: null, offhand: null }

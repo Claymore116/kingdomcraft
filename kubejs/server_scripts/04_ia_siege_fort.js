@@ -18,6 +18,33 @@
   var Component = Java.loadClass('net.minecraft.network.chat.Component')
   var JavaBoolean = Java.loadClass('java.lang.Boolean')
   var JavaInteger = Java.loadClass('java.lang.Integer')
+  var NbtUtils = Java.loadClass('net.minecraft.nbt.NbtUtils')
+  var TagParser = Java.loadClass('net.minecraft.nbt.TagParser')
+  var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
+  var SoundEvents = Java.loadClass('net.minecraft.sounds.SoundEvents')
+  var SoundSource = Java.loadClass('net.minecraft.sounds.SoundSource')
+  var EventPriority = Java.loadClass('net.neoforged.bus.api.EventPriority')
+  var TriState = Java.loadClass('net.neoforged.neoforge.common.util.TriState')
+  var InteractionResult = Java.loadClass('net.minecraft.world.InteractionResult')
+  var BlockItem = Java.loadClass('net.minecraft.world.item.BlockItem')
+  var BucketItem = Java.loadClass('net.minecraft.world.item.BucketItem')
+  var MobBucketItem = Java.loadClass('net.minecraft.world.item.MobBucketItem')
+  var FlintAndSteelItem = null
+  var FireChargeItem = null
+  var HangingEntityItem = null
+  var ArmorStandItem = null
+  var MinecartItem = null
+  var BoatItem = null
+  var SpawnEggItem = null
+  var TurretItemTop = null
+  try { FlintAndSteelItem = Java.loadClass('net.minecraft.world.item.FlintAndSteelItem') } catch (e) {}
+  try { FireChargeItem = Java.loadClass('net.minecraft.world.item.FireChargeItem') } catch (e) {}
+  try { HangingEntityItem = Java.loadClass('net.minecraft.world.item.HangingEntityItem') } catch (e) {}
+  try { ArmorStandItem = Java.loadClass('net.minecraft.world.item.ArmorStandItem') } catch (e) {}
+  try { MinecartItem = Java.loadClass('net.minecraft.world.item.MinecartItem') } catch (e) {}
+  try { BoatItem = Java.loadClass('net.minecraft.world.item.BoatItem') } catch (e) {}
+  try { SpawnEggItem = Java.loadClass('net.minecraft.world.item.SpawnEggItem') } catch (e) {}
+  try { TurretItemTop = Java.loadClass('com.entropy.tacz_turrets.item.TurretItem') } catch (e) {}
 
   var FACTORY_TIERS = [
     { wins: 12, chunks: 80, forceloads: 6, cores: 4 },
@@ -32,211 +59,330 @@
     { wins: 0,  chunks: 6,  forceloads: 0, cores: 1 }
   ]
 
-  // Stage 1-12 War Vault haul pools (85-90% current stage, 10-15% stage+1 preview)
-  // Includes TaCZ ammo/guns/attachments, Create/CBC/CDG/CCA/Nuclear/CelesTech parts, armor plates, NVG, military armor, melee, foods & resources
+  // Stage 1-12 War Vault Siege Spoils pools (80% current stage, 15% stage+1, 5% stage+2 preview)
+  // High-value Siege-only loot: TaCZ Turrets, Backpacks, CBC/NeoWar/Warnautics, Tactical Armor/NVGs/Plates,
+  // Numismatics Coins, Guns & Gun Perk Mods, LRTactical Grenades, Apothic Tomes/Shelves, Nuclear & CelesTech.
   var VAULT_STAGE_POOLS = {
     1: [
-      { id: 'minecraft:iron_ingot', min: 8, max: 16 },
-      { id: 'create:andesite_alloy', min: 8, max: 16 },
-      { id: 'minecraft:gunpowder', min: 6, max: 14 },
-      { id: 'minecraft:coal', min: 10, max: 20 },
-      { id: 'create:copper_sheet', min: 4, max: 8 },
-      { id: 'create:cogwheel', min: 4, max: 8 },
-      { id: 'farmersdelight:bacon_sandwich', min: 2, max: 5 },
+      { id: 'numismatics:bevel', min: 4, max: 10 },
+      { id: 'numismatics:sprocket', min: 1, max: 4 },
+      { id: 'tacz:ammo', ammoId: 'tacz:9mm', min: 28, max: 52 },
+      { id: 'tacz:ammo', ammoId: 'tacz:45acp', min: 20, max: 40 },
+      { id: 'tacz:ammo', ammoId: 'tacz:12g', min: 16, max: 28 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:smoke_grenade', min: 2, max: 4 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:flash_grenade', min: 2, max: 3 },
+      { id: 'immersive_healing:first_aid_kit', min: 1, max: 2 },
+      { id: 'packengine:fracturepoint_kevlar_plate_level_iiia', min: 2, max: 3 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:glock_17', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m1911', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:db_short', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:p320', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:sight_acro_pistol', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:light_extended_mag_1', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:iron_backpack', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:pickup_upgrade', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:magnet_upgrade', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_soviet_soldier_helmet', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_soviet_soldier_chestplate', min: 1, max: 1 },
+      { id: 'fracturepoint:nvg_battery', min: 1, max: 2 },
       { id: 'trydeas_meleez:crowbar', min: 1, max: 1 },
-      { id: 'trydeas_meleez:baseball_bat', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:9mm', min: 16, max: 32 },
-      { id: 'tacz:ammo', ammoId: 'tacz:12g', min: 8, max: 16 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:glock_17', fireMode: 'SEMI', min: 1, max: 1 }
+      { id: 'trydeas_meleez:machete', min: 1, max: 1 },
+      { id: 'apothic_enchanting:weapon_tome', min: 1, max: 1 }
     ],
     2: [
-      { id: 'minecraft:iron_ingot', min: 10, max: 20 },
-      { id: 'create:zinc_ingot', min: 6, max: 12 },
-      { id: 'minecraft:gold_ingot', min: 4, max: 10 },
-      { id: 'minecraft:gunpowder', min: 8, max: 16 },
-      { id: 'create:iron_sheet', min: 6, max: 12 },
-      { id: 'create:mechanical_bearing', min: 1, max: 2 },
-      { id: 'farmersdelight:beef_stew', min: 2, max: 4 },
-      { id: 'trydeas_meleez:machete', min: 1, max: 1 },
-      { id: 'trydeas_meleez:firefighter_axe', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:9mm', min: 24, max: 40 },
-      { id: 'tacz:ammo', ammoId: 'tacz:45acp', min: 16, max: 32 },
-      { id: 'tacz:ammo', ammoId: 'tacz:12g', min: 12, max: 24 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m1911', fireMode: 'SEMI', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:sight_acro_pistol', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_soviet_soldier_helmet', min: 1, max: 1 }
-    ],
-    3: [
-      { id: 'create:brass_ingot', min: 8, max: 16 },
-      { id: 'create:brass_sheet', min: 6, max: 12 },
-      { id: 'minecraft:blaze_rod', min: 3, max: 6 },
-      { id: 'minecraft:quartz', min: 8, max: 16 },
-      { id: 'create:precision_mechanism', min: 1, max: 3 },
-      { id: 'create:electron_tube', min: 2, max: 5 },
-      { id: 'create:builders_tea', min: 2, max: 4 },
-      { id: 'minecraft:golden_apple', min: 1, max: 3 },
+      { id: 'numismatics:sprocket', min: 2, max: 6 },
+      { id: 'numismatics:cog', min: 1, max: 2 },
+      { id: 'tacz:ammo', ammoId: 'tacz:9mm', min: 32, max: 60 },
+      { id: 'tacz:ammo', ammoId: 'tacz:45acp', min: 24, max: 48 },
+      { id: 'tacz:ammo', ammoId: 'tacz:12g', min: 20, max: 36 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:m67', min: 2, max: 4 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:molotov', min: 2, max: 4 },
+      { id: 'immersive_healing:first_aid_kit', min: 1, max: 2 },
+      { id: 'create:precision_mechanism', min: 1, max: 2 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:b93r', fireMode: 'BURST', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:cz75', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m1866', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m1897', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hk_mk23', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:sight_coyote', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_fmj', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:gold_backpack', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:stack_upgrade_tier_1', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_soviet_officer_helmet', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_soviet_officer_chestplate', min: 1, max: 1 },
       { id: 'trydeas_meleez:ka-bar', min: 1, max: 1 },
       { id: 'trydeas_meleez:kukri', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:9mm', min: 24, max: 48 },
-      { id: 'tacz:ammo', ammoId: 'tacz:762x25', min: 24, max: 40 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:cz75', fireMode: 'SEMI', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:sight_coyote', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:light_extended_mag_1', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_soviet_soldier_chestplate', min: 1, max: 1 },
-      { id: 'fracturepoint:steel_plate', min: 2, max: 5 }
+      { id: 'apothic_enchanting:helmet_tome', min: 1, max: 1 }
     ],
-    4: [
-      { id: 'createbigcannons:cast_iron_ingot', min: 8, max: 16 },
-      { id: 'createbigcannons:bronze_ingot', min: 6, max: 12 },
-      { id: 'minecraft:obsidian', min: 6, max: 12 },
-      { id: 'createdieselgenerators:crude_oil_bucket', min: 1, max: 2 },
-      { id: 'create:brass_sheet', min: 6, max: 12 },
-      { id: 'minecraft:diamond', min: 2, max: 5 },
-      { id: 'farmersdelight:roast_chicken', min: 1, max: 2 },
-      { id: 'trydeas_meleez:katana', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:556x45', min: 18, max: 36 },
-      { id: 'tacz:ammo', ammoId: 'tacz:762x39', min: 18, max: 36 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m1897', fireMode: 'SEMI', min: 1, max: 1 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:uzi', fireMode: 'AUTO', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:muzzle_silencer_phantom_s1', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_fmj', min: 1, max: 1 },
-      { id: 'fracturepoint:steel_plate', min: 2, max: 5 },
-      { id: 'packengine:fracturepoint_nato_shturmovik_chestplate', min: 1, max: 1 }
-    ],
-    5: [
+    3: [
+      { id: 'numismatics:cog', min: 1, max: 3 },
+      { id: 'create:precision_mechanism', min: 2, max: 4 },
       { id: 'createbigcannons:autocannon_cartridge', min: 8, max: 16 },
       { id: 'createbigcannons:ap_autocannon_round', min: 6, max: 12 },
-      { id: 'createdieselgenerators:diesel_bucket', min: 1, max: 3 },
-      { id: 'createdieselgenerators:engine_piston', min: 2, max: 5 },
-      { id: 'minecraft:diamond', min: 3, max: 6 },
-      { id: 'create:sturdy_sheet', min: 4, max: 8 },
-      { id: 'brewinandchewin:fiery_fondue', min: 1, max: 2 },
-      { id: 'trydeas_meleez:tomahawk', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:762x39', min: 24, max: 48 },
-      { id: 'tacz:ammo', ammoId: 'tacz:545x39', min: 24, max: 48 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:ak47', fireMode: 'AUTO', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:extended_mag_2', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:grip_magpul_afg', min: 1, max: 1 },
-      { id: 'fracturepoint:ceramic_tile', min: 2, max: 5 },
-      { id: 'fracturepoint:nvg_battery', min: 1, max: 3 },
+      { id: 'cbc_more_content:small_mine', min: 2, max: 4 },
+      { id: 'cbc_more_content:claymore', min: 2, max: 3 },
+      { id: 'tacz:ammo', ammoId: 'tacz:556x45', min: 24, max: 44 },
+      { id: 'tacz:ammo', ammoId: 'tacz:762x39', min: 24, max: 44 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:m67', min: 3, max: 5 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:rgn', min: 2, max: 4 },
+      { id: 'packengine:fracturepoint_steel_plate_level_iii', min: 2, max: 3 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:uzi', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:ump45', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m870', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:kar98', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m16a1', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:sight_exp3', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:muzzle_silencer_phantom_s1', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:extended_mag_1', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:gold_backpack', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:refill_upgrade', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_nato_helmet', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_nato_shturmovik_chestplate', min: 1, max: 1 },
       { id: 'packengine:fracturepoint_beta7_nvg_helmet', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_beta7_chestplate', min: 1, max: 1 }
+      { id: 'trydeas_meleez:katana', min: 1, max: 1 },
+      { id: 'born_in_chaos_v1:shell_mace', min: 1, max: 1 },
+      { id: 'apothic_enchanting:bow_tome', min: 1, max: 1 }
     ],
-    6: [
-      { id: 'minecraft:diamond', min: 4, max: 8 },
-      { id: 'minecraft:amethyst_shard', min: 8, max: 16 },
-      { id: 'minecraft:experience_bottle', min: 6, max: 14 },
-      { id: 'create:sturdy_sheet', min: 5, max: 10 },
-      { id: 'minecraft:golden_apple', min: 2, max: 4 },
-      { id: 'create:precision_mechanism', min: 2, max: 4 },
-      { id: 'born_in_chaos_v1:armor_plate_from_dark_metal', min: 2, max: 4 },
-      { id: 'born_in_chaos_v1:sharpened_dark_metal_sword', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:556x45', min: 24, max: 48 },
-      { id: 'tacz:ammo', ammoId: 'tacz:308', min: 12, max: 24 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m4a1', fireMode: 'AUTO', min: 1, max: 1 },
+    4: [
+      { id: 'numismatics:cog', min: 2, max: 5 },
+      { id: 'create:sturdy_sheet', min: 4, max: 8 },
+      { id: 'createbigcannons:ap_shell', min: 2, max: 4 },
+      { id: 'createbigcannons:he_shell', min: 2, max: 4 },
+      { id: 'cbc_more_content:bounding_mine', min: 2, max: 4 },
+      { id: 'cbc_more_content:small_bomb', min: 1, max: 2 },
+      { id: 'createdieselgenerators:engine_piston', min: 2, max: 5 },
+      { id: 'tacz:ammo', ammoId: 'tacz:556x45', min: 32, max: 56 },
+      { id: 'tacz:ammo', ammoId: 'tacz:762x39', min: 32, max: 56 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:m67', min: 3, max: 6 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:c4', min: 1, max: 2 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:ak47', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hk_mp5a5', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hk_g3', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m16a4', fireMode: 'BURST', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:scar_l', fireMode: 'AUTO', min: 1, max: 1 },
       { id: 'tacz:attachment', attachmentId: 'tacz:scope_acog_ta31', min: 1, max: 1 },
       { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_hp', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:extended_mag_2', min: 1, max: 1 },
+      { id: 'createdieselgenerators:diesel_engine', min: 1, max: 1 },
+      { id: 'fracturepoint:backpack_upgrade_tier2', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_nato_mg_chestplate', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_nato_sqad_leader_helmet', min: 1, max: 1 },
+      { id: 'born_in_chaos_v1:sharpened_dark_metal_sword', min: 1, max: 1 },
+      { id: 'trydeas_meleez:tomahawk', min: 1, max: 1 },
+      { id: 'apothic_enchanting:improved_scrap_tome', min: 1, max: 1 }
+    ],
+    5: [
+      { id: 'numismatics:crown', min: 1, max: 2 },
+      { id: 'cbcmodernwarfare:era_block', min: 4, max: 8 },
+      { id: 'cbcmodernwarfare:composite_block', min: 4, max: 8 },
+      { id: 'cbcmodernwarfare:apds_autocannon_round', min: 8, max: 16 },
+      { id: 'cbcmodernwarfare:he_autocannon_round', min: 8, max: 16 },
+      { id: 'cbc_at:apds_item', min: 4, max: 8 },
+      { id: 'cbc_more_content:c4', min: 1, max: 3 },
+      { id: 'tacz:ammo', ammoId: 'tacz:556x45', min: 40, max: 64 },
+      { id: 'tacz:ammo', ammoId: 'tacz:308', min: 20, max: 36 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:rgn', min: 3, max: 5 },
+      { id: 'packengine:fracturepoint_ceramic_plate_level_iv', min: 2, max: 3 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m4a1', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:ak12', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:ak74m', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mk18', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:spas_12', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:scope_elcan_4x', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_slug', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:diamond_backpack', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:advanced_magnet_upgrade', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:stack_upgrade_tier_2', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_beta7_nvg_helmet', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_beta7_chestplate', min: 1, max: 1 },
       { id: 'packengine:fracturepoint_beta7_nvg_helmet_ash', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_sso_soldier_chestplate', min: 1, max: 1 }
+      { id: 'trydeas_meleez:longsword', min: 1, max: 1 },
+      { id: 'born_in_chaos_v1:soul_cutlass', min: 1, max: 1 },
+      { id: 'apothic_enchanting:extraction_tome', min: 1, max: 1 }
+    ],
+    6: [
+      { id: 'numismatics:crown', min: 1, max: 3 },
+      { id: 'cbcmodernwarfare:hvap_autocannon_round', min: 8, max: 16 },
+      { id: 'cbcmodernwarfare:heap_shell', min: 2, max: 4 },
+      { id: 'cbc_at:armor_piercing_cartridge', min: 4, max: 8 },
+      { id: 'cbc_more_content:medium_bomb', min: 1, max: 2 },
+      { id: 'cbc_more_content:s8_rocket', min: 4, max: 8 },
+      { id: 'createdieselgenerators:engine_turbocharger', min: 1, max: 2 },
+      { id: 'tacz:ammo', ammoId: 'tacz:46x30', min: 32, max: 60 },
+      { id: 'tacz:ammo', ammoId: 'tacz:308', min: 24, max: 44 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:m67', min: 4, max: 8 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hk416d', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hk_mp7a1', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:g36k', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:qbz_191', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m700', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:laser_peq15', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:scope_hamr', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_overpressure_recoil', min: 1, max: 1 },
+      { id: 'fracturepoint:fsb_shield', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_beta7_nvg_helmet_ash', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_fsb_squad_leader_chestplate', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_beta7_nvg_helmet_slate', min: 1, max: 1 },
+      { id: 'born_in_chaos_v1:darkwarblade', min: 1, max: 1 },
+      { id: 'trydeas_meleez:tactical_kama', min: 1, max: 1 }
     ],
     7: [
-      { id: 'createaddition:copper_wire', min: 10, max: 20 },
-      { id: 'createaddition:electrum_ingot', min: 5, max: 10 },
+      { id: 'numismatics:crown', min: 2, max: 4 },
+      { id: 'createaddition:capacitor', min: 2, max: 4 },
       { id: 'createaddition:electrum_sheet', min: 4, max: 8 },
-      { id: 'createaddition:capacitor', min: 1, max: 3 },
-      { id: 'minecraft:redstone', min: 12, max: 24 },
-      { id: 'create:precision_mechanism', min: 2, max: 4 },
-      { id: 'brewinandchewin:horror_lasagna', min: 1, max: 2 },
-      { id: 'trydeas_meleez:longsword', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:46x30', min: 24, max: 48 },
-      { id: 'tacz:ammo', ammoId: 'tacz:308', min: 16, max: 32 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hk416d', fireMode: 'AUTO', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:laser_peq15', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_overpressure_recoil', min: 1, max: 1 },
-      { id: 'born_in_chaos_v1:armor_plate_from_dark_metal', min: 3, max: 6 },
-      { id: 'packengine:fracturepoint_ratnik_chestplate', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_beta7_nvg_helmet_slate', min: 1, max: 1 }
-    ],
-    8: [
-      { id: 'create:sturdy_sheet', min: 6, max: 12 },
-      { id: 'createaddition:electrum_ingot', min: 6, max: 12 },
-      { id: 'createbigcannons:ap_autocannon_round', min: 8, max: 16 },
-      { id: 'minecraft:netherite_scrap', min: 2, max: 4 },
-      { id: 'create:precision_mechanism', min: 2, max: 5 },
-      { id: 'minecraft:golden_apple', min: 2, max: 4 },
-      { id: 'born_in_chaos_v1:darkwarblade', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:308', min: 18, max: 36 },
-      { id: 'tacz:ammo', ammoId: 'tacz:57x28', min: 24, max: 48 },
+      { id: 'cbcmodernwarfare:hefrag_shell', min: 2, max: 4 },
+      { id: 'cbc_more_content:s8_rocket', min: 6, max: 12 },
+      { id: 'tacz:ammo', ammoId: 'tacz:308', min: 28, max: 48 },
+      { id: 'tacz:ammo', ammoId: 'tacz:338', min: 14, max: 26 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:c4', min: 2, max: 4 },
+      { id: 'packengine:fracturepoint_composite_plate_level_iv', min: 2, max: 3 },
       { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:scar_h', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:p90', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:vector45', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:deagle_golden', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:rpk', fireMode: 'AUTO', min: 1, max: 1 },
       { id: 'tacz:attachment', attachmentId: 'tacz:extended_mag_3', min: 1, max: 1 },
       { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_he', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_killa_chestplate', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_killa_helmet', min: 1, max: 1 }
-    ],
-    9: [
-      { id: 'minecraft:experience_bottle', min: 10, max: 20 },
-      { id: 'minecraft:lapis_lazuli', min: 12, max: 24 },
-      { id: 'minecraft:diamond', min: 4, max: 8 },
-      { id: 'minecraft:enchanted_golden_apple', min: 1, max: 1 },
-      { id: 'create:brass_ingot', min: 10, max: 18 },
-      { id: 'farmersdelight:honey_glazed_ham', min: 1, max: 2 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:scope_vudu', min: 1, max: 1 },
+      { id: 'createaddition:electric_motor', min: 1, max: 1 },
+      { id: 'fracturepoint:backpack_upgrade_tier3', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_beta7_nvg_helmet_slate', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_fsb_machine_gunner_chestplate', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_iz_helmet_ops', min: 1, max: 1 },
       { id: 'born_in_chaos_v1:nightmare_scythe', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:338', min: 10, max: 20 },
-      { id: 'tacz:ammo', ammoId: 'tacz:556x45', min: 30, max: 52 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mk14', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'trydeas_meleez:first_blood', min: 1, max: 1 },
+      { id: 'cataclysm:belt_of_beginner', min: 1, max: 1 }
+    ],
+    8: [
+      { id: 'numismatics:crown', min: 3, max: 6 },
+      { id: 'numismatics:sun', min: 1, max: 2 },
+      { id: 'create_radar:guided_fuze', min: 2, max: 4 },
+      { id: 'cbcmodernwarfare:apfsds_mediumcannon_cartridge', min: 2, max: 4 },
+      { id: 'cbc_more_content:large_bomb', min: 1, max: 2 },
+      { id: 'tacz:ammo', ammoId: 'tacz:68x51fury', min: 28, max: 52 },
+      { id: 'tacz:ammo', ammoId: 'tacz:40mm', min: 4, max: 8 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:m67', min: 5, max: 8 },
+      { id: 'minecraft:enchanted_golden_apple', min: 1, max: 2 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mcx_spear_lt', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:aug', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:pkm', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:fn_evolys', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:scar_mk20', fireMode: 'SEMI', min: 1, max: 1 },
       { id: 'tacz:attachment', attachmentId: 'tacz:scope_lpvo_1_6', min: 1, max: 1 },
       { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_i', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_beta7_nvg_helmet_slate', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_iz_machine_gunner_chestplate_ops', min: 1, max: 1 }
+      { id: 'tacz_turrets:brass_turret', min: 1, max: 1 },
+      { id: 'tacz_turrets:laser_designator', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:netherite_backpack', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:stack_upgrade_tier_3', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_killa_chestplate', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_killa_helmet', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_rys_t_black_helmet', min: 1, max: 1 },
+      { id: 'born_in_chaos_v1:great_reaper_axe', min: 1, max: 1 },
+      { id: 'cataclysm:black_steel_targe', min: 1, max: 1 }
+    ],
+    9: [
+      { id: 'numismatics:crown', min: 4, max: 8 },
+      { id: 'numismatics:sun', min: 1, max: 2 },
+      { id: 'create_radar:advanced_proxy_fuze', min: 2, max: 4 },
+      { id: 'cbc_at:apdsfs_item', min: 4, max: 8 },
+      { id: 'cbc_more_content:aim9', min: 1, max: 2 },
+      { id: 'tacz:ammo', ammoId: 'tacz:338', min: 22, max: 38 },
+      { id: 'tacz:ammo', ammoId: 'tacz:50bmg', min: 10, max: 20 },
+      { id: 'tacz:ammo', ammoId: 'tacz:rpg_rocket', min: 2, max: 5 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:rgn', min: 5, max: 8 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m249', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:fn_fal', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:svd', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:ai_awp', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:rpg7', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:scope_reap_ir', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:sniper_extended_mag_3', min: 1, max: 1 },
+      { id: 'tacz_turrets:brass_turret', min: 1, max: 1 },
+      { id: 'tacz_turrets:industrial_turret', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:everlasting_upgrade', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_iz_machine_gunner_chestplate_ops', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_rys_t_olive_helmet', min: 1, max: 1 },
+      { id: 'fracturepoint:tagilla_molot', min: 1, max: 1 },
+      { id: 'trydeas_meleez:first_blood_2', min: 1, max: 1 },
+      { id: 'cataclysm:ancient_spear', min: 1, max: 1 }
     ],
     10: [
-      { id: 'create:sturdy_sheet', min: 8, max: 14 },
-      { id: 'minecraft:diamond', min: 5, max: 10 },
-      { id: 'minecraft:netherite_scrap', min: 2, max: 5 },
-      { id: 'minecraft:blaze_rod', min: 5, max: 10 },
-      { id: 'createdieselgenerators:diesel_bucket', min: 2, max: 4 },
-      { id: 'create:precision_mechanism', min: 3, max: 5 },
-      { id: 'fracturepoint:tagilla_molot', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:50bmg', min: 6, max: 16 },
-      { id: 'tacz:ammo', ammoId: 'tacz:68x51fury', min: 18, max: 36 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mcx_spear_lt', fireMode: 'AUTO', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:scope_reap_ir', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:muzzle_silencer_wraith', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_tagilla_chestplate', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_tagilla_helmet', min: 1, max: 1 }
-    ],
-    11: [
-      { id: 'goingnuclear:crushed_uranium_ore', min: 6, max: 12 },
-      { id: 'minecraft:netherite_ingot', min: 1, max: 3 },
-      { id: 'celestech:basic_circuit', min: 3, max: 6 },
-      { id: 'create:sturdy_sheet', min: 8, max: 14 },
-      { id: 'goingnuclear:dosimeter', min: 1, max: 1 },
-      { id: 'minecraft:golden_apple', min: 3, max: 6 },
-      { id: 'born_in_chaos_v1:great_reaper_axe', min: 1, max: 1 },
-      { id: 'tacz:ammo', ammoId: 'tacz:50bmg', min: 8, max: 18 },
-      { id: 'tacz:ammo', ammoId: 'tacz:40mm', min: 3, max: 8 },
-      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m249', fireMode: 'AUTO', min: 1, max: 1 },
-      { id: 'tacz:attachment', attachmentId: 'tacz:scope_xm157', min: 1, max: 1 },
-      { id: 'packengine:fracturepoint_sso_machine_gunner_chestplate', min: 1, max: 1 },
-      { id: 'celestech:neural_visor', min: 1, max: 1 }
-    ],
-    12: [
-      { id: 'celestech:basic_circuit', min: 4, max: 8 },
-      { id: 'celestech:battery_cell_1', min: 1, max: 3 },
-      { id: 'minecraft:netherite_ingot', min: 2, max: 4 },
-      { id: 'goingnuclear:crushed_uranium_ore', min: 8, max: 16 },
-      { id: 'celestech:basic_analysis_chip', min: 1, max: 2 },
-      { id: 'celestech:cadence_chip_1', min: 1, max: 2 },
-      { id: 'minecraft:enchanted_golden_apple', min: 1, max: 2 },
-      { id: 'tacz:ammo', ammoId: 'tacz:50bmg', min: 12, max: 24 },
-      { id: 'tacz:ammo', ammoId: 'tacz:rpg_rocket', min: 2, max: 4 },
+      { id: 'numismatics:sun', min: 1, max: 3 },
+      { id: 'cbcmodernwarfare:infrared_seeker_guidance', min: 1, max: 2 },
+      { id: 'cbc_at:ap_rocket_item', min: 4, max: 8 },
+      { id: 'tacz:ammo', ammoId: 'tacz:50bmg', min: 14, max: 26 },
+      { id: 'tacz:ammo', ammoId: 'tacz:40mm', min: 6, max: 12 },
+      { id: 'tacz:ammo', ammoId: 'tacz:rpg_rocket', min: 3, max: 6 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:c4', min: 3, max: 5 },
+      { id: 'minecraft:enchanted_golden_apple', min: 2, max: 3 },
       { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:aa12', fireMode: 'AUTO', min: 1, max: 1 },
       { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m107', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m95', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mrad', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hm50b', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:scope_xm157', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:shotgun_extended_mag_3', min: 1, max: 1 },
+      { id: 'tacz_turrets:industrial_turret', min: 1, max: 1 },
+      { id: 'tacz_turrets:modern_turret', min: 1, max: 1 },
+      { id: 'let_it_walk:walker_core', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:xp_pump_upgrade', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_tagilla_chestplate', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_tagilla_helmet', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_sso_squad_leader_chestplate', min: 1, max: 1 },
+      { id: 'cataclysm:azure_sea_shield', min: 1, max: 1 }
+    ],
+    11: [
+      { id: 'numismatics:sun', min: 2, max: 4 },
+      { id: 'goingnuclear:yellowcake', min: 3, max: 6 },
+      { id: 'goingnuclear:graphite_moderator', min: 2, max: 4 },
+      { id: 'celestech:basic_circuit', min: 3, max: 6 },
+      { id: 'celestech:battery_cell_1', min: 1, max: 3 },
+      { id: 'tacz:ammo', ammoId: 'tacz:50bmg', min: 16, max: 32 },
+      { id: 'tacz:ammo', ammoId: 'tacz:40mm', min: 8, max: 14 },
+      { id: 'tacz:ammo', ammoId: 'tacz:rpg_rocket', min: 4, max: 7 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:m67', min: 6, max: 12 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m107', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:aa12', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:minigun', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m95', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mrad', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz_turrets:industrial_turret', min: 1, max: 1 },
+      { id: 'tacz_turrets:modern_turret', min: 1, max: 1 },
+      { id: 'goingnuclear:dosimeter', min: 1, max: 1 },
+      { id: 'goingnuclear:geiger_counter', min: 1, max: 1 },
+      { id: 'celestech:neural_visor', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_sso_machine_gunner_chestplate', min: 1, max: 1 },
+      { id: 'packengine:fracturepoint_sso_machine_gunner_helmet', min: 1, max: 1 },
+      { id: 'sophisticatedbackpacks:stack_upgrade_tier_4', min: 1, max: 1 }
+    ],
+    12: [
+      { id: 'numismatics:sun', min: 3, max: 6 },
+      { id: 'celestech:advanced_analysis_chip', min: 1, max: 2 },
+      { id: 'celestech:cadence_chip_3', min: 1, max: 2 },
+      { id: 'celestech:capacity_chip_3', min: 1, max: 2 },
+      { id: 'celestech:efficiency_chip_3', min: 1, max: 2 },
+      { id: 'tacz:ammo', ammoId: 'tacz:50bmg', min: 24, max: 40 },
+      { id: 'tacz:ammo', ammoId: 'tacz:rpg_rocket', min: 5, max: 9 },
+      { id: 'lrtactical:throwable', throwableId: 'lrtactical:c4', min: 4, max: 8 },
+      { id: 'minecraft:enchanted_golden_apple', min: 2, max: 4 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:minigun', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:m107', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:aa12', fireMode: 'AUTO', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:hm50b', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:rpg7', fireMode: 'SEMI', min: 1, max: 1 },
+      { id: 'tacz:attachment', attachmentId: 'tacz:scope_xm157', min: 1, max: 1 },
       { id: 'tacz:attachment', attachmentId: 'tacz:ammo_mod_he', min: 1, max: 1 },
+      { id: 'tacz_turrets:modern_turret', min: 1, max: 1 },
+      { id: 'tacz_turrets:industrial_turret', min: 1, max: 1 },
+      { id: 'tacz_turrets:laser_designator', min: 1, max: 1 },
       { id: 'celestech:hyperadvanced_neural_visor', min: 1, max: 1 },
+      { id: 'celestech:auto_aim_chip', min: 1, max: 1 },
+      { id: 'celestech:combat_drone', min: 1, max: 1 },
+      { id: 'cbc_more_content:moab', min: 1, max: 1 },
       { id: 'packengine:fracturepoint_sso_machine_gunner_chestplate', min: 1, max: 1 }
     ]
   }
+  IA.VAULT_STAGE_POOLS = VAULT_STAGE_POOLS
 
   IA.forts = {}         // teamId -> fort obj
   IA.activeSieges = {}  // teamId -> siege state
@@ -375,6 +521,16 @@
     }
   }
 
+  function parseJsonObj(str) {
+    if (!str) return {}
+    try {
+      var parsed = JSON.parse(String(str))
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {}
+    } catch (e) {
+      return {}
+    }
+  }
+
   var fortsLoaded = false
 
   function loadFortsFromServer(server) {
@@ -419,6 +575,7 @@
         bonusClaimsGranted: ft.contains('bonusClaimsGranted') ? ft.getInt('bonusClaimsGranted') : 0,
         vaultItems: parseJsonArr(ft.getString('vaultItemsJson')),
         salvageItems: parseJsonArr(ft.getString('salvageItemsJson')),
+        damagedBlocks: parseJsonObj(ft.contains('damagedBlocksJson') ? ft.getString('damagedBlocksJson') : ''),
         _salvageDirty: false
       }
     })
@@ -469,6 +626,7 @@
     ft.putInt('bonusClaimsGranted', fort.bonusClaimsGranted || 0)
     ft.putString('vaultItemsJson', JSON.stringify(fort.vaultItems || []))
     ft.putString('salvageItemsJson', JSON.stringify(fort.salvageItems || []))
+    ft.putString('damagedBlocksJson', JSON.stringify(fort.damagedBlocks || {}))
     fort._salvageDirty = false
     tag.put(fort.teamId, ft)
     sdata.put('ia_forts', tag)
@@ -487,12 +645,45 @@
   IA.removeFort = removeFort
 
   function vaultSpecKey(item) {
-    return String(item.id || '') + '|' + String(item.gunId || '') + '|' + String(item.ammoId || '') + '|' + String(item.attachmentId || '')
+    return String(item.id || '') + '|' + String(item.gunId || '') + '|' + String(item.ammoId || '') + '|' + String(item.attachmentId || '') + '|' + String(item.throwableId || '')
+  }
+
+  function isVaultSpecNonStackable(spec) {
+    if (!spec) return false
+    if (spec.gunId || spec.attachmentId) return true
+    if (spec.ammoId || spec.throwableId) return false
+    if (spec.min === 1 && spec.max === 1) {
+      try {
+        var sample = IA.buildSpecItemStack ? IA.buildSpecItemStack(spec, 1) : Item.of(spec.id, 1)
+        if (sample && !sample.isEmpty()) return sample.getMaxStackSize() <= 1
+      } catch (e) {}
+      return true
+    }
+    return false
+  }
+
+  function pickDistinctVaultNonStack(baseStage, seenMap) {
+    var st = Math.max(1, Math.min(12, Math.floor(baseStage || 1)))
+    var stagesToTry = [IA.rollSiegePreviewStage ? IA.rollSiegePreviewStage(st) : st, st, Math.min(12, st + 1), Math.min(12, st + 2), Math.max(1, st - 1)]
+    for (var s = 0; s < stagesToTry.length; s++) {
+      var pool = VAULT_STAGE_POOLS[stagesToTry[s]]
+      if (!pool) continue
+      var cands = []
+      for (var i = 0; i < pool.length; i++) {
+        var p = pool[i]
+        if (!isVaultSpecNonStackable(p)) continue
+        var k = vaultSpecKey(p)
+        if (!seenMap[k]) cands.push({ spec: p, key: k, stage: stagesToTry[s] })
+      }
+      if (cands.length > 0) {
+        return cands[Math.floor(Math.random() * cands.length)]
+      }
+    }
+    return null
   }
 
   IA.rollWarVaultBank = function (server, fort, stage, mDiff) {
     var st = Math.max(1, Math.min(12, Math.floor(stage || 1)))
-    var curPool = VAULT_STAGE_POOLS[st] || VAULT_STAGE_POOLS[1]
     var stacks = 10 + Math.floor(Math.random() * 5)
 
     if (!fort.vaultItems) fort.vaultItems = []
@@ -503,32 +694,39 @@
 
     var addedCount = 0
     for (var i = 0; i < stacks; i++) {
-      var usePreview = (st < 12) && (Math.random() < 0.12)
-      var pool = curPool
-      if (usePreview) {
-        if (st >= 5 && st <= 10) {
-          var midSt = 5 + Math.floor(Math.random() * 6)
-          pool = VAULT_STAGE_POOLS[midSt] || curPool
+      var rolledSt = IA.rollSiegePreviewStage ? IA.rollSiegePreviewStage(st) : st
+      var pool = VAULT_STAGE_POOLS[rolledSt] || VAULT_STAGE_POOLS[st] || VAULT_STAGE_POOLS[1]
+      var pick = pool[Math.floor(Math.random() * pool.length)]
+      var key = vaultSpecKey(pick)
+
+      // Avoid banking duplicate non-stackables
+      if (isVaultSpecNonStackable(pick) && byKey[key]) {
+        var alt = pickDistinctVaultNonStack(rolledSt, byKey)
+        if (alt) {
+          pick = alt.spec
+          key = alt.key
+          rolledSt = alt.stage
         } else {
-          pool = VAULT_STAGE_POOLS[Math.min(12, st + 1)] || curPool
+          continue
         }
       }
-      var pick = pool[Math.floor(Math.random() * pool.length)]
+
       var amt = Math.max(1, pick.min + Math.floor(Math.random() * (pick.max - pick.min + 1)))
-      var key = vaultSpecKey(pick)
-      if (byKey[key]) {
+      if (byKey[key] && !isVaultSpecNonStackable(pick)) {
         byKey[key].count += amt
-        byKey[key].stage = Math.max(byKey[key].stage || st, st)
+        byKey[key].stage = Math.max(byKey[key].stage || rolledSt, rolledSt)
       } else {
-        var entry = { id: pick.id, count: amt, stage: st }
+        var entry = { id: pick.id, count: isVaultSpecNonStackable(pick) ? 1 : amt, stage: rolledSt }
         if (pick.gunId) entry.gunId = pick.gunId
         if (pick.fireMode) entry.fireMode = pick.fireMode
         if (pick.ammoId) entry.ammoId = pick.ammoId
         if (pick.attachmentId) entry.attachmentId = pick.attachmentId
+        if (pick.throwableId) entry.throwableId = pick.throwableId
+        if (isVaultSpecNonStackable(pick)) entry.applySiegeAffix = true
         fort.vaultItems.push(entry)
         byKey[key] = entry
       }
-      addedCount += amt
+      addedCount += isVaultSpecNonStackable(pick) ? 1 : amt
     }
     fort.vaultRides = (fort.vaultRides || 0) + 1
     saveFort(server, fort)
@@ -982,6 +1180,7 @@
       bonusClaimsGranted: 0,
       vaultItems: [],
       salvageItems: [],
+      damagedBlocks: {},
       _salvageDirty: false
     }
     if ((meta.nextSiegeDay || 0) <= worldDay) {
@@ -1007,7 +1206,180 @@
     }
   })
 
-  // Outer 2-chunk ring is non-buildable by players; inner 3x3 is protected from non-team players in peacetime
+  // Outer 2-chunk ring is non-buildable by players (blocks side-face, multi-block, turret & deployer placement);
+  // inner 3x3 is protected from non-team players in peacetime.
+  var ringMsgCooldowns = {}
+
+  function isAdminCreativeBypass(player) {
+    return !!(player && player.hasPermissions && player.hasPermissions(2) && player.creative)
+  }
+
+  function isPlacementItemStack(stack) {
+    if (!stack || stack.isEmpty()) return false
+    var item = stack.getItem()
+    if (!item) return false
+    if (item instanceof BlockItem) return true
+    if (item instanceof BucketItem) return true
+    if (item instanceof MobBucketItem) return true
+    if (FlintAndSteelItem && (item instanceof FlintAndSteelItem)) return true
+    if (FireChargeItem && (item instanceof FireChargeItem)) return true
+    if (HangingEntityItem && (item instanceof HangingEntityItem)) return true
+    if (ArmorStandItem && (item instanceof ArmorStandItem)) return true
+    if (MinecartItem && (item instanceof MinecartItem)) return true
+    if (BoatItem && (item instanceof BoatItem)) return true
+    if (SpawnEggItem && (item instanceof SpawnEggItem)) return true
+    if (TurretItemTop && (item instanceof TurretItemTop)) return true
+    var id = ''
+    try { id = String(BuiltInRegistries.ITEM.getKey(item)) } catch (e) {}
+    if (id.indexOf('tacz_turrets:') === 0 && id.indexOf('_turret') !== -1) return true
+    if (id.indexOf('constructionstick') !== -1 || id.indexOf('schematic') !== -1 || id.indexOf('block_placer') !== -1) return true
+    return false
+  }
+
+  function tellPerimeterDenied(player, reason) {
+    if (!player || !player.isPlayer || !player.isPlayer()) return
+    var srv = player.level ? player.level.server : null
+    var now = srv ? srv.tickCount : 0
+    var u = String(player.uuid)
+    if (srv && now < (ringMsgCooldowns[u] || 0)) return
+    if (srv) ringMsgCooldowns[u] = now + 10
+    if (reason === 'ring') {
+      player.tell('§c[Frontier Fort] §7You cannot build in the Fort\'s 2-chunk outer spawn perimeter!')
+    } else if (reason === 'peacetime') {
+      player.tell('§c[Frontier Fort] §7Protected during peacetime.')
+    }
+  }
+
+  IA.isFortPerimeterPlacementBlocked = function (level, player, clickedPos, face, stack) {
+    if (!level || !clickedPos) return { blocked: false, reason: null, placePos: null, fort: null }
+    if (isAdminCreativeBypass(player)) return { blocked: false, reason: null, placePos: null, fort: null }
+    if (!isPlacementItemStack(stack)) return { blocked: false, reason: null, placePos: null, fort: null }
+
+    var dimStr = String(level.dimension)
+    var clickedState = null
+    try { clickedState = level.getBlockState(clickedPos) } catch (e) {}
+    var replaceable = false
+    try { replaceable = !!(clickedState && clickedState.canBeReplaced()) } catch (eR) {}
+    var placePos = (face != null && !replaceable) ? clickedPos.relative(face) : clickedPos
+    var hitPlace = IA.getFortChunkZone(dimStr, placePos.getX() >> 4, placePos.getZ() >> 4)
+    if (!hitPlace) return { blocked: false, reason: null, placePos: placePos, fort: null }
+
+    if (hitPlace.zone === 'ring') {
+      return { blocked: true, reason: 'ring', placePos: placePos, fort: hitPlace.fort }
+    }
+    var siege = IA.activeSieges ? IA.activeSieges[hitPlace.fort.teamId] : null
+    if (!(siege && siege.phase === 'active') && player && IA.getTeamId(player) !== hitPlace.fort.teamId && !(player.hasPermissions && player.hasPermissions(2))) {
+      return { blocked: true, reason: 'peacetime', placePos: placePos, fort: hitPlace.fort }
+    }
+    return { blocked: false, reason: null, placePos: placePos, fort: hitPlace.fort }
+  }
+
+  IA.isFortMultiPlaceBlocked = function (level, player, posList) {
+    if (!level || !posList) return { blocked: false, reason: null, pos: null }
+    if (isAdminCreativeBypass(player)) return { blocked: false, reason: null, pos: null }
+    var dimStr = String(level.dimension)
+    for (var i = 0; i < posList.length; i++) {
+      var bp = posList[i]
+      if (!bp) continue
+      var hit = IA.getFortChunkZone(dimStr, bp.getX() >> 4, bp.getZ() >> 4)
+      if (!hit) continue
+      if (hit.zone === 'ring') return { blocked: true, reason: 'ring', pos: bp }
+      var siege = IA.activeSieges ? IA.activeSieges[hit.fort.teamId] : null
+      if (!(siege && siege.phase === 'active') && player && IA.getTeamId(player) !== hit.fort.teamId && !(player.hasPermissions && player.hasPermissions(2))) {
+        return { blocked: true, reason: 'peacetime', pos: bp }
+      }
+    }
+    return { blocked: false, reason: null, pos: null }
+  }
+
+  // Layer 1: Intercept RightClickBlock before placement (catches side-face clicks from inner 3x3 or wild into ring)
+  try {
+    NativeEvents.onEvent(EventPriority.HIGHEST, 'net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock', function (event) {
+      IA.safeCall('04_fort:rightClickPerimeterLock', function () {
+        var level = event.getLevel()
+        if (!level || level.clientSide) return
+        var player = event.getEntity()
+        if (!player) return
+        var stack = player.getItemInHand(event.getHand())
+        var clickedPos = event.getPos()
+        var res = IA.isFortPerimeterPlacementBlocked(level, player, clickedPos, event.getFace(), stack)
+        if (!res.blocked) return
+
+        event.setUseItem(TriState.FALSE)
+        var hitClicked = IA.getFortChunkZone(String(level.dimension), clickedPos.getX() >> 4, clickedPos.getZ() >> 4)
+        var isShift = false
+        try { isShift = !!player.isShiftKeyDown() } catch (eS) {}
+        if (isShift || (hitClicked && hitClicked.zone === 'ring') || res.reason === 'peacetime') {
+          event.setCancellationResult(InteractionResult.FAIL)
+          event.setCanceled(true)
+        }
+        tellPerimeterDenied(player, res.reason)
+      })
+    })
+  } catch (e) {
+    IA.logError('04_fort:registerRightClickPerimeterLock', e)
+  }
+
+  // Layer 2: Multi-block snapshot guard (doors, beds, double chests, walls, Create multiblocks, Construction Sticks)
+  try {
+    NativeEvents.onEvent(EventPriority.HIGHEST, 'net.neoforged.neoforge.event.level.BlockEvent$EntityMultiPlaceEvent', function (event) {
+      IA.safeCall('04_fort:multiPlacePerimeterLock', function () {
+        var level = event.getLevel()
+        if (!level || level.clientSide) return
+        var entity = event.getEntity()
+        var player = entity && entity.isPlayer && entity.isPlayer() ? entity : null
+        var snaps = event.getReplacedBlockSnapshots()
+        if (!snaps || snaps.isEmpty()) return
+        var positions = []
+        for (var i = 0; i < snaps.size(); i++) {
+          var s = snaps.get(i)
+          if (s) positions.push(s.getPos())
+        }
+        var res = IA.isFortMultiPlaceBlocked(level, player, positions)
+        if (!res.blocked) return
+        event.setCanceled(true)
+        tellPerimeterDenied(player, res.reason)
+      })
+    })
+  } catch (e) {
+    IA.logError('04_fort:registerMultiPlacePerimeterLock', e)
+  }
+
+  // Layer 3: HIGHEST-priority single-block EntityPlaceEvent guard (FakePlayers, Deployers, edge bypasses)
+  try {
+    NativeEvents.onEvent(EventPriority.HIGHEST, 'net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent', function (event) {
+      IA.safeCall('04_fort:entityPlacePerimeterLock', function () {
+        var level = event.getLevel()
+        if (!level || level.clientSide) return
+        var placedState = event.getPlacedBlock()
+        if (placedState) {
+          var pId = String(BuiltInRegistries.BLOCK.getKey(placedState.getBlock()))
+          if (pId === 'kubejs:fort_core') return
+        }
+        var pos = event.getPos()
+        var hit = IA.getFortChunkZone(String(level.dimension), pos.getX() >> 4, pos.getZ() >> 4)
+        if (!hit) return
+        var entity = event.getEntity()
+        var player = entity && entity.isPlayer && entity.isPlayer() ? entity : null
+        if (hit.zone === 'ring') {
+          if (!isAdminCreativeBypass(player)) {
+            event.setCanceled(true)
+            tellPerimeterDenied(player, 'ring')
+          }
+          return
+        }
+        var siege = IA.activeSieges ? IA.activeSieges[hit.fort.teamId] : null
+        if (siege && siege.phase === 'active') return
+        if (player && IA.getTeamId(player) !== hit.fort.teamId && !(player.hasPermissions && player.hasPermissions(2))) {
+          event.setCanceled(true)
+          tellPerimeterDenied(player, 'peacetime')
+        }
+      })
+    })
+  } catch (e) {
+    IA.logError('04_fort:registerEntityPlacePerimeterLock', e)
+  }
+
   BlockEvents.placed(function (event) {
     if (event.level.clientSide) return
     var blockId = String(event.block.id)
@@ -1147,6 +1519,98 @@
     return false
   }
 
+  // Exact BlockState recorder for automatic Fort world restoration on Siege Win
+  IA.recordDamagedBlock = function (fort, level, pos, blockState) {
+    if (!fort || !level || !pos || !blockState) return false
+    try {
+      if (blockState.isAir() || !blockState.getFluidState().isEmpty()) return false
+      if (blockState.hasBlockEntity()) return false
+      var bId = String(BuiltInRegistries.BLOCK.getKey(blockState.getBlock()))
+      if (bId === 'minecraft:air' || bId === 'kubejs:fort_core' || bId.startsWith('lootr:')) return false
+      if (IA.isTempSiegeBlock && IA.isTempSiegeBlock(fort, pos)) return false
+      if (!fort.damagedBlocks) fort.damagedBlocks = {}
+      var bx = Math.floor(pos.x)
+      var by = Math.floor(pos.y)
+      var bz = Math.floor(pos.z)
+      var key = bx + ',' + by + ',' + bz
+      if (fort.damagedBlocks[key]) return false // preserve original pre-siege block
+      var nbtStr = String(NbtUtils.writeBlockState(blockState).toString())
+      fort.damagedBlocks[key] = { x: bx, y: by, z: bz, dim: String(level.dimension), nbt: nbtStr }
+      fort._salvageDirty = true
+      return true
+    } catch (e) {
+      IA.logError('04_fort:recordDamagedBlock', e)
+    }
+    return false
+  }
+
+  function restoreDamagedBatch(server, entries) {
+    if (!server || !entries || entries.length === 0) return
+    var batch = entries.slice(0, 24)
+    var rest = entries.slice(24)
+    var placed = 0
+    var lastLvl = null
+    var lastX = 0, lastY = 0, lastZ = 0
+    for (var i = 0; i < batch.length; i++) {
+      var e = batch[i]
+      if (!e || !e.nbt) continue
+      try {
+        var lvl = server.getLevel(e.dim)
+        if (!lvl) continue
+        var bp = new BlockPos(e.x, e.y, e.z)
+        var cur = lvl.getBlockState(bp)
+        var curId = String(BuiltInRegistries.BLOCK.getKey(cur.getBlock()))
+        if (curId === 'kubejs:fort_core' || curId.startsWith('lootr:')) continue
+        if (!cur.isAir() && cur.getFluidState().isEmpty() && !cur.canBeReplaced()) continue
+        var tag = TagParser.parseTag(String(e.nbt))
+        var getter = lvl.holderLookup ? lvl.holderLookup(Registries.BLOCK) : lvl.registryAccess().lookupOrThrow(Registries.BLOCK)
+        var restoredState = NbtUtils.readBlockState(getter, tag)
+        if (restoredState && !restoredState.isAir()) {
+          lvl.setBlock(bp, restoredState, 3)
+          lvl.sendParticles(ParticleTypes.HAPPY_VILLAGER, e.x + 0.5, e.y + 0.5, e.z + 0.5, 2, 0.25, 0.25, 0.25, 0.02)
+          placed++
+          lastLvl = lvl
+          lastX = e.x + 0.5
+          lastY = e.y + 0.5
+          lastZ = e.z + 0.5
+        }
+      } catch (err) {
+        IA.logError('04_fort:restoreDamagedBatch', err)
+      }
+    }
+    if (placed > 0 && lastLvl) {
+      try {
+        lastLvl.playSound(null, lastX, lastY, lastZ, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.7, 1.1)
+      } catch (eSnd) {}
+    }
+    if (rest.length > 0) {
+      IA.scheduleDelay(server, 2, function () {
+        restoreDamagedBatch(server, rest)
+      })
+    }
+  }
+
+  IA.restoreFortDamagedBlocks = function (server, fort, immediate) {
+    if (!server || !fort || !fort.damagedBlocks) return 0
+    var keys = Object.keys(fort.damagedBlocks)
+    if (keys.length === 0) return 0
+    var entries = []
+    for (var i = 0; i < keys.length; i++) {
+      entries.push(fort.damagedBlocks[keys[i]])
+    }
+    fort.damagedBlocks = {}
+    saveFort(server, fort)
+    if (immediate) {
+      while (entries.length > 0) {
+        var chunk = entries.splice(0, 24)
+        restoreDamagedBatch(server, chunk)
+      }
+    } else {
+      restoreDamagedBatch(server, entries)
+    }
+    return keys.length
+  }
+
   var FORT_RING_OFFSETS = []
   for (var rdx = -3; rdx <= 3; rdx++) {
     for (var rdz = -3; rdz <= 3; rdz++) {
@@ -1244,6 +1708,7 @@
   IA.forceAbandonFort = function (server, player, fort) {
     var siege = IA.activeSieges[fort.teamId]
     if (siege) {
+      if (IA.onSiegeEndedMechanics) IA.onSiegeEndedMechanics(server, fort.teamId)
       if (siege.telegraphBar) IA.destroyRaidBar(siege.telegraphBar)
       if (siege.encInstId) IA.abortEncounter(server, siege.encInstId, true)
       if (IA.clearEncounterMobs) IA.clearEncounterMobs(server, 'siege_summon_' + fort.teamId)
@@ -1288,6 +1753,7 @@
   IA.abortSiege = function (server, teamId) {
     var siege = IA.activeSieges[teamId]
     if (!siege) return false
+    if (IA.onSiegeEndedMechanics) IA.onSiegeEndedMechanics(server, teamId)
     if (siege.telegraphBar) IA.destroyRaidBar(siege.telegraphBar)
     if (siege.encInstId) IA.abortEncounter(server, siege.encInstId, true)
     if (IA.clearEncounterMobs) IA.clearEncounterMobs(server, 'siege_summon_' + teamId)
@@ -1295,7 +1761,10 @@
     delete IA.activeSieges[teamId]
     IA.activeSiegeNight = Object.keys(IA.activeSieges).length > 0
     var fort = IA.forts[teamId]
-    if (fort) IA.applyFortOpacRules(server, fort, 'peacetime')
+    if (fort) {
+      IA.applyFortOpacRules(server, fort, 'peacetime')
+      if (IA.restoreFortDamagedBlocks) IA.restoreFortDamagedBlocks(server, fort, false)
+    }
     return true
   }
 
@@ -1512,6 +1981,19 @@
     siegeState.coreIntegrity = 100
     siegeState.lastEngagementTick = server.tickCount
     siegeState.suppressionTicks = 0
+    siegeState.tempBlocks = {}
+    siegeState.objectives = {}
+    siegeState.modifiers = []
+    siegeState.bonusVaultMult = 0.0
+    siegeState.assaultVector = null
+    var trigSnap = IA.computePartySnapshot(level, fort.x, fort.y, fort.z, trigPlayer)
+    var encObjPre = IA.findEncounter ? IA.findEncounter(encId) : null
+    if (IA.resolveSiegeConfig) {
+      siegeState._resolvedCfg = IA.resolveSiegeConfig(teamId, Math.max(1, trigSnap.sEff), encObjPre)
+      siegeState.modifiers = siegeState._resolvedCfg.modifiers || []
+      siegeState.waveModifiers = siegeState._resolvedCfg.waveModifiers || {}
+      siegeState.waveObjectives = siegeState._resolvedCfg.waveObjectives || {}
+    }
     IA.activeSieges[teamId] = siegeState
 
     IA.applyFortOpacRules(server, fort, 'pve_siege')
@@ -1539,7 +2021,9 @@
         var wNum = inst.waveIndex + 1
         var wMax = inst.encounter.waves.length
         var integ = siegeState.coreIntegrity != null ? siegeState.coreIntegrity : 100
-        var title = 'FORT SIEGE: ' + inst.encounter.name + ' — Wave ' + wNum + '/' + wMax + ' | ' + alive + ' Left | Core: ' + Math.max(0, integ) + '%'
+        var objCnt = IA.countActiveSiegeObjectives ? IA.countActiveSiegeObjectives(teamId, null) : 0
+        var objSuffix = objCnt > 0 ? (' | Obj: ' + objCnt) : ''
+        var title = 'FORT SIEGE: ' + inst.encounter.name + ' — Wave ' + wNum + '/' + wMax + ' | ' + alive + ' Left' + objSuffix + ' | Core: ' + Math.max(0, integ) + '%'
         var prog = inst.waveTotal > 0 ? (alive / inst.waveTotal) : 0.0
         IA.updateRaidBar(inst.raidBar, title, prog, lvl, inst.x, inst.z, 160, 'RED', inst.alwaysBarPlayers)
       },
@@ -1549,6 +2033,9 @@
       }
     })
     siegeState.encInstId = encInst ? encInst.id : null
+    if (encInst && IA.onSiegeStartedMechanics) {
+      IA.onSiegeStartedMechanics(server, fort, siegeState, encInst)
+    }
 
     // Anti-cheese: unreachable Core (>12 blocks above terrain) -> Phantom-riding zombies linked to encInst.id
     if (encInst) {
@@ -1636,11 +2123,21 @@
     var fort = IA.forts[teamId]
     var siege = IA.activeSieges[teamId]
     if (!fort || !siege) return
+    var bonusVault = Number(siege.bonusVaultMult || 0)
+    if (IA.onSiegeEndedMechanics) IA.onSiegeEndedMechanics(server, teamId)
     delete IA.activeSieges[teamId]
     IA.activeSiegeNight = Object.keys(IA.activeSieges).length > 0
     if (IA.clearEncounterMobs) IA.clearEncounterMobs(server, 'siege_summon_' + teamId)
     if (IA.despawnFortCoreAnchor) IA.despawnFortCoreAnchor(server, teamId)
     IA.applyFortOpacRules(server, fort, 'peacetime')
+
+    var restoredCount = 0
+    if (IA.restoreFortDamagedBlocks && fort.damagedBlocks && Object.keys(fort.damagedBlocks).length > 0) {
+      IA.scheduleDelay(server, 6, function () {
+        IA.restoreFortDamagedBlocks(server, fort, false)
+      })
+      restoredCount = Object.keys(fort.damagedBlocks).length
+    }
 
     fort.wins = (fort.wins || 0) + 1
     fort.pendingSiege = false
@@ -1651,7 +2148,7 @@
     saveTeamMeta(server, teamId)
     IA.syncTeamFactoryOpacLimits(server, teamId, fort.ownerUuid)
 
-    var newMVault = IA.setMVault(server, teamId, IA.getMVault(server, teamId) + 0.20)
+    var newMVault = IA.setMVault(server, teamId, IA.getMVault(server, teamId) + 0.20 + bonusVault)
     var tier = IA.getFactoryTier(fort.wins)
     var level = server.getLevel(fort.dim)
     var stage = encInst ? Math.max(1, encInst.snapshot.sEff) : 1
@@ -1661,7 +2158,7 @@
     var bankedCount = IA.rollWarVaultBank(server, fort, stage, mDiff)
     saveFort(server, fort)
     if (level) {
-      IA.spawnLootrChest(level, fort.x, fort.y + 1, fort.z, stage, mDiff, false, '40% Siege Spoils', { despawnTicks: 12000 })
+      IA.spawnLootrChest(level, fort.x, fort.y + 1, fort.z, stage, mDiff, false, '40% Siege Spoils', { lootType: 'siege', despawnTicks: 12000 })
     }
 
     var players = IA.getTeamPlayers(server, teamId)
@@ -1691,6 +2188,7 @@
       delete IA.activeEncounters[siege.encInstId]
     }
     if (IA.clearEncounterMobs) IA.clearEncounterMobs(server, 'siege_summon_' + teamId)
+    if (IA.onSiegeEndedMechanics) IA.onSiegeEndedMechanics(server, teamId)
     delete IA.activeSieges[teamId]
     IA.activeSiegeNight = Object.keys(IA.activeSieges).length > 0
     if (IA.clearEncounterMobs) IA.clearEncounterMobs(server, 'siege_summon_' + teamId)
@@ -1700,6 +2198,7 @@
     fort.vaultItems = []
     fort.vaultRides = 0
     fort.cashoutEndTick = 0
+    fort.damagedBlocks = {}
     fort.occupied = true
     saveFort(server, fort)
 
@@ -1745,34 +2244,68 @@
     }
   }
 
+  function cloneSpecObj(item, count, stage, affix) {
+    var sObj = { id: item.id, count: count }
+    if (item.gunId) sObj.gunId = item.gunId
+    if (item.fireMode) sObj.fireMode = item.fireMode
+    if (item.ammoId) sObj.ammoId = item.ammoId
+    if (item.attachmentId) sObj.attachmentId = item.attachmentId
+    if (item.throwableId) sObj.throwableId = item.throwableId
+    if (stage != null) sObj.stage = stage
+    if (affix) sObj.applySiegeAffix = true
+    return sObj
+  }
+
   function buildSplitStacksForPlayer(snapshotItems, totalM) {
     var stacks = []
+    var seenNonStack = {}
     for (var i = 0; i < snapshotItems.length; i++) {
       var item = snapshotItems[i]
-      if (!item || (!item.id && !item.gunId && !item.ammoId && !item.attachmentId) || item.count <= 0) continue
+      if (!item || (!item.id && !item.gunId && !item.ammoId && !item.attachmentId && !item.throwableId) || item.count <= 0) continue
       var raw = Number(item.count) * totalM
       var amt = Math.floor(raw) + (Math.random() < (raw - Math.floor(raw)) ? 1 : 0)
       if (amt <= 0) continue
       var maxStack = 64
       try {
-        var sample = IA.buildSpecItemStack ? IA.buildSpecItemStack(item, 1) : Item.of(item.id, 1)
+        var sample = IA.buildSpecItemStack ? IA.buildSpecItemStack(cloneSpecObj(item, 1, item.stage || 1, false), 1) : Item.of(item.id, 1)
         if (sample && !sample.isEmpty()) {
           maxStack = Math.max(1, Math.min(64, sample.maxStackSize || 64))
         }
       } catch (e) {}
-      while (amt > 0) {
-        var take = Math.min(maxStack, amt)
-        var sObj = { id: item.id, count: take }
-        if (item.gunId) sObj.gunId = item.gunId
-        if (item.fireMode) sObj.fireMode = item.fireMode
-        if (item.ammoId) sObj.ammoId = item.ammoId
-        if (item.attachmentId) sObj.attachmentId = item.attachmentId
-        stacks.push(sObj)
-        amt -= take
+
+      if (maxStack <= 1) {
+        // Non-stackables: NEVER clone identical copies! Emit distinct items + roll extras from Siege pools.
+        var baseKey = vaultSpecKey(item)
+        var baseSt = item.stage || 1
+        if (!seenNonStack[baseKey]) {
+          seenNonStack[baseKey] = true
+          stacks.push(cloneSpecObj(item, 1, baseSt, true))
+        } else {
+          var swap = pickDistinctVaultNonStack(baseSt, seenNonStack)
+          if (swap) {
+            seenNonStack[swap.key] = true
+            stacks.push(cloneSpecObj(swap.spec, 1, swap.stage, true))
+          }
+        }
+        var extraCount = Math.max(0, amt - 1)
+        for (var ex = 0; ex < extraCount; ex++) {
+          var picked = pickDistinctVaultNonStack(baseSt, seenNonStack)
+          if (picked) {
+            seenNonStack[picked.key] = true
+            stacks.push(cloneSpecObj(picked.spec, 1, picked.stage, true))
+          }
+        }
+      } else {
+        while (amt > 0) {
+          var take = Math.min(maxStack, amt)
+          stacks.push(cloneSpecObj(item, take, item.stage || 1, false))
+          amt -= take
+        }
       }
     }
     return stacks
   }
+  IA.buildSplitStacksForPlayer = buildSplitStacksForPlayer
 
   IA.cashOutWarVault = function (server, player, fort, durationTicksOverride) {
     if (IA.activeSieges[fort.teamId]) {

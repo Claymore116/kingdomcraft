@@ -56,13 +56,158 @@
   var ATTR_MOVEMENT_SPEED = ResourceLocation.parse('minecraft:generic.movement_speed')
   var DETONATION_EFFECT_LOC = ResourceLocation.parse('born_in_chaos_v1:detonation')
 
+  var MobEffects = Java.loadClass('net.minecraft.world.effect.MobEffects')
+  var MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance')
   var FORT_ZONE_RADIUS = 72
+  var TEMP_SIEGE_BLOCK_CAP = 120
   var minerStates = {}
   var breacherStates = {}
   var demomanStates = {}
   var combatStates = {}
+  var builderStates = {}
+  var heavyMinerStates = {}
+  var lobberStates = {}
 
-  // Crash / restart recovery: clean up orphaned Fort Core Anchor entities 40 ticks after server load
+  function tempBlockKey(x, y, z) {
+    return Math.floor(x) + ',' + Math.floor(y) + ',' + Math.floor(z)
+  }
+
+  function saveTeamTempBlocks(server, teamId) {
+    if (!server || !teamId) return
+    var sdata = server.persistentData
+    var root = sdata.getCompound('ia_siege_temp_blocks')
+    var siege = IA.activeSieges ? IA.activeSieges[teamId] : null
+    if (!siege || !siege.tempBlocks) {
+      root.remove(teamId)
+      sdata.put('ia_siege_temp_blocks', root)
+      return
+    }
+    var keys = Object.keys(siege.tempBlocks)
+    if (keys.length === 0) {
+      root.remove(teamId)
+    } else {
+      var list = []
+      for (var i = 0; i < keys.length; i++) {
+        var entry = siege.tempBlocks[keys[i]]
+        if (entry) list.push({ x: entry.x, y: entry.y, z: entry.z, dim: entry.dim })
+      }
+      root.putString(teamId, JSON.stringify(list))
+    }
+    sdata.put('ia_siege_temp_blocks', root)
+  }
+
+  function isTempSiegeBlock(fort, pos) {
+    if (!fort || !pos || !IA.activeSieges) return false
+    var siege = IA.activeSieges[fort.teamId]
+    if (!siege || !siege.tempBlocks) return false
+    return !!siege.tempBlocks[tempBlockKey(pos.x, pos.y, pos.z)]
+  }
+  IA.isTempSiegeBlock = isTempSiegeBlock
+
+  function removeTempSiegeBlockEntry(server, fort, pos) {
+    if (!fort || !pos || !IA.activeSieges) return false
+    var siege = IA.activeSieges[fort.teamId]
+    if (!siege || !siege.tempBlocks) return false
+    var k = tempBlockKey(pos.x, pos.y, pos.z)
+    if (!siege.tempBlocks[k]) return false
+    delete siege.tempBlocks[k]
+    if (server) saveTeamTempBlocks(server, fort.teamId)
+    return true
+  }
+  IA.removeTempSiegeBlockEntry = removeTempSiegeBlockEntry
+
+  IA.placeTempSiegeBlock = function (server, level, fort, siege, pos, blockState) {
+    if (!server || !level || !fort || !siege || !pos || !blockState) return false
+    if (!siege.tempBlocks) siege.tempBlocks = {}
+    if (Object.keys(siege.tempBlocks).length >= TEMP_SIEGE_BLOCK_CAP) return false
+    var bx = Math.floor(pos.x)
+    var by = Math.floor(pos.y)
+    var bz = Math.floor(pos.z)
+    if (by < -170 || by > 572) return false
+    var dx = bx - fort.x
+    var dz = bz - fort.z
+    if ((dx * dx + dz * dz) > (FORT_ZONE_RADIUS * FORT_ZONE_RADIUS)) return false
+    if (IA.isNearFactoryOpacClaim && IA.isNearFactoryOpacClaim(level, bx, bz, 0)) return false
+    var bp = new BlockPos(bx, by, bz)
+    try {
+      var cur = level.getBlockState(bp)
+      var canReplace = cur.isAir() || (cur.canBeReplaced() && cur.getFluidState().isEmpty() && cur.getCollisionShape(level, bp).isEmpty() && level.getBlockEntity(bp) == null)
+      if (!canReplace) return false
+      level.setBlock(bp, blockState, 3)
+      var k = tempBlockKey(bx, by, bz)
+      siege.tempBlocks[k] = { x: bx, y: by, z: bz, dim: String(level.dimension) }
+      saveTeamTempBlocks(server, fort.teamId)
+      return true
+    } catch (e) {
+      return false
+    }
+  }
+
+  function decayTempBlockBatch(server, entries) {
+    if (!server || !entries || entries.length === 0) return
+    var air = Blocks.AIR.defaultBlockState()
+    var batch = entries.slice(0, 12)
+    var rest = entries.slice(12)
+    for (var i = 0; i < batch.length; i++) {
+      var e = batch[i]
+      try {
+        var lvl = server.getLevel(e.dim)
+        if (!lvl) continue
+        var bp = new BlockPos(e.x, e.y, e.z)
+        var st = lvl.getBlockState(bp)
+        if (!st.isAir()) {
+          var bId = String(BuiltInRegistries.BLOCK.getKey(st.getBlock()))
+          if (bId === 'minecraft:packed_mud' || bId === 'minecraft:scaffolding' ||
+              bId === 'minecraft:obsidian' || bId === 'minecraft:crying_obsidian' ||
+              bId === 'minecraft:iron_block' || bId === 'minecraft:iron_bars' ||
+              bId === 'minecraft:lightning_rod' || bId === 'minecraft:nether_bricks' ||
+              bId === 'minecraft:basalt' || bId === 'minecraft:copper_block' ||
+              bId === 'minecraft:amethyst_block') {
+            lvl.setBlock(bp, air, 3)
+            lvl.sendParticles(ParticleTypes.CLOUD, e.x + 0.5, e.y + 0.5, e.z + 0.5, 3, 0.25, 0.25, 0.25, 0.02)
+          }
+        }
+      } catch (err) {}
+    }
+    if (rest.length > 0) {
+      IA.scheduleDelay(server, 2, function () {
+        decayTempBlockBatch(server, rest)
+      })
+    }
+  }
+
+  IA.cleanupSiegeTempBlocks = function (server, teamId) {
+    if (!server || !teamId) return 0
+    var entries = []
+    var siege = IA.activeSieges ? IA.activeSieges[teamId] : null
+    if (siege && siege.tempBlocks) {
+      var keys = Object.keys(siege.tempBlocks)
+      for (var i = 0; i < keys.length; i++) {
+        entries.push(siege.tempBlocks[keys[i]])
+      }
+      siege.tempBlocks = {}
+    }
+    var sdata = server.persistentData
+    if (sdata.contains('ia_siege_temp_blocks')) {
+      var root = sdata.getCompound('ia_siege_temp_blocks')
+      if (root.contains(teamId)) {
+        if (entries.length === 0) {
+          try {
+            var parsed = JSON.parse(String(root.getString(teamId)))
+            if (Array.isArray(parsed)) entries = parsed
+          } catch (e) {}
+        }
+        root.remove(teamId)
+        sdata.put('ia_siege_temp_blocks', root)
+      }
+    }
+    if (entries.length > 0) {
+      decayTempBlockBatch(server, entries)
+    }
+    return entries.length
+  }
+
+  // Crash / restart recovery: clean up orphaned Fort Core Anchor entities & temp siege blocks 40 ticks after server load
   ServerEvents.loaded(function (event) {
     var server = event.server
     IA.scheduleDelay(server, 40, function () {
@@ -86,6 +231,19 @@
             toRemove[ri].discard()
           }
         })
+        // Clean orphaned temp siege blocks from crashed sieges
+        var sdata = server.persistentData
+        if (sdata.contains('ia_siege_temp_blocks')) {
+          var root = sdata.getCompound('ia_siege_temp_blocks')
+          var tKeys = []
+          root.getAllKeys().forEach(function (k) { tKeys.push(String(k)) })
+          for (var ti = 0; ti < tKeys.length; ti++) {
+            var tk = tKeys[ti]
+            if (!IA.activeSieges || !IA.activeSieges[tk] || IA.activeSieges[tk].phase !== 'active') {
+              IA.cleanupSiegeTempBlocks(server, tk)
+            }
+          }
+        }
       })
     })
   })
@@ -231,7 +389,11 @@
           var keepCount = Math.max(1, Math.floor(list.length * 0.5))
           for (var f = 0; f < keepCount; f++) {
             var item = list[f]
-            if (IA.recordSalvagedBlock) IA.recordSalvagedBlock(item.fort, item.state)
+            if (isTempSiegeBlock(item.fort, item.pos)) {
+              removeTempSiegeBlockEntry(level.server, item.fort, item.pos)
+            } else if (IA.recordDamagedBlock) {
+              IA.recordDamagedBlock(item.fort, level, item.pos, item.state)
+            }
             level.setBlock(item.pos, airState, 3)
           }
         }
@@ -251,6 +413,19 @@
     IA.logError('04c_breach:registerExplosionHook', e)
   }
 
+  // Intercept player breaking temp siege blocks -> zero drops & remove from registry
+  BlockEvents.broken(function (event) {
+    if (event.level.clientSide) return
+    var pos = event.block.pos
+    var hit = IA.getFortChunkZone ? IA.getFortChunkZone(String(event.level.dimension), pos.x >> 4, pos.z >> 4) : null
+    if (!hit) return
+    if (isTempSiegeBlock(hit.fort, pos)) {
+      removeTempSiegeBlockEntry(event.level.server, hit.fort, pos)
+      event.level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3)
+      event.cancel()
+    }
+  })
+
   // Intercept stray non-player BlockItem drops inside active Fort inner 3x3 -> Salvage Vault
   EntityEvents.spawned('minecraft:item', function (event) {
     if (!IA.activeSiegeNight) return
@@ -266,8 +441,11 @@
       try {
         if (ent.getOwner && ent.getOwner() != null) return
       } catch (e) {}
-      if (IA.recordSalvagedItemId) {
-        IA.recordSalvagedItemId(hit.fort, String(stack.id), stack.getCount())
+      var dropId = String(stack.id)
+      // Zero floor drops inside active Fort inner 3x3 (blocks are auto-restored on siege win)
+      if (dropId === 'minecraft:packed_mud' || dropId === 'minecraft:scaffolding') {
+        event.cancel()
+        return
       }
       event.cancel()
     })
@@ -278,18 +456,19 @@
     var ent = event.entity
     if (!ent || ent.level.clientSide) return
     var uuidStr = String(ent.uuid)
-    if (minerStates[uuidStr]) {
-      delete minerStates[uuidStr]
+    if (minerStates[uuidStr]) delete minerStates[uuidStr]
+    if (breacherStates[uuidStr]) delete breacherStates[uuidStr]
+    if (demomanStates[uuidStr]) delete demomanStates[uuidStr]
+    if (combatStates[uuidStr]) delete combatStates[uuidStr]
+    if (builderStates[uuidStr]) delete builderStates[uuidStr]
+    if (heavyMinerStates[uuidStr]) {
+      var hmStD = heavyMinerStates[uuidStr]
+      if (hmStD.lastMiningPos) {
+        try { ent.level.destroyBlockProgress(ent.getId(), hmStD.lastMiningPos, -1) } catch (eCr) {}
+      }
+      delete heavyMinerStates[uuidStr]
     }
-    if (breacherStates[uuidStr]) {
-      delete breacherStates[uuidStr]
-    }
-    if (demomanStates[uuidStr]) {
-      delete demomanStates[uuidStr]
-    }
-    if (combatStates[uuidStr]) {
-      delete combatStates[uuidStr]
-    }
+    if (lobberStates[uuidStr]) delete lobberStates[uuidStr]
   })
 
   var eaiControlCache = null
@@ -506,6 +685,30 @@
       } catch (e) {}
       if (st && now != null) st.lastGuideTick = now
     }
+
+    // 4. Direct forward fallback so melee mobs (e.g. Decaying Zombies) never stand motionless
+    if (!moved && hDist > 2.0) {
+      var fDirX = dx / hDist
+      var fDirZ = dz / hDist
+      var fbStep = Math.min(3.5, hDist)
+      var fbAng = Math.atan2(fDirZ, fDirX)
+      if (st && (st.stuckTicks || 0) >= 15) {
+        fbAng += (st.flankSign || 1) * 0.35
+      }
+      var tx = mob.x + Math.cos(fbAng) * fbStep
+      var tz = mob.z + Math.sin(fbAng) * fbStep
+      var movedFb = false
+      try {
+        movedFb = !!nav.moveTo(tx, mob.y, tz, speed)
+      } catch (eFb) {}
+      if (!movedFb) {
+        try {
+          mob.getMoveControl().setWantedPosition(tx, mob.y, tz, speed)
+        } catch (eMc) {}
+      }
+      tryStepJump(level, mob, fort)
+      if (st && now != null) st.lastGuideTick = now
+    }
   }
 
   IA.prepareSiegeMobPreSpawn = function (ent) {
@@ -519,7 +722,10 @@
 
   IA.prepareSiegeMobPostSpawn = function (level, mob, opts) {
     if (!mob || !(mob instanceof Mob)) return
-    var isMiner = (opts && opts.siegeRole === 'miner') || (mob.tags && mob.tags.contains('ia_siege_miner')) || String(mob.type) === 'rottencreatures:undead_miner'
+    var role = opts && opts.siegeRole ? opts.siegeRole : null
+    var isMiner = role === 'miner' || role === 'heavy_miner' || role === 'thrasher_breaker' ||
+      (mob.tags && (mob.tags.contains('ia_siege_miner') || mob.tags.contains('ia_siege_heavy_miner') || mob.tags.contains('ia_siege_3x3_breaker'))) ||
+      String(mob.type) === 'rottencreatures:undead_miner'
     var cls = getEaiControlClasses()
     if (cls) {
       try {
@@ -529,7 +735,8 @@
         cls.Patrol.PATROL.apply(mob, JavaBoolean.valueOf(false))
       } catch (e) {}
     }
-    var isDemoman = String(mob.type) === 'born_in_chaos_v1:skeleton_demoman' || (opts && opts.siegeRole === 'demoman') || (mob.tags && mob.tags.contains('ia_siege_demoman'))
+    var isDemoman = String(mob.type) === 'born_in_chaos_v1:skeleton_demoman' || role === 'demoman' || (mob.tags && mob.tags.contains('ia_siege_demoman'))
+    var isBuilder = role === 'builder' || (mob.tags && mob.tags.contains('ia_siege_builder'))
     try {
       var toRemove = []
       var goals = mob.goalSelector.getAvailableGoals()
@@ -539,10 +746,13 @@
         if (!wg) continue
         var g = wg.getGoal()
         if (!g) continue
-        var gName = String(g.getClass().getSimpleName())
+        var gName = ''
+        try { gName = String(g.getClass().getSimpleName()) } catch (eGn) { gName = String(g) }
         if (g instanceof RandomStrollGoal || g instanceof FleeSunGoal || g instanceof RestrictSunGoal ||
             g instanceof MoveThroughVillageGoal || g instanceof PanicGoal ||
             gName === 'PatrolGoal' || gName === 'StrollThroughVillageGoal' ||
+            (isMiner && gName.indexOf('MineTowardsTargetGoal') !== -1) ||
+            (isBuilder && (g instanceof MeleeAttackGoal || g instanceof AvoidEntityGoal || gName.indexOf('MeleeAttack') !== -1)) ||
             (isDemoman && (g instanceof MeleeAttackGoal || g instanceof FloatGoal || g instanceof AvoidEntityGoal))) {
           toRemove.push(g)
         }
@@ -550,7 +760,7 @@
       for (var i = 0; i < toRemove.length; i++) {
         mob.goalSelector.removeGoal(toRemove[i])
       }
-      if (isDemoman) {
+      if (isDemoman || isBuilder) {
         var tRemove = []
         var tGoals = mob.targetSelector.getAvailableGoals()
         var tIt = tGoals.iterator()
@@ -558,36 +768,49 @@
           var twg = tIt.next()
           if (!twg) continue
           var tg = twg.getGoal()
-          if (tg instanceof NearestAttackableTargetGoal || tg instanceof HurtByTargetGoal) {
+          if (!tg) continue
+          var tgName = ''
+          try { tgName = String(tg.getClass().getSimpleName()) } catch (eTgn) { tgName = String(tg) }
+          if (tg instanceof NearestAttackableTargetGoal || tg instanceof HurtByTargetGoal ||
+              tgName.indexOf('NearestAttackableTarget') !== -1 || tgName.indexOf('HurtByTarget') !== -1) {
             tRemove.push(tg)
           }
         }
         for (var ti = 0; ti < tRemove.length; ti++) {
           mob.targetSelector.removeGoal(tRemove[ti])
         }
+        mob.setTarget(null)
+      }
+      if (isDemoman) {
         mob.goalSelector.addGoal(0, new FloatGoal(mob))
         if (IA.addAttrMod) {
           IA.addAttrMod(mob, ATTR_MOVEMENT_SPEED, 'ia_demoman_sprint', 0.45, 'multiply_base')
         }
-        mob.setTarget(null)
         mob.setSprinting(true)
       }
     } catch (e) {}
+
+    if (isMiner && IA.applyNativeMinerAI) {
+      IA.applyNativeMinerAI(mob, false)
+    }
 
     mob.addTag('ia_siege_ai_prepped')
 
     var teamId = opts && opts.teamId ? opts.teamId : null
     var fort = teamId && IA.forts ? IA.forts[teamId] : null
     if (fort && level && level.server) {
-      if (opts && opts.siegeRole === 'miner' && IA.getOrSpawnFortCoreAnchor) {
-        var anchor = IA.getOrSpawnFortCoreAnchor(level.server, fort)
-        if (anchor) mob.setTarget(anchor)
+      if (isMiner || isBuilder) {
+        try { mob.setTarget(null) } catch (eClr) {}
       }
-      guideMobTowardCore(level, mob, fort, isDemoman ? 1.45 : 1.15, null, level.server.tickCount, true)
+      var mTypeStr = String(mob.type)
+      var isThrasher = mTypeStr === 'born_in_chaos_v1:skeleton_thrasher'
+      var isBruiser = mTypeStr === 'born_in_chaos_v1:zombie_bruiser' || mTypeStr === 'born_in_chaos_v1:pumpkin_bruiser'
+      var spd = isDemoman ? 1.45 : (isThrasher ? 1.05 : (isBruiser && role === 'heavy_miner' ? 0.90 : (role === 'heavy_miner' ? 0.85 : 1.15)))
+      guideMobTowardCore(level, mob, fort, spd, null, level.server.tickCount, true)
     }
   }
 
-  function isBreakableSiegeBlock(level, pos, fort) {
+  function isBreakableSiegeBlock(level, pos, fort, allowBlockEntity) {
     if (pos.y < -170 || pos.y > 572) return null
     var dx = pos.x - fort.x
     var dz = pos.z - fort.z
@@ -597,6 +820,11 @@
     var state = level.getBlockState(pos)
     if (state.isAir() || !state.getFluidState().isEmpty()) return null
     if (state.getCollisionShape(level, pos).isEmpty()) return null
+    if (!allowBlockEntity) {
+      try {
+        if (state.hasBlockEntity()) return null
+      } catch (eBe) {}
+    }
 
     var hardness = state.getDestroySpeed(level, pos)
     if (hardness < 0.0) return null
@@ -839,8 +1067,9 @@
       var it = goals.iterator()
       while (it.hasNext()) {
         var wg = it.next()
-        if (wg && String(wg.getGoal().getClass().getSimpleName()) === 'MineTowardsTargetGoal') {
-          toRemove.push(wg.getGoal())
+        var g = wg ? wg.getGoal() : null
+        if (g && g instanceof cls.MineTowardsTargetGoal) {
+          toRemove.push(g)
         }
       }
       for (var i = 0; i < toRemove.length; i++) {
@@ -852,15 +1081,16 @@
     }
   }
 
-  IA.applyNativeMinerAI = function (mob, enable) {
+  IA.applyNativeMinerAI = function (mob, enable, timeMultOpt) {
     if (!mob || !(mob instanceof Mob)) return false
     var cls = getEaiMinerClasses()
     if (!cls) return false
     try {
       if (enable) {
+        var mult = timeMultOpt != null ? Number(timeMultOpt) : 1.5
         cls.MinerMobs.OFFHAND.apply(mob, JavaBoolean.valueOf(false))
         cls.MinerMobs.TOOL_REQUIREMENT.apply(mob, cls.ToolRequirement.NO_TOOL)
-        cls.MinerMobs.TIME_TO_BREAK_MULTIPLIER.apply(mob, JavaDouble.valueOf(1.5))
+        cls.MinerMobs.TIME_TO_BREAK_MULTIPLIER.apply(mob, JavaDouble.valueOf(mult))
         cls.MinerMobs.MAX_Y.apply(mob, JavaInteger.valueOf(572))
         cls.MinerMobs.MAX_TARGET_DISTANCE.apply(mob, JavaInteger.valueOf(40))
         cls.MinerMobs.DIMENSION_WHITELIST.apply(mob, Arrays.asList(['minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end']))
@@ -869,6 +1099,21 @@
         mob.addTag('ia_eai_miner_applied')
       } else {
         cls.MinerMobs.MINER.apply(mob, JavaBoolean.valueOf(false))
+        try {
+          var toRemove = []
+          var goals = mob.goalSelector.getAvailableGoals()
+          var it = goals.iterator()
+          while (it.hasNext()) {
+            var wg = it.next()
+            var g = wg ? wg.getGoal() : null
+            if (g && g instanceof cls.MineTowardsTargetGoal) {
+              toRemove.push(g)
+            }
+          }
+          for (var i = 0; i < toRemove.length; i++) {
+            mob.goalSelector.removeGoal(toRemove[i])
+          }
+        } catch (eRem) {}
         mob.removeTag('ia_eai_miner_applied')
       }
       return true
@@ -981,12 +1226,62 @@
     }
   })
 
+  function breakSiegeBlockZeroDrop(level, fort, bp, actor, skipRecord) {
+    var info = isBreakableSiegeBlock(level, bp, fort, false)
+    if (!info) return false
+    if (isTempSiegeBlock(fort, bp)) {
+      removeTempSiegeBlockEntry(level.server, fort, bp)
+      level.setBlock(bp, Blocks.AIR.defaultBlockState(), 3)
+      return true
+    }
+    if (!skipRecord && IA.recordDamagedBlock) {
+      IA.recordDamagedBlock(fort, level, bp, info.state)
+    }
+    level.destroyBlock(bp, false, actor)
+    return true
+  }
+
+  // Heavy 3x3 vertical wall plane carve perpendicular to Core direction (floor-aligned so never digs under own feet)
+  function breakHeavyMiner3x3(level, mob, centerPos, fort, st) {
+    var broken = 0
+    var dx = (fort.x + 0.5) - mob.x
+    var dz = (fort.z + 0.5) - mob.z
+    var alongX = (st && (st.breachAxis === 'x' || st.breachAxis === 'z'))
+      ? (st.breachAxis === 'x')
+      : (Math.abs(dx) >= Math.abs(dz)) // wall plane spans Z if moving along X
+    var cx = centerPos.getX()
+    var cy = centerPos.getY()
+    var cz = centerPos.getZ()
+    var minY = mob.blockY
+    var yOffsets = cy <= minY ? [0, 1, 2] : [-1, 0, 1]
+
+    for (var yi = 0; yi < yOffsets.length; yi++) {
+      var by = cy + yOffsets[yi]
+      if (by < minY) continue
+      for (var lateral = -1; lateral <= 1; lateral++) {
+        var bx = alongX ? cx : (cx + lateral)
+        var bz = alongX ? (cz + lateral) : cz
+        if (!isInOrAdjacentToFortInner(fort, bx, bz, 0)) continue
+        var bp = new BlockPos(bx, by, bz)
+        if (breakSiegeBlockZeroDrop(level, fort, bp, mob, false)) {
+          broken++
+        }
+      }
+    }
+    if (broken > 0) {
+      level.playSound(null, cx + 0.5, cy + 0.5, cz + 0.5, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.7, 0.65)
+      level.sendParticles(ParticleTypes.CLOUD, cx + 0.5, cy + 0.5, cz + 0.5, 10, 0.8, 0.8, 0.8, 0.04)
+    }
+    return broken
+  }
+  IA.breakHeavyMiner3x3 = breakHeavyMiner3x3
+
   try {
     NativeEvents.onEvent('net.neoforged.neoforge.event.entity.living.LivingDestroyBlockEvent', function (event) {
       IA.safeCall('04c_breach:livingDestroyBlock', function () {
         var ent = event.getEntity()
         if (!ent || ent.level.clientSide) return
-        if (!ent.tags || (!ent.tags.contains('ia_siege_miner') && !ent.tags.contains('ia_siege_mob'))) return
+        if (!ent.tags || (!ent.tags.contains('ia_siege_miner') && !ent.tags.contains('ia_siege_heavy_miner') && !ent.tags.contains('ia_siege_3x3_breaker') && !ent.tags.contains('ia_siege_mob'))) return
         var level = ent.level
         var pos = event.getPos()
         var hit = IA.getFortChunkZone ? IA.getFortChunkZone(String(level.dimension), pos.x >> 4, pos.z >> 4) : null
@@ -996,19 +1291,22 @@
           event.setCanceled(true)
           return
         }
-        var info = isBreakableSiegeBlock(level, pos, fort)
+        var info = isBreakableSiegeBlock(level, pos, fort, false)
         if (!info) {
           event.setCanceled(true)
           return
         }
-        if (ent.tags.contains('ia_eai_axe_miner') && !ent.tags.contains('ia_siege_miner')) {
+        if (ent.tags.contains('ia_eai_axe_miner') && !ent.tags.contains('ia_siege_miner') && !ent.tags.contains('ia_siege_heavy_miner') && !ent.tags.contains('ia_siege_3x3_breaker')) {
           if (!hasBlockTag(info.state, BlockTags.MINEABLE_WITH_AXE)) {
             event.setCanceled(true)
             return
           }
         }
-        if (IA.recordSalvagedBlock) IA.recordSalvagedBlock(fort, info.state)
-        level.destroyBlock(pos, false, ent)
+        if (ent.tags.contains('ia_siege_heavy_miner') || ent.tags.contains('ia_siege_3x3_breaker')) {
+          breakHeavyMiner3x3(level, ent, pos, fort, heavyMinerStates[String(ent.uuid)] || null)
+        } else {
+          breakSiegeBlockZeroDrop(level, fort, pos, ent, false)
+        }
         event.setCanceled(true)
       })
     })
@@ -1022,29 +1320,35 @@
         var ent = event.getEntity()
         if (!ent || ent.level.clientSide || !(ent instanceof Mob)) return
         var newTarget = event.getNewAboutToBeSetTarget()
+        if (ent.tags && ent.tags.contains('ia_siege_builder')) {
+          if (newTarget != null) {
+            event.setCanceled(true)
+          }
+          return
+        }
+        var cSt = combatStates[String(ent.uuid)]
+        if (cSt && newTarget != null && ent.level.server && ent.level.server.tickCount < (cSt.ignorePlayerUntilTick || 0)) {
+          event.setCanceled(true)
+          return
+        }
+        var is3x3 = ent.tags && (ent.tags.contains('ia_siege_heavy_miner') || ent.tags.contains('ia_siege_3x3_breaker'))
         if (newTarget != null && isTurretEntity(newTarget) && ent.tags &&
             (ent.tags.contains('ia_siege_mob') || ent.tags.contains('ia_siege_miner') ||
+             is3x3 ||
              ent.tags.contains('ia_siege_demoman') || ent.tags.contains('ia_siege_breacher'))) {
           if (!canTargetTurretsInSiege(ent)) {
             event.setCanceled(true)
             return
           }
         }
-        if (!ent.tags || !ent.tags.contains('ia_siege_miner')) return
-        if (newTarget != null && newTarget.tags && newTarget.tags.contains('ia_fort_core_anchor')) return
+        if (!ent.tags || (!ent.tags.contains('ia_siege_miner') && !is3x3)) return
+        if (newTarget == null) return
+        if (newTarget.tags && newTarget.tags.contains('ia_fort_core_anchor')) return
 
-        if (newTarget != null && newTarget.isPlayer() && newTarget.isAlive() &&
+        if (newTarget.isPlayer() && newTarget.isAlive() &&
             !newTarget.isSpectator() && !newTarget.isCreative() &&
-            !isRunningEaiMinerGoal(ent) && dist3(ent, newTarget) <= 2.2 &&
+            dist3(ent, newTarget) <= 2.2 &&
             ent.getSensing().hasLineOfSight(newTarget)) {
-          return
-        }
-
-        if (newTarget == null) {
-          var curTarget = ent.getTarget()
-          if (curTarget != null && curTarget.isAlive() && curTarget.tags && curTarget.tags.contains('ia_fort_core_anchor')) {
-            event.setCanceled(true)
-          }
           return
         }
 
@@ -1057,11 +1361,14 @@
 
   function isRunningEaiMinerGoal(mob) {
     try {
+      var cls = getEaiMinerClasses()
+      if (!cls) return false
       var goals = mob.goalSelector.getAvailableGoals()
       var it = goals.iterator()
       while (it.hasNext()) {
         var wg = it.next()
-        if (wg && wg.isRunning() && String(wg.getGoal().getClass().getSimpleName()) === 'MineTowardsTargetGoal') {
+        var g = wg ? wg.getGoal() : null
+        if (wg && wg.isRunning() && g && g instanceof cls.MineTowardsTargetGoal) {
           return true
         }
       }
@@ -1070,57 +1377,173 @@
   }
   IA.isRunningEaiMinerGoal = isRunningEaiMinerGoal
 
-  function findMinerWallBlockAhead(level, mob, fort) {
+  function isCollisionEmpty(level, pos) {
+    try {
+      return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+    } catch (e) {
+      return true
+    }
+  }
+
+  function getBlockCollisionHeight(level, pos) {
+    try {
+      var shape = level.getBlockState(pos).getCollisionShape(level, pos)
+      if (shape.isEmpty()) return 0.0
+      return Number(shape.max(DirectionAxis.Y))
+    } catch (e) {
+      return 0.0
+    }
+  }
+
+  function isWalkableOneBlockStep(level, mob, bx, my, bz) {
+    if (!level || !mob) return false
+    var stepH = getBlockCollisionHeight(level, new BlockPos(bx, my, bz))
+    if (stepH > 1.01) return false
+    if (!isCollisionEmpty(level, new BlockPos(bx, my + 1, bz))) return false
+    if (!isCollisionEmpty(level, new BlockPos(bx, my + 2, bz))) return false
+    var mx = mob.blockX
+    var mz = mob.blockZ
+    if (!isCollisionEmpty(level, new BlockPos(mx, my + 2, mz))) return false
+    var bbH = 1.95
+    try { bbH = Number(mob.getBbHeight()) } catch (e) {}
+    if (bbH > 2.0) {
+      if (!isCollisionEmpty(level, new BlockPos(bx, my + 3, bz))) return false
+      if (!isCollisionEmpty(level, new BlockPos(mx, my + 3, mz))) return false
+    }
+    return true
+  }
+  IA.isWalkableOneBlockStep = isWalkableOneBlockStep
+
+  function computeMinerBreakTicks(level, pos, isHeavy) {
+    var hardness = 1.5
+    try {
+      var h = Number(level.getBlockState(pos).getDestroySpeed(level, pos))
+      if (!isNaN(h) && h > 0) hardness = h
+    } catch (e) {}
+    hardness = Math.max(0.2, hardness)
+    if (isHeavy) {
+      return Math.max(70, Math.min(320, Math.round((hardness * 55) / 5) * 5))
+    }
+    return Math.max(35, Math.min(350, Math.round((hardness * 35) / 5) * 5))
+  }
+  IA.computeMinerBreakTicks = computeMinerBreakTicks
+
+  function findMinerWallBlockAhead(level, mob, fort, st) {
     if (!level || !mob || !fort) return null
     var dx = (fort.x + 0.5) - mob.x
     var dz = (fort.z + 0.5) - mob.z
-    var hDist = Math.hypot(dx, dz)
+    var mx = mob.blockX
     var my = mob.blockY
+    var mz = mob.blockZ
+    var bbH = 1.95
+    try { bbH = Number(mob.getBbHeight()) } catch (e) {}
+    var topY = bbH > 2.0 ? 2 : 1
 
     var checkCol = function (bx, bz) {
       if (!isInOrAdjacentToFortInner(fort, bx, bz, 0)) return null
-      for (var yOff = 1; yOff >= 0; yOff--) {
+      if (isWalkableOneBlockStep(level, mob, bx, my, bz)) return null
+      for (var yOff = topY; yOff >= 0; yOff--) {
         var by = my + yOff
         if (bx === fort.x && by === fort.y && bz === fort.z) continue
         var pos = new BlockPos(bx, by, bz)
         var info = isBreakableSiegeBlock(level, pos, fort)
-        if (info && info.id.indexOf('leaves') === -1) {
+        if (info && info.id.indexOf('leaves') === -1 && !isCollisionEmpty(level, pos)) {
           return { pos: pos, info: info }
         }
       }
       return null
     }
 
-    if (hDist > 0.25) {
-      var nx = dx / hDist
-      var nz = dz / hDist
-      var dists = [0.95, 1.45]
-      for (var di = 0; di < dists.length; di++) {
-        var tx = Math.floor(mob.x + nx * dists[di])
-        var tz = Math.floor(mob.z + nz * dists[di])
-        var hit = checkCol(tx, tz)
-        if (hit) return hit
+    var isUnbreakableSolidCol = function (bx, bz) {
+      if (isWalkableOneBlockStep(level, mob, bx, my, bz)) return false
+      for (var yOff = topY; yOff >= 0; yOff--) {
+        var by = my + yOff
+        if (bx === fort.x && by === fort.y && bz === fort.z) continue
+        var pos = new BlockPos(bx, by, bz)
+        if (!isCollisionEmpty(level, pos)) {
+          var info = isBreakableSiegeBlock(level, pos, fort)
+          if (!info) return true
+        }
+      }
+      return false
+    }
+
+    var domAxis = Math.abs(dx) >= Math.abs(dz) ? 'x' : 'z'
+    var primaryAxis = domAxis
+    if (st && (st.breachAxis === 'x' || st.breachAxis === 'z')) {
+      var lockedDelta = st.breachAxis === 'x' ? Math.abs(dx) : Math.abs(dz)
+      if (lockedDelta >= 1.5) primaryAxis = st.breachAxis
+    }
+    var secondaryAxis = primaryAxis === 'x' ? 'z' : 'x'
+
+    var testAxis = function (axis) {
+      var delta = axis === 'x' ? dx : dz
+      if (Math.abs(delta) < 0.25) return { hit: null, unbreakable: false }
+      var sx = axis === 'x' ? (delta > 0 ? 1 : -1) : 0
+      var sz = axis === 'z' ? (delta > 0 ? 1 : -1) : 0
+      var bx = mx + sx
+      var bz = mz + sz
+      var hit = checkCol(bx, bz)
+      if (hit) return { hit: hit, unbreakable: false }
+      return { hit: null, unbreakable: isUnbreakableSolidCol(bx, bz) }
+    }
+
+    var primaryRes = testAxis(primaryAxis)
+    if (primaryRes.hit) {
+      if (st) st.breachAxis = primaryAxis
+      return primaryRes.hit
+    }
+
+    var secDelta = secondaryAxis === 'x' ? Math.abs(dx) : Math.abs(dz)
+    var canTrySecondary = secDelta >= 1.5 && ((st && (st.stuckTicks || 0) >= 15) || primaryRes.unbreakable)
+    if (canTrySecondary) {
+      var secRes = testAxis(secondaryAxis)
+      if (secRes.hit) {
+        if (st) st.breachAxis = secondaryAxis
+        return secRes.hit
       }
     }
-    var mx = mob.blockX
-    var mz = mob.blockZ
-    var sx = Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 1 : (dx < 0 ? -1 : 0)) : 0
-    var sz = Math.abs(dx) < Math.abs(dz) ? (dz > 0 ? 1 : (dz < 0 ? -1 : 0)) : 0
-    if (sx !== 0 || sz !== 0) {
-      return checkCol(mx + sx, mz + sz)
-    }
+
+    if (st) st.breachAxis = null
     return null
+  }
+
+  function clearMinerCrackOverlay(level, st, mobId) {
+    if (!st || !st.lastMiningPos) return
+    try {
+      level.destroyBlockProgress(mobId, st.lastMiningPos, -1)
+    } catch (e) {}
+    st.lastMiningPos = null
+  }
+
+  function tryStepJump(level, mob, fort) {
+    try {
+      if (!mob.horizontalCollision || !mob.onGround()) return
+      var dx = (fort.x + 0.5) - mob.x
+      var dz = (fort.z + 0.5) - mob.z
+      var hDist = Math.hypot(dx, dz)
+      if (hDist <= 1.2) return
+      var ax = Math.floor(mob.x + (dx / hDist) * 0.9)
+      var az = Math.floor(mob.z + (dz / hDist) * 0.9)
+      if (isWalkableOneBlockStep(level, mob, ax, mob.blockY, az)) {
+        mob.getJumpControl().jump()
+      }
+    } catch (e) {}
   }
 
   function tickSiegeMiner(server, level, mob, uuidStr, fort, siege, now) {
     var st = minerStates[uuidStr]
     if (!st) {
       st = {
+        entityId: mob.getId(),
+        dim: String(level.dimension),
         lastX: mob.x,
         lastY: mob.y,
         lastZ: mob.z,
         stuckTicks: 0,
         wallWaitTicks: 0,
+        lastMiningPos: null,
+        breachAxis: null,
         coreAttackCd: 0,
         lastAlertTick: -200
       }
@@ -1130,13 +1553,13 @@
     var coreX = fort.x + 0.5
     var coreY = fort.y + 0.5
     var coreZ = fort.z + 0.5
-    var distToCore = Math.hypot(mob.x - coreX, mob.y - coreY, mob.z - coreZ)
 
-    if (!mob.tags || !mob.tags.contains('ia_eai_miner_applied')) {
-      IA.applyNativeMinerAI(mob, true)
+    if (mob.tags && mob.tags.contains('ia_eai_miner_applied')) {
+      IA.applyNativeMinerAI(mob, false)
     }
 
     if (isWithinCoreStrikeRange(mob, fort)) {
+      clearMinerCrackOverlay(level, st, mob.getId())
       try { mob.getNavigation().stop() } catch (e) {}
       try { mob.getLookControl().setLookAt(coreX, coreY, coreZ, 30.0, 30.0) } catch (e) {}
       try { mob.swing(InteractionHand.MAIN_HAND) } catch (e) {}
@@ -1163,51 +1586,65 @@
       return
     }
 
-    var anchor = IA.getOrSpawnFortCoreAnchor(server, fort)
-    if (anchor) {
-      anchor.setPos(fort.x + 0.5, getAnchorTargetY(level, fort), fort.z + 0.5)
-      try { if (anchor.eggTime < 100000) anchor.eggTime = 2147483647 } catch (eEgg) {}
-    }
-
     var movedN = Math.hypot(mob.x - st.lastX, mob.y - st.lastY, mob.z - st.lastZ)
     if (movedN < 0.25) st.stuckTicks += 5
     else st.stuckTicks = 0
 
-    var eaiMining = isRunningEaiMinerGoal(mob)
     var curTargetN = mob.getTarget()
     var keepPlayer = false
-    if (!eaiMining && curTargetN != null && curTargetN.isPlayer() && curTargetN.isAlive() && dist3(mob, curTargetN) <= 2.2 && mob.getSensing().hasLineOfSight(curTargetN)) {
+    if (curTargetN != null && curTargetN.isPlayer() && curTargetN.isAlive() && !curTargetN.isSpectator() && !curTargetN.isCreative() && dist3(mob, curTargetN) <= 2.2 && mob.getSensing().hasLineOfSight(curTargetN)) {
       keepPlayer = true
     }
-    if (!keepPlayer && anchor && (curTargetN == null || String(curTargetN.uuid) !== String(anchor.uuid))) {
-      mob.setTarget(anchor)
+    if (!keepPlayer && curTargetN != null) {
+      try { mob.setTarget(null) } catch (eTgt) {}
     }
 
-    if (eaiMining) {
-      st.wallWaitTicks = 0
-    } else if (!keepPlayer) {
-      var wallHit = findMinerWallBlockAhead(level, mob, fort)
+    if (!keepPlayer) {
       var coreReachable = isFortCoreReachableCached(mob, fort, st, now)
+      var wallHit = !coreReachable ? findMinerWallBlockAhead(level, mob, fort, st) : null
       if (wallHit != null && !coreReachable) {
         try { mob.getNavigation().stop() } catch (e) {}
         try {
           mob.getLookControl().setLookAt(wallHit.pos.getX() + 0.5, wallHit.pos.getY() + 0.5, wallHit.pos.getZ() + 0.5, 30.0, 30.0)
         } catch (e) {}
+        if (st.lastMiningPos && !st.lastMiningPos.equals(wallHit.pos)) {
+          clearMinerCrackOverlay(level, st, mob.getId())
+        }
+        st.lastMiningPos = wallHit.pos.immutable()
+        var targetTicks = computeMinerBreakTicks(level, st.lastMiningPos, false)
         st.wallWaitTicks = (st.wallWaitTicks || 0) + 5
-        if (st.wallWaitTicks >= 60) {
+        if (st.wallWaitTicks % 10 === 0) {
           try { mob.swing(InteractionHand.MAIN_HAND) } catch (e) {}
-          if (IA.recordSalvagedBlock) IA.recordSalvagedBlock(fort, wallHit.info.state)
-          level.destroyBlock(wallHit.pos, false, mob)
+          var stageCrack = Math.min(9, Math.floor((st.wallWaitTicks / targetTicks) * 9))
+          try { level.destroyBlockProgress(mob.getId(), st.lastMiningPos, stageCrack) } catch (eCr3) {}
+          level.sendParticles(ParticleTypes.CRIT, wallHit.pos.getX() + 0.5, wallHit.pos.getY() + 0.5, wallHit.pos.getZ() + 0.5, 2, 0.2, 0.2, 0.2, 0.04)
+        }
+        if (st.wallWaitTicks % 15 === 0) {
+          level.playSound(null, wallHit.pos.getX() + 0.5, wallHit.pos.getY() + 0.5, wallHit.pos.getZ() + 0.5, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.75, 0.85)
+        }
+        if (st.wallWaitTicks >= targetTicks) {
+          clearMinerCrackOverlay(level, st, mob.getId())
+          try { mob.swing(InteractionHand.MAIN_HAND) } catch (e) {}
+          breakSiegeBlockZeroDrop(level, fort, wallHit.pos, mob, false)
           st.wallWaitTicks = 0
           st.stuckTicks = 0
-          guideMobTowardCore(level, mob, fort, 1.15, st, now, true)
+          var moreInCol = findMinerWallBlockAhead(level, mob, fort, st)
+          if (!moreInCol || moreInCol.pos.getX() !== wallHit.pos.getX() || moreInCol.pos.getZ() !== wallHit.pos.getZ()) {
+            guideMobTowardCore(level, mob, fort, 1.15, st, now, true)
+          }
         }
       } else {
+        clearMinerCrackOverlay(level, st, mob.getId())
         st.wallWaitTicks = 0
+        if (coreReachable) st.breachAxis = null
         if (mob.getNavigation().isDone() || st.stuckTicks >= 10) {
           guideMobTowardCore(level, mob, fort, 1.15, st, now, false)
         }
+        tryStepJump(level, mob, fort)
       }
+    } else {
+      clearMinerCrackOverlay(level, st, mob.getId())
+      st.wallWaitTicks = 0
     }
 
     st.lastX = mob.x
@@ -1489,8 +1926,18 @@
 
   function isFortCoreReachable(mob, fort) {
     try {
+      var coreX = fort.x + 0.5
+      var coreZ = fort.z + 0.5
+      var hDist = Math.hypot(coreX - mob.x, coreZ - mob.z)
       var path = mob.getNavigation().createPath(new BlockPos(fort.x, fort.y, fort.z), 2)
-      return !!(path && path.canReach())
+      if (!path) return false
+      if (path.canReach()) return true
+      var endNode = path.getEndNode()
+      if (endNode != null) {
+        var endDistToCore = Math.hypot((endNode.x + 0.5) - coreX, (endNode.z + 0.5) - coreZ)
+        var endDistFromMob = Math.hypot((endNode.x + 0.5) - mob.x, (endNode.z + 0.5) - mob.z)
+        if (endDistToCore < hDist - 2.0 && endDistFromMob >= 2.0) return true
+      }
     } catch (e) {}
     return false
   }
@@ -1643,17 +2090,18 @@
         else st.noLosTicks = (st.noLosTicks || 0) + 5
         if (st.noLosTicks >= 25) keep = false
       }
-      if (keep && st.stuckTicks >= 20 && !isBig && isFortCoreReachableCached(mob, fort, st, now)) {
+      if (keep && st.stuckTicks >= 20 && !isBig && !isRangedOrGunMob(mob) && dist3(mob, curTarget) > 2.8) {
         keep = false
       }
       if (!keep) {
         mob.setTarget(null)
         curTarget = null
+        st.ignorePlayerUntilTick = now + 80
         st.noLosTicks = 0
       }
     }
 
-    if (curTarget == null && st.stuckTicks < 20) {
+    if (curTarget == null && st.stuckTicks < 20 && now >= (st.ignorePlayerUntilTick || 0)) {
       var bestP = null
       var bestDSq = losRange * losRange
       var hurtBy = mob.getLastHurtByMob ? mob.getLastHurtByMob() : null
@@ -1704,19 +2152,987 @@
     }
   }
 
+  // --- Role 1: Siege Builder (Ignores players; zero axis lock; bounded 3D A* planner + waypoint executor) ---
+  var lastBuilderPlanTick = -100
+  var BUILDER_CARDINALS = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+  var BUILDER_HAZARDS = {
+    'minecraft:lava': true,
+    'minecraft:fire': true,
+    'minecraft:soul_fire': true,
+    'minecraft:magma_block': true,
+    'minecraft:cactus': true,
+    'minecraft:sweet_berry_bush': true,
+    'minecraft:powder_snow': true,
+    'minecraft:wither_rose': true
+  }
+
+  function isReplaceableAirForTemp(level, pos) {
+    try {
+      var cur = level.getBlockState(pos)
+      return cur.isAir() || (cur.canBeReplaced() && cur.getFluidState().isEmpty() && cur.getCollisionShape(level, pos).isEmpty() && level.getBlockEntity(pos) == null)
+    } catch (e) {
+      return false
+    }
+  }
+
+  function isBuilderTwoTallOpen(level, bx, y, bz) {
+    return isCollisionEmpty(level, new BlockPos(bx, y, bz)) &&
+      isCollisionEmpty(level, new BlockPos(bx, y + 1, bz))
+  }
+
+  function isBuilderStandingSupported(level, mx, my, mz) {
+    if (!isCollisionEmpty(level, new BlockPos(mx, my - 1, mz))) return true
+    try {
+      var feetId = String(BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(mx, my, mz)).getBlock()))
+      if (feetId === 'minecraft:scaffolding') return true
+    } catch (e) {}
+    return false
+  }
+
+  function findBestBuilderCorePath(level, mob, fort) {
+    var nav = mob.getNavigation()
+    var coreX = fort.x + 0.5
+    var coreZ = fort.z + 0.5
+    var bestPartial = null
+    var bestPartialScore = Infinity
+
+    var considerPartial = function (p) {
+      if (p == null) return
+      try {
+        var endNode = p.getEndNode()
+        if (endNode != null) {
+          var score = Math.hypot((endNode.x + 0.5) - coreX, (endNode.z + 0.5) - coreZ) + Math.abs(endNode.y - fort.y) * 1.5
+          if (score < bestPartialScore) {
+            bestPartialScore = score
+            bestPartial = p
+          }
+        }
+      } catch (eSc) {}
+    }
+
+    var primary = null
+    try {
+      primary = nav.createPath(new BlockPos(fort.x, fort.y, fort.z), 2)
+    } catch (e0) {}
+    if (primary != null && primary.canReach()) {
+      return { path: primary, canReach: true }
+    }
+    considerPartial(primary)
+
+    var adjOffsets = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+    var yOffsets = [0, -1, 1]
+    for (var yi = 0; yi < yOffsets.length; yi++) {
+      var ty = fort.y + yOffsets[yi]
+      for (var ai = 0; ai < adjOffsets.length; ai++) {
+        var tx = fort.x + adjOffsets[ai][0]
+        var tz = fort.z + adjOffsets[ai][1]
+        if (yOffsets[yi] === -1 && isCollisionEmpty(level, new BlockPos(tx, ty - 1, tz))) continue
+        try {
+          var p = nav.createPath(new BlockPos(tx, ty, tz), 1)
+          if (p != null && p.canReach()) {
+            return { path: p, canReach: true }
+          }
+          considerPartial(p)
+        } catch (e1) {}
+      }
+    }
+    return { path: bestPartial || primary, canReach: false }
+  }
+
+  function computeBuilder3DPlan(level, mob, fort, budget) {
+    var ox = mob.blockX
+    var oy = mob.blockY
+    var oz = mob.blockZ
+    var maxBudget = Math.max(0, budget || 0)
+    var fortR2 = FORT_ZONE_RADIUS * FORT_ZONE_RADIUS
+
+    var minX = Math.max(ox - 60, Math.min(ox, fort.x) - 16)
+    var maxX = Math.min(ox + 60, Math.max(ox, fort.x) + 16)
+    var minZ = Math.max(oz - 60, Math.min(oz, fort.z) - 16)
+    var maxZ = Math.min(oz + 60, Math.max(oz, fort.z) + 16)
+    var minY = Math.max(-170, oy - 30, Math.min(oy, fort.y) - 10)
+    var maxY = Math.min(570, oy + 30, Math.max(oy, fort.y) + 14)
+    var maxTowerY = Math.min(570, Math.max(fort.y + 8, oy + 14))
+
+    var mPos = new MutableBlockPos()
+    var cellCache = {}
+    var heightCache = {}
+
+    var packKey = function (x, y, z) {
+      var rx = x - ox + 64
+      var ry = y - oy + 32
+      var rz = z - oz + 64
+      if (rx < 0 || rx > 127 || ry < 0 || ry > 63 || rz < 0 || rz > 127) return -1
+      return (rx << 13) | (ry << 7) | rz
+    }
+
+    // 0: replaceable air/clutter, 1: passable non-replaceable, 2: scaffolding, 3: solid walkable, 4: fluid/hazard
+    var getCell = function (x, y, z) {
+      if (y < -170 || y > 572) return 4
+      var k = packKey(x, y, z)
+      if (k === -1) return 4
+      var cached = cellCache[k]
+      if (cached !== undefined) return cached
+      var res = 4
+      try {
+        mPos.set(x, y, z)
+        var st = level.getBlockState(mPos)
+        if (!st.getFluidState().isEmpty()) {
+          res = 4
+        } else if (st.isAir()) {
+          res = 0
+        } else {
+          var bId = String(BuiltInRegistries.BLOCK.getKey(st.getBlock()))
+          if (bId === 'minecraft:scaffolding') {
+            res = 2
+          } else if (BUILDER_HAZARDS[bId]) {
+            res = 4
+          } else {
+            var shape = st.getCollisionShape(level, mPos)
+            if (shape.isEmpty()) {
+              var replaceable = st.canBeReplaced() && level.getBlockEntity(mPos) == null
+              res = replaceable ? 0 : 1
+            } else {
+              var maxH = Number(shape.max(DirectionAxis.Y))
+              heightCache[k] = maxH
+              res = maxH <= 0.15 ? 1 : 3
+            }
+          }
+        }
+      } catch (e) {
+        res = 4
+      }
+      cellCache[k] = res
+      return res
+    }
+
+    var getStepHeight = function (x, y, z) {
+      var k = packKey(x, y, z)
+      if (k !== -1 && heightCache[k] !== undefined) return heightCache[k]
+      getCell(x, y, z)
+      if (k !== -1 && heightCache[k] !== undefined) return heightCache[k]
+      return 1.0
+    }
+
+    var isCoreGoal = function (x, y, z) {
+      var manh = Math.abs(x - fort.x) + Math.abs(z - fort.z)
+      var match = (manh === 1 && Math.abs(y - fort.y) <= 1) || (x === fort.x && z === fort.z && y === fort.y + 1)
+      if (!match) return false
+      return getCell(x, y, z) <= 2 && getCell(x, y + 1, z) <= 2
+    }
+
+    var heuristic = function (x, y, z) {
+      return Math.abs(x - fort.x) + Math.abs(z - fort.z) + Math.abs(y - fort.y) * 1.4
+    }
+
+    var inFortBuildBounds = function (x, z) {
+      var fdx = x - fort.x
+      var fdz = z - fort.z
+      return (fdx * fdx + fdz * fdz) <= fortR2
+    }
+
+    // Binary min-heap keyed by f
+    var heap = []
+    var heapPush = function (node) {
+      heap.push(node)
+      var idx = heap.length - 1
+      while (idx > 0) {
+        var pIdx = (idx - 1) >> 1
+        if (heap[pIdx].f <= heap[idx].f) break
+        var tmp = heap[pIdx]
+        heap[pIdx] = heap[idx]
+        heap[idx] = tmp
+        idx = pIdx
+      }
+    }
+    var heapPop = function () {
+      var top = heap[0]
+      var last = heap.pop()
+      if (heap.length > 0) {
+        heap[0] = last
+        var idx = 0
+        var len = heap.length
+        while (true) {
+          var l = (idx << 1) + 1
+          var r = l + 1
+          var s = idx
+          if (l < len && heap[l].f < heap[s].f) s = l
+          if (r < len && heap[r].f < heap[s].f) s = r
+          if (s === idx) break
+          var tmp = heap[idx]
+          heap[idx] = heap[s]
+          heap[s] = tmp
+          idx = s
+        }
+      }
+      return top
+    }
+
+    var startKey = packKey(ox, oy, oz)
+    if (startKey === -1) {
+      return { reached: false, plan: [], bestDist: heuristic(ox, oy, oz), bestNode: null }
+    }
+
+    var startH = heuristic(ox, oy, oz)
+    var startNode = { x: ox, y: oy, z: oz, g: 0, h: startH, f: startH, b: 0, action: 'start', parent: null, key: startKey }
+    var bestG = {}
+    var bestB = {}
+    bestG[startKey] = 0
+    bestB[startKey] = 0
+    heapPush(startNode)
+
+    var bestNode = startNode
+    var bestH = startH
+    var goalNode = null
+    var expanded = 0
+    var MAX_NODES = 900
+
+    var tryPush = function (nx, ny, nz, ng, nb, action, parent) {
+      if (nx < minX || nx > maxX || nz < minZ || nz > maxZ || ny < minY || ny > maxY) return
+      if (nb > maxBudget) return
+      var nk = packKey(nx, ny, nz)
+      if (nk === -1) return
+      var prevG = bestG[nk]
+      if (prevG !== undefined && ng >= prevG && (bestB[nk] === undefined || nb >= bestB[nk])) return
+      if (prevG !== undefined && ng >= prevG + 0.001) return
+      bestG[nk] = ng
+      bestB[nk] = nb
+      var nh = heuristic(nx, ny, nz)
+      var nNode = { x: nx, y: ny, z: nz, g: ng, h: nh, f: ng + nh, b: nb, action: action, parent: parent, key: nk }
+      heapPush(nNode)
+    }
+
+    while (heap.length > 0 && expanded < MAX_NODES) {
+      var cur = heapPop()
+      var recordedG = bestG[cur.key]
+      if (recordedG !== undefined && cur.g > recordedG + 0.001) continue
+      expanded++
+
+      if (cur.h < bestH - 0.01) {
+        bestH = cur.h
+        bestNode = cur
+      }
+
+      if (isCoreGoal(cur.x, cur.y, cur.z)) {
+        goalNode = cur
+        break
+      }
+
+      var cx = cur.x
+      var cy = cur.y
+      var cz = cur.z
+      var curFeetCell = getCell(cx, cy, cz)
+      var head2Passable = getCell(cx, cy + 2, cz) <= 2
+
+      // Pillar UP (scaffolding)
+      if (cy + 1 <= maxTowerY && head2Passable && getCell(cx, cy + 1, cz) <= 2 && inFortBuildBounds(cx, cz)) {
+        if (curFeetCell === 0 && cur.b + 1 <= maxBudget) {
+          tryPush(cx, cy + 1, cz, cur.g + 4.5, cur.b + 1, 'pillar', cur)
+        } else if (curFeetCell === 2) {
+          tryPush(cx, cy + 1, cz, cur.g + 1.5, cur.b, 'pillar', cur)
+        }
+      }
+
+      for (var ci = 0; ci < 4; ci++) {
+        var nx = cx + BUILDER_CARDINALS[ci][0]
+        var nz = cz + BUILDER_CARDINALS[ci][1]
+        if (nx < minX || nx > maxX || nz < minZ || nz > maxZ) continue
+        var nFeet = getCell(nx, cy, nz)
+        var nHead = getCell(nx, cy + 1, nz)
+        var nBelow = getCell(nx, cy - 1, nz)
+
+        if (nFeet <= 2 && nHead <= 2) {
+          // Flat walk
+          if (nBelow === 2 || nBelow === 3) {
+            tryPush(nx, cy, nz, cur.g + 1.0, cur.b, 'walk', cur)
+          } else if (nBelow === 0 && cur.b + 1 <= maxBudget && inFortBuildBounds(nx, nz)) {
+            // Bridge forward (packed_mud)
+            tryPush(nx, cy, nz, cur.g + 5.0, cur.b + 1, 'bridge', cur)
+          }
+
+          // 1-block step down
+          if (nBelow <= 2) {
+            var nBelow2 = getCell(nx, cy - 2, nz)
+            if (nBelow2 === 2 || nBelow2 === 3) {
+              tryPush(nx, cy - 1, nz, cur.g + 1.1, cur.b, 'walk', cur)
+            } else if (nBelow2 <= 2) {
+              // Safe drop d = 2..10
+              for (var d = 2; d <= 10; d++) {
+                var landY = cy - d
+                if (landY < minY) break
+                var support = getCell(nx, landY - 1, nz)
+                if (support === 4) break
+                if (support === 2 || support === 3) {
+                  tryPush(nx, landY, nz, cur.g + 1.5 + 0.35 * d, cur.b, 'drop', cur)
+                  break
+                }
+                if (support > 2) break
+              }
+            }
+          }
+        } else if (cur.action !== 'pillar' && curFeetCell !== 2 && head2Passable && nFeet === 3 && nHead <= 2 && getCell(nx, cy + 2, nz) <= 2) {
+          // 1-block step up
+          if (getStepHeight(nx, cy, nz) <= 1.01) {
+            tryPush(nx, cy + 1, nz, cur.g + 1.2, cur.b, 'walk', cur)
+          }
+        }
+      }
+    }
+
+    var reconstruct = function (endNode) {
+      var arr = []
+      var node = endNode
+      while (node && node.parent != null) {
+        arr.push({ x: node.x, y: node.y, z: node.z, action: node.action, h: node.h })
+        node = node.parent
+      }
+      arr.reverse()
+      return arr
+    }
+
+    if (goalNode != null) {
+      var fullSteps = reconstruct(goalNode)
+      return { reached: true, plan: fullSteps, bestDist: goalNode.h, bestNode: goalNode }
+    }
+
+    // Prune trailing bridge/pillar steps that do not reduce distance to Core
+    var pruneNode = bestNode
+    while (pruneNode && pruneNode.parent != null && (pruneNode.action === 'bridge' || pruneNode.action === 'pillar')) {
+      if (pruneNode.h < pruneNode.parent.h - 0.05) break
+      pruneNode = pruneNode.parent
+    }
+    var partialSteps = reconstruct(pruneNode)
+    return {
+      reached: false,
+      plan: partialSteps,
+      bestDist: pruneNode ? pruneNode.h : startH,
+      bestNode: pruneNode
+    }
+  }
+  IA.computeBuilder3DPlan = computeBuilder3DPlan
+
+  function tickSiegeBuilder(server, level, mob, uuidStr, fort, siege, now) {
+    var st = builderStates[uuidStr]
+    if (!st) {
+      st = {
+        lastX: mob.x,
+        lastY: mob.y,
+        lastZ: mob.z,
+        stuckTicks: 0,
+        placeCd: 25,
+        budget: 36,
+        plan: null,
+        planIdx: 0,
+        planTick: -100,
+        planReached: false,
+        justPillared: false,
+        coreAttackCd: 0
+      }
+      builderStates[uuidStr] = st
+    }
+
+    if (mob.getTarget() != null) {
+      try { mob.setTarget(null) } catch (eTgt) {}
+    }
+
+    var coreX = fort.x + 0.5
+    var coreY = fort.y + 0.5
+    var coreZ = fort.z + 0.5
+    if (isWithinCoreStrikeRange(mob, fort)) {
+      st.plan = null
+      st.planIdx = 0
+      st.justPillared = false
+      try { mob.getNavigation().stop() } catch (e) {}
+      try { mob.getLookControl().setLookAt(coreX, coreY, coreZ, 30.0, 30.0) } catch (e) {}
+      try { mob.swing(InteractionHand.MAIN_HAND) } catch (e) {}
+      st.coreAttackCd -= 5
+      if (st.coreAttackCd <= 0) {
+        st.coreAttackCd = 60
+        siege.coreIntegrity = Math.max(0, (siege.coreIntegrity != null ? siege.coreIntegrity : 100) - 4)
+        level.playSound(null, coreX, coreY, coreZ, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE, 0.9, 0.85)
+        if (siege.coreIntegrity <= 0) IA.resolveSiegeFail(server, fort.teamId)
+      }
+      return
+    }
+
+    var waitingBuildCd = !!(st.plan && st.planIdx < st.plan.length &&
+      (st.plan[st.planIdx].action === 'pillar' || st.plan[st.planIdx].action === 'bridge') &&
+      st.placeCd > 0)
+    if (st.placeCd > 0) st.placeCd -= 5
+    var hMoved = Math.hypot(mob.x - st.lastX, mob.z - st.lastZ)
+    if (waitingBuildCd) st.stuckTicks = 0
+    else if (hMoved < 0.22 && Math.abs(mob.y - st.lastY) < 0.4) st.stuckTicks += 5
+    else st.stuckTicks = 0
+    st.lastX = mob.x
+    st.lastY = mob.y
+    st.lastZ = mob.z
+
+    if (st.budget <= 0) {
+      try { mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY) } catch (eOff) {}
+    }
+
+    var dx = coreX - mob.x
+    var dz = coreZ - mob.z
+    var hDist = Math.hypot(dx, dz)
+    var mx = mob.blockX
+    var my = mob.blockY
+    var mz = mob.blockZ
+
+    // 1. If a full walkable path to the Core (or cardinal adjacent tile) exists, follow it cleanly with zero stray blocks
+    var pathRes = findBestBuilderCorePath(level, mob, fort)
+    var fullPath = pathRes.path
+    if (pathRes.canReach) {
+      st.plan = null
+      st.planIdx = 0
+      st.planReached = false
+      st.justPillared = false
+      try { mob.getNavigation().moveTo(fullPath, 1.15) } catch (eMv) {}
+      tryStepJump(level, mob, fort)
+      return
+    }
+
+    // 2. If still far out without a plan and making progress, walk closer first
+    var cur3DDist = Math.abs(mx - fort.x) + Math.abs(mz - fort.z) + Math.abs(my - fort.y) * 1.4
+    if (hDist > 30.0 && !st.plan && st.stuckTicks < 15) {
+      var walkedFar = false
+      if (fullPath != null) {
+        try {
+          var fpEnd = fullPath.getEndNode()
+          if (fpEnd != null) {
+            var fpScore = Math.abs(fpEnd.x - fort.x) + Math.abs(fpEnd.z - fort.z) + Math.abs(fpEnd.y - fort.y) * 1.4
+            if (fpScore <= cur3DDist - 1.5 && mob.getNavigation().moveTo(fullPath, 1.15)) {
+              walkedFar = true
+            }
+          }
+        } catch (eFp) {}
+      }
+      if (!walkedFar) {
+        guideMobTowardCore(level, mob, fort, 1.15, st, now, false)
+      }
+      tryStepJump(level, mob, fort)
+      return
+    }
+
+    // 3. Recompute 3D Builder A* plan when missing, finished, drifted, stuck, or stale partial
+    var needPlan = false
+    if (!st.plan || st.planIdx >= st.plan.length) {
+      needPlan = true
+    } else {
+      var chkWp = st.plan[st.planIdx]
+      var driftH = Math.hypot(mob.x - (chkWp.x + 0.5), mob.z - (chkWp.z + 0.5))
+      if (driftH > 3.5 || Math.abs(my - chkWp.y) > 3) {
+        needPlan = true
+      } else if (st.stuckTicks >= 25) {
+        needPlan = true
+      } else if (!st.planReached && (now - st.planTick) >= 50) {
+        needPlan = true
+      }
+    }
+
+    if (needPlan) {
+      var canPlanNow = (lastBuilderPlanTick !== now) || (st.plan == null)
+      if (canPlanNow) {
+        lastBuilderPlanTick = now
+        st.planTick = now
+        st.stuckTicks = 0
+        var planRes = computeBuilder3DPlan(level, mob, fort, st.budget)
+        if (planRes.reached || (planRes.plan && planRes.plan.length > 0 && planRes.bestDist < cur3DDist - 1.5)) {
+          st.plan = planRes.plan
+          st.planIdx = 0
+          st.planReached = !!planRes.reached
+        } else {
+          st.plan = null
+          st.planIdx = 0
+          st.planReached = false
+        }
+      }
+    }
+
+    // 4. Fallback if no valid 3D plan (never places blocks away from Core)
+    if (!st.plan || st.planIdx >= st.plan.length) {
+      var usedPartial = false
+      if (fullPath != null) {
+        try {
+          var endNode = fullPath.getEndNode()
+          if (endNode != null) {
+            var endDistToCore = Math.hypot((endNode.x + 0.5) - coreX, (endNode.z + 0.5) - coreZ)
+            var endDistFromMob = Math.hypot((endNode.x + 0.5) - mob.x, (endNode.z + 0.5) - mob.z)
+            if (endDistToCore < hDist - 1.5 && endDistFromMob >= 1.5) {
+              if (mob.getNavigation().moveTo(fullPath, 1.15)) {
+                usedPartial = true
+              }
+            }
+          }
+        } catch (ePP) {}
+      }
+      if (!usedPartial) {
+        guideMobTowardCore(level, mob, fort, 1.15, st, now, false)
+      }
+      tryStepJump(level, mob, fort)
+      return
+    }
+
+    // 5. Execute active waypoint step
+    while (st.planIdx < st.plan.length) {
+      var advWp = st.plan[st.planIdx]
+      var advH = Math.hypot(mob.x - (advWp.x + 0.5), mob.z - (advWp.z + 0.5))
+      if (advH <= 0.85 && my === advWp.y) {
+        st.planIdx++
+        st.justPillared = false
+        continue
+      }
+      if ((advWp.action === 'walk' || advWp.action === 'drop') && st.planIdx + 1 < st.plan.length) {
+        var nextWp = st.plan[st.planIdx + 1]
+        if ((nextWp.action === 'walk' || nextWp.action === 'drop') && Math.hypot(mob.x - (nextWp.x + 0.5), mob.z - (nextWp.z + 0.5)) <= 0.85 && my === nextWp.y) {
+          st.planIdx += 2
+          st.justPillared = false
+          continue
+        }
+      }
+      break
+    }
+    if (st.planIdx >= st.plan.length) {
+      st.plan = null
+      st.planIdx = 0
+      return
+    }
+
+    var wp = st.plan[st.planIdx]
+    try { mob.getLookControl().setLookAt(wp.x + 0.5, wp.y + 0.5, wp.z + 0.5, 30.0, 30.0) } catch (eLook) {}
+
+    if (wp.action === 'walk') {
+      if (!isBuilderTwoTallOpen(level, wp.x, wp.y, wp.z)) {
+        st.plan = null
+        st.planIdx = 0
+        return
+      }
+      // Smoothly step off top of a scaffold/pillar onto adjacent solid tile so zombies never snag on the lip
+      if (st.justPillared && (wp.y === my || wp.y === my + 1) && Math.hypot(mob.x - (wp.x + 0.5), mob.z - (wp.z + 0.5)) <= 1.25) {
+        var stepVx = (wp.x + 0.5) - mob.x
+        var stepVz = (wp.z + 0.5) - mob.z
+        mob.setPos(wp.x + 0.5, wp.y + 0.05, wp.z + 0.5)
+        mob.setDeltaMovement(new Vec3(stepVx * 0.2, 0.02, stepVz * 0.2))
+        mob.hurtMarked = true
+        st.justPillared = false
+        st.stuckTicks = 0
+        st.planIdx++
+        return
+      }
+      st.justPillared = false
+      var tgtWp = wp
+      var maxLook = Math.min(st.plan.length - 1, st.planIdx + 2)
+      for (var li = st.planIdx + 1; li <= maxLook; li++) {
+        if (st.plan[li].action === 'walk' && isBuilderTwoTallOpen(level, st.plan[li].x, st.plan[li].y, st.plan[li].z)) {
+          tgtWp = st.plan[li]
+        } else {
+          break
+        }
+      }
+      var movedW = false
+      try { movedW = !!mob.getNavigation().moveTo(tgtWp.x + 0.5, tgtWp.y, tgtWp.z + 0.5, 1.15) } catch (eMw) {}
+      if (!movedW) {
+        try { mob.getMoveControl().setWantedPosition(wp.x + 0.5, wp.y, wp.z + 0.5, 1.15) } catch (eMcW) {}
+      }
+      if (wp.y > my) {
+        try { mob.getJumpControl().jump() } catch (eJmp) {}
+      } else {
+        tryStepJump(level, mob, fort)
+      }
+      return
+    }
+
+    if (wp.action === 'drop') {
+      st.justPillared = false
+      if (!isBuilderTwoTallOpen(level, wp.x, my, wp.z)) {
+        st.plan = null
+        st.planIdx = 0
+        return
+      }
+      if (my - wp.y >= 4) {
+        try {
+          mob.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false))
+        } catch (eSf) {}
+      }
+      var dropVx = Math.max(-0.25, Math.min(0.25, ((wp.x + 0.5) - mob.x) * 0.25))
+      var dropVz = Math.max(-0.25, Math.min(0.25, ((wp.z + 0.5) - mob.z) * 0.25))
+      mob.setPos(wp.x + 0.5, my + 0.02, wp.z + 0.5)
+      mob.setDeltaMovement(new Vec3(dropVx, -0.25, dropVz))
+      mob.hurtMarked = true
+      st.stuckTicks = 0
+      st.planIdx++
+      return
+    }
+
+    if (wp.action === 'pillar') {
+      try { mob.getNavigation().stop() } catch (eStopP) {}
+      if (Math.hypot(mob.x - (wp.x + 0.5), mob.z - (wp.z + 0.5)) > 0.75) {
+        try { mob.getMoveControl().setWantedPosition(wp.x + 0.5, my, wp.z + 0.5, 1.1) } catch (eAlignP) {}
+        return
+      }
+      if (!isCollisionEmpty(level, new BlockPos(wp.x, wp.y + 1, wp.z))) {
+        st.plan = null
+        st.planIdx = 0
+        return
+      }
+      mob.setPos(wp.x + 0.5, mob.y, wp.z + 0.5)
+      if (st.placeCd <= 0) {
+        var scafPos = new BlockPos(wp.x, wp.y - 1, wp.z)
+        var scafState = level.getBlockState(scafPos)
+        var scafId = ''
+        try { scafId = String(BuiltInRegistries.BLOCK.getKey(scafState.getBlock())) } catch (eScId) {}
+        var placedPillar = false
+        var canStepUp = false
+        if (scafId === 'minecraft:scaffolding') {
+          canStepUp = true
+        } else if (st.budget > 0 && isReplaceableAirForTemp(level, scafPos)) {
+          placedPillar = IA.placeTempSiegeBlock(server, level, fort, siege, scafPos, Blocks.SCAFFOLDING.defaultBlockState())
+          canStepUp = placedPillar
+        } else {
+          st.plan = null
+          st.planIdx = 0
+          return
+        }
+        if (canStepUp) {
+          mob.setPos(wp.x + 0.5, wp.y + 0.05, wp.z + 0.5)
+          mob.setDeltaMovement(new Vec3(0.0, 0.05, 0.0))
+          mob.hurtMarked = true
+          if (placedPillar) {
+            mob.swing(InteractionHand.OFF_HAND)
+            level.playSound(null, wp.x + 0.5, wp.y - 0.5, wp.z + 0.5, SoundEvents.SCAFFOLDING_PLACE, SoundSource.BLOCKS, 0.9, 1.0)
+            level.sendParticles(ParticleTypes.CLOUD, wp.x + 0.5, wp.y - 0.2, wp.z + 0.5, 3, 0.2, 0.1, 0.2, 0.02)
+            st.budget--
+            if (st.budget <= 0) {
+              try { mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY) } catch (eOffP) {}
+            }
+          }
+          st.placeCd = 25
+          st.stuckTicks = 0
+          st.justPillared = true
+          st.planIdx++
+        }
+      }
+      return
+    }
+
+    if (wp.action === 'bridge') {
+      try { mob.getNavigation().stop() } catch (eStopB) {}
+      st.justPillared = false
+      if (!isBuilderTwoTallOpen(level, wp.x, wp.y, wp.z)) {
+        st.plan = null
+        st.planIdx = 0
+        return
+      }
+      var bridgePos = new BlockPos(wp.x, wp.y - 1, wp.z)
+      if (!isCollisionEmpty(level, bridgePos)) {
+        mob.setPos(wp.x + 0.5, wp.y + 0.05, wp.z + 0.5)
+        st.stuckTicks = 0
+        st.planIdx++
+        return
+      }
+      if (st.budget <= 0 || !isReplaceableAirForTemp(level, bridgePos)) {
+        st.plan = null
+        st.planIdx = 0
+        return
+      }
+      if (st.placeCd <= 0) {
+        if (IA.placeTempSiegeBlock(server, level, fort, siege, bridgePos, Blocks.PACKED_MUD.defaultBlockState())) {
+          mob.swing(InteractionHand.OFF_HAND)
+          level.playSound(null, wp.x + 0.5, wp.y - 0.5, wp.z + 0.5, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.9, 0.9)
+          level.sendParticles(ParticleTypes.CLOUD, wp.x + 0.5, wp.y, wp.z + 0.5, 4, 0.2, 0.1, 0.2, 0.02)
+          st.budget--
+          if (st.budget <= 0) {
+            try { mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY) } catch (eOffB) {}
+          }
+          mob.setPos(wp.x + 0.5, wp.y + 0.05, wp.z + 0.5)
+          mob.setDeltaMovement(new Vec3(0.0, 0.02, 0.0))
+          mob.hurtMarked = true
+          st.placeCd = 25
+          st.stuckTicks = 0
+          st.planIdx++
+        }
+      }
+      return
+    }
+  }
+
+  // --- Role 2: Heavy 3x3 Siege Miner & Opt-In Thrasher 3x3 Breaker ---
+  function tickSiegeHeavyMiner(server, level, mob, uuidStr, fort, siege, now) {
+    var st = heavyMinerStates[uuidStr]
+    if (!st) {
+      st = {
+        entityId: mob.getId(),
+        dim: String(level.dimension),
+        lastX: mob.x,
+        lastY: mob.y,
+        lastZ: mob.z,
+        stuckTicks: 0,
+        wallWaitTicks: 0,
+        lastMiningPos: null,
+        breachAxis: null,
+        coreAttackCd: 0
+      }
+      heavyMinerStates[uuidStr] = st
+    }
+
+    var coreX = fort.x + 0.5
+    var coreY = fort.y + 0.5
+    var coreZ = fort.z + 0.5
+    var hmTypeStr = String(mob.type)
+    var moveSpd = hmTypeStr === 'born_in_chaos_v1:skeleton_thrasher'
+      ? 1.05
+      : ((hmTypeStr === 'born_in_chaos_v1:zombie_bruiser' || hmTypeStr === 'born_in_chaos_v1:pumpkin_bruiser') ? 0.90 : 0.85)
+
+    if (mob.tags && mob.tags.contains('ia_eai_miner_applied')) {
+      IA.applyNativeMinerAI(mob, false)
+    }
+
+    if (isWithinCoreStrikeRange(mob, fort)) {
+      clearMinerCrackOverlay(level, st, mob.getId())
+      try { mob.getNavigation().stop() } catch (e) {}
+      try { mob.getLookControl().setLookAt(coreX, coreY, coreZ, 30.0, 30.0) } catch (e) {}
+      try { mob.swing(InteractionHand.MAIN_HAND) } catch (e) {}
+      st.coreAttackCd -= 5
+      if (st.coreAttackCd <= 0) {
+        st.coreAttackCd = 70
+        siege.coreIntegrity = Math.max(0, (siege.coreIntegrity != null ? siege.coreIntegrity : 100) - 8)
+        level.playSound(null, coreX, coreY, coreZ, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 1.0, 0.6)
+        level.sendParticles(ParticleTypes.CRIT, coreX, coreY + 0.6, coreZ, 12, 0.4, 0.4, 0.4, 0.12)
+        if (siege.coreIntegrity <= 0) IA.resolveSiegeFail(server, fort.teamId)
+      }
+      return
+    }
+
+    var moved = Math.hypot(mob.x - st.lastX, mob.y - st.lastY, mob.z - st.lastZ)
+    if (moved < 0.20) st.stuckTicks += 5
+    else st.stuckTicks = 0
+
+    var curTarget = mob.getTarget()
+    var keepPlayer = curTarget != null && curTarget.isPlayer() && curTarget.isAlive() && !curTarget.isSpectator() && !curTarget.isCreative() && dist3(mob, curTarget) <= 2.2 && mob.getSensing().hasLineOfSight(curTarget)
+    if (!keepPlayer && curTarget != null) {
+      try { mob.setTarget(null) } catch (eTgt) {}
+    }
+
+    if (!keepPlayer) {
+      var coreReachable = isFortCoreReachableCached(mob, fort, st, now)
+      var wallHit = !coreReachable ? findMinerWallBlockAhead(level, mob, fort, st) : null
+      if (wallHit != null && !coreReachable) {
+        try { mob.getNavigation().stop() } catch (e) {}
+        try {
+          mob.getLookControl().setLookAt(wallHit.pos.getX() + 0.5, wallHit.pos.getY() + 0.5, wallHit.pos.getZ() + 0.5, 30.0, 30.0)
+        } catch (e) {}
+        if (st.lastMiningPos && !st.lastMiningPos.equals(wallHit.pos)) {
+          clearMinerCrackOverlay(level, st, mob.getId())
+        }
+        st.lastMiningPos = wallHit.pos.immutable()
+        var targetTicks = computeMinerBreakTicks(level, st.lastMiningPos, true)
+        st.wallWaitTicks += 5
+        if (st.wallWaitTicks % 15 === 0) {
+          try { mob.swing(InteractionHand.MAIN_HAND) } catch (e) {}
+          level.playSound(null, wallHit.pos.getX() + 0.5, wallHit.pos.getY() + 0.5, wallHit.pos.getZ() + 0.5, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.9, 0.65)
+        }
+        if (st.wallWaitTicks % 10 === 0) {
+          var stageCrack = Math.min(9, Math.floor((st.wallWaitTicks / targetTicks) * 9))
+          try { level.destroyBlockProgress(mob.getId(), st.lastMiningPos, stageCrack) } catch (eCr3) {}
+          level.sendParticles(ParticleTypes.CRIT, wallHit.pos.getX() + 0.5, wallHit.pos.getY() + 0.5, wallHit.pos.getZ() + 0.5, 3, 0.25, 0.25, 0.25, 0.05)
+        }
+        if (st.wallWaitTicks >= targetTicks) {
+          clearMinerCrackOverlay(level, st, mob.getId())
+          breakHeavyMiner3x3(level, mob, wallHit.pos, fort, st)
+          st.wallWaitTicks = 0
+          st.stuckTicks = 0
+          var moreInCol = findMinerWallBlockAhead(level, mob, fort, st)
+          if (!moreInCol || moreInCol.pos.getX() !== wallHit.pos.getX() || moreInCol.pos.getZ() !== wallHit.pos.getZ()) {
+            guideMobTowardCore(level, mob, fort, moveSpd, st, now, true)
+          }
+        }
+      } else {
+        clearMinerCrackOverlay(level, st, mob.getId())
+        st.wallWaitTicks = 0
+        if (coreReachable) st.breachAxis = null
+        if (mob.getNavigation().isDone() || st.stuckTicks >= 10) {
+          guideMobTowardCore(level, mob, fort, moveSpd, st, now, false)
+        }
+        tryStepJump(level, mob, fort)
+      }
+    } else {
+      clearMinerCrackOverlay(level, st, mob.getId())
+      st.wallWaitTicks = 0
+    }
+
+    st.lastX = mob.x
+    st.lastY = mob.y
+    st.lastZ = mob.z
+  }
+
+  // --- Role 3: Ballistic Siege Lobber (Holds >= 7-16b into No Man's Land, summons & throws siege zombies over walls) ---
+  IA.getDistanceOutsideFortInner = function (fort, x, z) {
+    if (!fort) return 0
+    var innerMinX = ((fort.x >> 4) - 1) * 16
+    var innerMaxX = ((fort.x >> 4) + 2) * 16
+    var innerMinZ = ((fort.z >> 4) - 1) * 16
+    var innerMaxZ = ((fort.z >> 4) + 2) * 16
+    var outX = Math.max(innerMinX - x, 0, x - innerMaxX)
+    var outZ = Math.max(innerMinZ - z, 0, z - innerMaxZ)
+    return Math.max(outX, outZ)
+  }
+
+  function tickSiegeLobber(server, level, mob, uuidStr, fort, siege, info, now) {
+    var st = lobberStates[uuidStr]
+    if (!st) {
+      st = {
+        throwCd: 60,
+        summonCd: 60,
+        throwsLeft: 6,
+        telegraphTicks: 0,
+        pendingRiderUuid: null,
+        lastX: mob.x,
+        lastY: mob.y,
+        lastZ: mob.z,
+        stuckTicks: 0,
+        coreAttackCd: 0
+      }
+      lobberStates[uuidStr] = st
+    }
+
+    var coreX = fort.x + 0.5
+    var coreY = fort.y + 0.5
+    var coreZ = fort.z + 0.5
+    var hDist = Math.hypot(mob.x - coreX, mob.z - coreZ)
+
+    if (st.throwsLeft <= 0) {
+      tickSiegeCombatMob(server, level, mob, uuidStr, fort, siege, info, now)
+      return
+    }
+
+    if (st.telegraphTicks > 0) {
+      try { mob.getNavigation().stop() } catch (e) {}
+      try { mob.getLookControl().setLookAt(coreX, coreY + 8, coreZ, 30.0, 30.0) } catch (e) {}
+      level.sendParticles(ParticleTypes.CLOUD, mob.x, mob.y + 1.8, mob.z, 3, 0.3, 0.2, 0.3, 0.02)
+      st.telegraphTicks -= 5
+      if (st.telegraphTicks <= 0) {
+        var projectileMob = null
+        if (st.pendingRiderUuid) {
+          var cand = IA.getEntityByUuid(level, st.pendingRiderUuid)
+          if (cand && cand.isAlive()) projectileMob = cand
+          st.pendingRiderUuid = null
+        }
+        if (!projectileMob && siege.encInstId && IA.activeEncounters && IA.activeEncounters[siege.encInstId]) {
+          var eInst = IA.activeEncounters[siege.encInstId]
+          if (eInst.pendingWaveSpawns && eInst.pendingWaveSpawns.length > 0 && IA.getActiveMobCount() < (IA.MAX_ENCOUNTER_ENTITIES - 2)) {
+            for (var pi = 0; pi < eInst.pendingWaveSpawns.length; pi++) {
+              var sp = eInst.pendingWaveSpawns[pi]
+              if (sp && sp.opts && !sp.opts.isBoss && sp.opts.siegeRole !== 'lobber') {
+                eInst.pendingWaveSpawns.splice(pi, 1)
+                projectileMob = IA.queueOrSpawnMob(level, sp.entityId, mob.x, mob.y + 1.8, mob.z, sp.opts)
+                break
+              }
+            }
+          }
+        }
+        if (projectileMob) {
+          var aimX = coreX + (Math.random() - 0.5) * 6
+          var aimZ = coreZ + (Math.random() - 0.5) * 6
+          var dxL = aimX - mob.x
+          var dzL = aimZ - mob.z
+          var vx = Math.max(-2.0, Math.min(2.0, dxL / 24.0))
+          var vz = Math.max(-2.0, Math.min(2.0, dzL / 24.0))
+          var dyL = Math.max(0, (fort.y + 6) - mob.y)
+          var vy = Math.max(1.05, Math.min(1.65, 1.05 + dyL * 0.035 + hDist * 0.008))
+          projectileMob.setPos(mob.x, mob.y + 2.0, mob.z)
+          projectileMob.setDeltaMovement(new Vec3(vx, vy, vz))
+          projectileMob.hurtMarked = true
+          try {
+            projectileMob.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0, false, false))
+          } catch (eSf) {}
+          level.playSound(null, mob.x, mob.y, mob.z, SoundEvents.IRON_GOLEM_ATTACK, SoundSource.HOSTILE, 1.0, 0.7)
+          level.sendParticles(ParticleTypes.EXPLOSION, mob.x, mob.y + 1.5, mob.z, 1, 0.0, 0.0, 0.0, 0.0)
+          st.throwsLeft--
+        }
+        st.throwCd = 160
+      }
+      return
+    }
+
+    if (st.throwCd > 0) st.throwCd -= 5
+    if (st.summonCd > 0) st.summonCd -= 5
+
+    // Hold position at least 7-16 blocks into No Man's Land (strictly >= 6b outside inner 3x3 buildable edge)
+    var outDist = IA.getDistanceOutsideFortInner(fort, mob.x, mob.z)
+    if (outDist > 16.0) {
+      guideMobTowardCore(level, mob, fort, 1.0, st, now, false)
+      return
+    }
+    if (outDist < 7.0) {
+      var invD = 1.0 / Math.max(0.5, hDist)
+      var bx = mob.x + (mob.x - coreX) * invD * 8.0
+      var bz = mob.z + (mob.z - coreZ) * invD * 8.0
+      try { mob.getNavigation().moveTo(bx, mob.y, bz, 1.1) } catch (eBack) {}
+      return
+    }
+
+    try { mob.getNavigation().stop() } catch (e) {}
+    try { mob.getLookControl().setLookAt(coreX, coreY + 6, coreZ, 30.0, 30.0) } catch (e) {}
+
+    if (st.throwCd <= 0) {
+      var nearBox = new AABB(mob.x - 6, mob.y - 2, mob.z - 6, mob.x + 6, mob.y + 3, mob.z + 6)
+      var list = level.getEntities(mob, nearBox)
+      var ally = null
+      for (var i = 0; i < list.size(); i++) {
+        var e = list.get(i)
+        if (!e || !e.isAlive() || !(e instanceof Mob) || !e.tags || !e.tags.contains('ia_siege_mob')) continue
+        if (e.tags.contains('ia_boss_mob') || e.tags.contains('ia_siege_lobber') || e.tags.contains('ia_siege_heavy_miner')) continue
+        ally = e
+        break
+      }
+      var hasQueued = !!(siege.encInstId && IA.activeEncounters && IA.activeEncounters[siege.encInstId] && IA.activeEncounters[siege.encInstId].pendingWaveSpawns && IA.activeEncounters[siege.encInstId].pendingWaveSpawns.length > 0)
+      if (ally || hasQueued) {
+        st.pendingRiderUuid = ally ? String(ally.uuid) : null
+        st.telegraphTicks = 20
+        level.playSound(null, mob.x, mob.y, mob.z, SoundEvents.IRON_GOLEM_HURT, SoundSource.HOSTILE, 0.9, 0.65)
+      } else if (st.summonCd <= 0 && IA.getActiveMobCount() < (IA.MAX_ENCOUNTER_ENTITIES - 2)) {
+        var summoned = IA.spawnMobImmediate(level, 'minecraft:zombie', mob.x + 1.0, mob.y, mob.z + 1.0, {
+          encounterId: 'siege_summon_' + fort.teamId,
+          wave: 1,
+          isBoss: false,
+          snapshot: null,
+          teamId: fort.teamId,
+          siegeAggro: true,
+          tags: ['ia_siege_mob', 'ia_standard_zombie', 'ia_siege_team_' + fort.teamId]
+        })
+        st.summonCd = 160
+        if (summoned) {
+          st.pendingRiderUuid = String(summoned.uuid)
+          st.telegraphTicks = 20
+          level.playSound(null, mob.x, mob.y, mob.z, SoundEvents.ZOMBIE_AMBIENT, SoundSource.HOSTILE, 0.9, 0.75)
+          level.sendParticles(ParticleTypes.SMOKE, mob.x + 1.0, mob.y + 1.0, mob.z + 1.0, 8, 0.3, 0.4, 0.3, 0.02)
+        } else {
+          st.throwCd = 40
+        }
+      } else {
+        st.throwCd = 40
+      }
+    }
+  }
+
   ServerEvents.tick(function (event) {
     var server = event.server
     var now = server.tickCount
     if (now % 5 !== 0) return
 
     var activeSiegeKeys = Object.keys(IA.activeSieges)
-    if (activeSiegeKeys.length === 0 && Object.keys(minerStates).length === 0 && Object.keys(breacherStates).length === 0 && Object.keys(demomanStates).length === 0 && Object.keys(combatStates).length === 0) return
+    if (activeSiegeKeys.length === 0 && Object.keys(minerStates).length === 0 && Object.keys(breacherStates).length === 0 &&
+        Object.keys(demomanStates).length === 0 && Object.keys(combatStates).length === 0 &&
+        Object.keys(builderStates).length === 0 && Object.keys(heavyMinerStates).length === 0 &&
+        Object.keys(lobberStates).length === 0) return
 
     IA.safeCall('04c_breach:tick', function () {
       var seenMiners = {}
       var seenBreachers = {}
       var seenDemomen = {}
       var seenCombat = {}
+      var seenBuilders = {}
+      var seenHeavyMiners = {}
+      var seenLobbers = {}
       var entries = []
       var queuedUuids = {}
       var mobKeys = Object.keys(IA.activeMobs)
@@ -1751,7 +3167,7 @@
         for (var ni = 0; ni < nearEnts.size(); ni++) {
           var ne = nearEnts.get(ni)
           if (!ne || !ne.isAlive() || !(ne instanceof Mob)) continue
-          if (ne.tags && ne.tags.contains('ia_fort_core_anchor')) continue
+          if (ne.tags && (ne.tags.contains('ia_fort_core_anchor') || ne.tags.contains('ia_siege_objective'))) continue
           var nu = String(ne.uuid)
           if (queuedUuids[nu]) continue
           var isTaggedHostile = ne.tags && (ne.tags.contains('ia_siege_mob') || ne.tags.contains('ia_encounter_mob'))
@@ -1782,11 +3198,23 @@
           if (!ent.tags || !ent.tags.contains('ia_siege_ai_prepped')) {
             IA.prepareSiegeMobPostSpawn(eItem.level, ent, { teamId: inf.teamId, siegeRole: inf.siegeRole })
           }
+          var isHeavyMiner = inf.siegeRole === 'heavy_miner' || inf.siegeRole === 'thrasher_breaker' || (ent.tags && (ent.tags.contains('ia_siege_heavy_miner') || ent.tags.contains('ia_siege_3x3_breaker')))
+          var isBuilder = inf.siegeRole === 'builder' || (ent.tags && ent.tags.contains('ia_siege_builder'))
+          var isLobber = inf.siegeRole === 'lobber' || (ent.tags && ent.tags.contains('ia_siege_lobber'))
           var isMiner = inf.siegeRole === 'miner' || (ent.tags && ent.tags.contains('ia_siege_miner'))
           var isDemoman = inf.siegeRole === 'demoman' || (ent.tags && ent.tags.contains('ia_siege_demoman')) || String(ent.type) === 'born_in_chaos_v1:skeleton_demoman'
           var isBreacher = inf.siegeRole === 'breacher' || (ent.tags && ent.tags.contains('ia_siege_breacher'))
 
-          if (isMiner) {
+          if (isHeavyMiner) {
+            seenHeavyMiners[u] = true
+            tickSiegeHeavyMiner(server, eItem.level, ent, u, eItem.fort, eItem.siege, now)
+          } else if (isBuilder) {
+            seenBuilders[u] = true
+            tickSiegeBuilder(server, eItem.level, ent, u, eItem.fort, eItem.siege, now)
+          } else if (isLobber) {
+            seenLobbers[u] = true
+            tickSiegeLobber(server, eItem.level, ent, u, eItem.fort, eItem.siege, inf, now)
+          } else if (isMiner) {
             seenMiners[u] = true
             tickSiegeMiner(server, eItem.level, ent, u, eItem.fort, eItem.siege, now)
           } else if (isDemoman) {
@@ -1806,24 +3234,43 @@
 
       var mKeys = Object.keys(minerStates)
       for (var j = 0; j < mKeys.length; j++) {
-        if (!seenMiners[mKeys[j]]) delete minerStates[mKeys[j]]
+        if (!seenMiners[mKeys[j]]) {
+          var deadM = minerStates[mKeys[j]]
+          if (deadM && deadM.lastMiningPos && deadM.dim && deadM.entityId != null) {
+            var dmLvl = server.getLevel(deadM.dim)
+            if (dmLvl) clearMinerCrackOverlay(dmLvl, deadM, deadM.entityId)
+          }
+          delete minerStates[mKeys[j]]
+        }
       }
       var bKeys = Object.keys(breacherStates)
-      for (var k = 0; k < bKeys.length; k++) {
-        if (!seenBreachers[bKeys[k]]) delete breacherStates[bKeys[k]]
-      }
+      for (var k = 0; k < bKeys.length; k++) { if (!seenBreachers[bKeys[k]]) delete breacherStates[bKeys[k]] }
       var dKeys = Object.keys(demomanStates)
-      for (var d = 0; d < dKeys.length; d++) {
-        if (!seenDemomen[dKeys[d]]) delete demomanStates[dKeys[d]]
-      }
+      for (var d = 0; d < dKeys.length; d++) { if (!seenDemomen[dKeys[d]]) delete demomanStates[dKeys[d]] }
       var cKeys = Object.keys(combatStates)
-      for (var c = 0; c < cKeys.length; c++) {
-        if (!seenCombat[cKeys[c]]) delete combatStates[cKeys[c]]
+      for (var c = 0; c < cKeys.length; c++) { if (!seenCombat[cKeys[c]]) delete combatStates[cKeys[c]] }
+      var buKeys = Object.keys(builderStates)
+      for (var bu = 0; bu < buKeys.length; bu++) { if (!seenBuilders[buKeys[bu]]) delete builderStates[buKeys[bu]] }
+      var hmKeys = Object.keys(heavyMinerStates)
+      for (var hm = 0; hm < hmKeys.length; hm++) {
+        if (!seenHeavyMiners[hmKeys[hm]]) {
+          var deadHm = heavyMinerStates[hmKeys[hm]]
+          if (deadHm && deadHm.lastMiningPos && deadHm.dim && deadHm.entityId != null) {
+            var dhmLvl = server.getLevel(deadHm.dim)
+            if (dhmLvl) clearMinerCrackOverlay(dhmLvl, deadHm, deadHm.entityId)
+          }
+          delete heavyMinerStates[hmKeys[hm]]
+        }
       }
+      var lbKeys = Object.keys(lobberStates)
+      for (var lb = 0; lb < lbKeys.length; lb++) { if (!seenLobbers[lbKeys[lb]]) delete lobberStates[lbKeys[lb]] }
     })
   })
 
   IA.tickSiegeCombatMob = tickSiegeCombatMob
+  IA.tickSiegeBuilder = tickSiegeBuilder
+  IA.tickSiegeHeavyMiner = tickSiegeHeavyMiner
+  IA.tickSiegeLobber = tickSiegeLobber
   IA.guideMobTowardCore = guideMobTowardCore
   IA.isInOrAdjacentToFortInner = isInOrAdjacentToFortInner
   IA.hasWallAheadForBomber = hasWallAheadForBomber

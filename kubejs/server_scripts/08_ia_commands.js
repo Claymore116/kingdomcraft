@@ -318,27 +318,6 @@ ServerEvents.commandRegistry(function (event) {
         })
       )
     )
-    .then(Commands.literal('trigger_pool')
-      .executes(function (ctx) {
-        var p = ctx.source.player
-        if (!p) return reply(ctx, 'Specify a player from console.')
-        var list = IA.getEligibleEncounters(p, false)
-        if (list.length === 0) return reply(ctx, '§cNo eligible encounters for current Stage/Difficulty/Flags/Biome.')
-        var pick = list[Math.floor(Math.random() * list.length)]
-        IA.startEncounter(pick.id, p.level, { x: p.x, y: p.y, z: p.z }, p, { source: 'command' })
-        return reply(ctx, '§aSpawned eligible encounter #' + pick.id + ' (' + pick.name + ')')
-      })
-      .then(Commands.argument('player', Arguments.PLAYER.create(event))
-        .executes(function (ctx) {
-          var p = Arguments.PLAYER.getResult(ctx, 'player')
-          var list = IA.getEligibleEncounters(p, false)
-          if (list.length === 0) return reply(ctx, '§cNo eligible encounters for ' + p.username)
-          var pick = list[Math.floor(Math.random() * list.length)]
-          IA.startEncounter(pick.id, p.level, { x: p.x, y: p.y, z: p.z }, p, { source: 'command' })
-          return reply(ctx, '§aSpawned eligible encounter #' + pick.id + ' (' + pick.name + ') at ' + p.username)
-        })
-      )
-    )
     .then(Commands.literal('trigger_id')
       .then(Commands.argument('id', Arguments.INTEGER.create(event))
         .executes(function (ctx) {
@@ -600,6 +579,134 @@ ServerEvents.commandRegistry(function (event) {
         return reply(ctx, ent ? '§aSpawned offhand-TNT Siege Breacher targeting Fort Core!' : '§eQueued Siege Breacher (55-mob cap).')
       })
     )
+    .then(Commands.literal('builder_test')
+      .executes(function (ctx) {
+        var p = ctx.source.player
+        if (!p) return reply(ctx, 'Run as player.')
+        var tid = IA.getTeamId(p)
+        var fort = IA.forts[tid]
+        var siege = IA.activeSieges[tid]
+        if (!fort || !siege || siege.phase !== 'active') return reply(ctx, '§cRequires an active Fort Siege.')
+        var snap = IA.computePartySnapshot(p.level, fort.x, fort.y, fort.z, p)
+        var ent = IA.queueOrSpawnMob(p.level, 'minecraft:zombie', p.x + 2, p.y, p.z + 2, {
+          encounterId: siege.encInstId || ('siege_' + tid), wave: 1, isBoss: false, snapshot: snap,
+          customName: '§eSiege Builder',
+          tags: ['ia_siege_mob', 'ia_siege_builder', 'ia_standard_zombie', 'ia_siege_team_' + tid],
+          teamId: tid, siegeRole: 'builder', siegeAggro: true,
+          equipment: { offhand: 'minecraft:scaffolding', head: 'minecraft:golden_helmet' }
+        })
+        return reply(ctx, ent ? '§aSpawned Siege Builder!' : '§eQueued Siege Builder.')
+      })
+    )
+    .then(Commands.literal('heavy_miner_test')
+      .executes(function (ctx) {
+        var p = ctx.source.player
+        if (!p) return reply(ctx, 'Run as player.')
+        var tid = IA.getTeamId(p)
+        var fort = IA.forts[tid]
+        var siege = IA.activeSieges[tid]
+        if (!fort || !siege || siege.phase !== 'active') return reply(ctx, '§cRequires an active Fort Siege.')
+        var snap = IA.computePartySnapshot(p.level, fort.x, fort.y, fort.z, p)
+        var hmId = snap.sEff >= 5 ? 'born_in_chaos_v1:pumpkin_bruiser' : 'born_in_chaos_v1:zombie_bruiser'
+        var ent = IA.queueOrSpawnMob(p.level, hmId, p.x + 2, p.y, p.z + 2, {
+          encounterId: siege.encInstId || ('siege_' + tid), wave: 1, isBoss: false, snapshot: snap,
+          customName: '§c§lHeavy Siege Miner', extraHpMult: 1.5,
+          tags: ['ia_siege_mob', 'ia_siege_heavy_miner', 'ia_siege_3x3_breaker', 'ia_siege_team_' + tid],
+          teamId: tid, siegeRole: 'heavy_miner', siegeAggro: true
+        })
+        if (ent && IA.addAttrMod) {
+          IA.addAttrMod(ent, 'minecraft:generic.armor', 'ia_hm_armor', 6.0, 'addition')
+          IA.addAttrMod(ent, 'minecraft:generic.knockback_resistance', 'ia_hm_kb', 0.8, 'addition')
+          IA.addAttrMod(ent, 'minecraft:generic.movement_speed', 'ia_hm_slow', -0.15, 'multiply_base')
+        }
+        return reply(ctx, ent ? ('§aSpawned Heavy 3x3 Siege Miner (' + hmId + ')!') : '§eQueued Heavy Siege Miner.')
+      })
+    )
+    .then(Commands.literal('thrasher_breaker_test')
+      .executes(function (ctx) {
+        var p = ctx.source.player
+        if (!p) return reply(ctx, 'Run as player.')
+        var tid = IA.getTeamId(p)
+        var fort = IA.forts[tid]
+        var siege = IA.activeSieges[tid]
+        if (!fort || !siege || siege.phase !== 'active') return reply(ctx, '§cRequires an active Fort Siege.')
+        var snap = IA.computePartySnapshot(p.level, fort.x, fort.y, fort.z, p)
+        var ent = IA.queueOrSpawnMob(p.level, 'born_in_chaos_v1:skeleton_thrasher', p.x + 2, p.y, p.z + 2, {
+          encounterId: siege.encInstId || ('siege_' + tid), wave: 1, isBoss: false, snapshot: snap,
+          tags: ['ia_siege_mob', 'ia_siege_heavy_miner', 'ia_siege_3x3_breaker', 'ia_siege_team_' + tid],
+          teamId: tid, siegeRole: 'thrasher_breaker', siegeAggro: true
+        })
+        return reply(ctx, ent ? '§aSpawned 3x3-breaking Skeleton Thrasher (keeps native weapon)!' : '§eQueued Skeleton Thrasher 3x3 Breaker.')
+      })
+    )
+    .then(Commands.literal('lobber_test')
+      .executes(function (ctx) {
+        var p = ctx.source.player
+        if (!p) return reply(ctx, 'Run as player.')
+        var tid = IA.getTeamId(p)
+        var fort = IA.forts[tid]
+        var siege = IA.activeSieges[tid]
+        if (!fort || !siege || siege.phase !== 'active') return reply(ctx, '§cRequires an active Fort Siege.')
+        var snap = IA.computePartySnapshot(p.level, fort.x, fort.y, fort.z, p)
+        var ent = IA.queueOrSpawnMob(p.level, 'born_in_chaos_v1:zombie_bruiser', p.x + 2, p.y, p.z + 2, {
+          encounterId: siege.encInstId || ('siege_' + tid), wave: 1, isBoss: false, snapshot: snap,
+          customName: '§dSiege Lobber', extraHpMult: 0.6,
+          tags: ['ia_siege_mob', 'ia_siege_lobber', 'ia_siege_team_' + tid],
+          teamId: tid, siegeRole: 'lobber', siegeAggro: true,
+          equipment: { head: 'minecraft:iron_helmet' }
+        })
+        return reply(ctx, ent ? '§aSpawned Ballistic Siege Lobber!' : '§eQueued Siege Lobber.')
+      })
+    )
+    .then(Commands.literal('obj_spawn')
+      .then(Commands.argument('type', Arguments.WORD.create(event))
+        .executes(function (ctx) {
+          var p = ctx.source.player
+          if (!p) return reply(ctx, 'Run as player.')
+          var tid = IA.getTeamId(p)
+          var fort = IA.forts[tid]
+          var siege = IA.activeSieges[tid]
+          if (!fort || !siege || siege.phase !== 'active') return reply(ctx, '§cRequires an active Fort Siege.')
+          var t = String(Arguments.WORD.getResult(ctx, 'type')).toLowerCase()
+          var st = Math.max(1, IA.getPlayerData(p).stage)
+          var obj = IA.spawnSiegeObjective ? IA.spawnSiegeObjective(ctx.source.server, p.level, fort, siege, t, st, -1) : null
+          return reply(ctx, obj ? ('§aSpawned ' + obj.type + ' objective at ' + obj.x + ',' + obj.y + ',' + obj.z) : '§cFailed to spawn objective.')
+        })
+      )
+    )
+    .then(Commands.literal('modifier')
+      .then(Commands.literal('list')
+        .executes(function (ctx) {
+          var keys = Object.keys(IA.SIEGE_MODIFIERS || {})
+          reply(ctx, '§6=== Siege Modifiers ===')
+          for (var i = 0; i < keys.length; i++) {
+            var m = IA.SIEGE_MODIFIERS[keys[i]]
+            reply(ctx, '§e' + m.id + ' §7(Stg ' + m.minStage + '+): §f' + m.desc)
+          }
+          return keys.length
+        })
+      )
+      .then(Commands.literal('set')
+        .then(Commands.argument('mod_id', Arguments.WORD.create(event))
+          .executes(function (ctx) {
+            var p = ctx.source.player
+            if (!p) return reply(ctx, 'Run as player.')
+            var mid = String(Arguments.WORD.getResult(ctx, 'mod_id')).toLowerCase()
+            if (!IA.SIEGE_MODIFIERS || !IA.SIEGE_MODIFIERS[mid]) return reply(ctx, '§cUnknown modifier: ' + mid)
+            IA.forcedNextModifiers[IA.getTeamId(p)] = [mid]
+            return reply(ctx, '§aNext Fort Siege forced to use modifier: §e' + mid)
+          })
+        )
+      )
+      .then(Commands.literal('clear')
+        .executes(function (ctx) {
+          var p = ctx.source.player
+          if (!p) return reply(ctx, 'Run as player.')
+          delete IA.forcedNextModifiers[IA.getTeamId(p)]
+          return reply(ctx, '§eCleared forced Siege Modifier override.')
+        })
+      )
+    )
   )
 
   // --- /ia airdrop spawn <simple|koth|pillars|protect> [underwater:bool] | abort ---
@@ -814,6 +921,16 @@ ServerEvents.commandRegistry(function (event) {
         return 1
       })
     )
+    .then(Commands.literal('restore_blocks')
+      .executes(function (ctx) {
+        var p = ctx.source.player
+        if (!p) return reply(ctx, 'Run as player.')
+        var fort = IA.forts[IA.getTeamId(p)]
+        if (!fort) return reply(ctx, '§cNo Fort Core found.')
+        var n = IA.restoreFortDamagedBlocks ? IA.restoreFortDamagedBlocks(ctx.source.server, fort, false) : 0
+        return reply(ctx, '§aRestoring ' + n + ' damaged Fort block(s) into the world.')
+      })
+    )
     .then(Commands.literal('vault_add_test')
       .executes(function (ctx) {
         var p = ctx.source.player
@@ -828,7 +945,7 @@ ServerEvents.commandRegistry(function (event) {
     )
   )
 
-  // --- /ia loot spawn <stage:1-12> [mult] ---
+  // --- /ia loot spawn <stage:1-12> [mult] [airdrop|siege] & /ia loot affix_test [stage] ---
   root.then(Commands.literal('loot')
     .then(Commands.literal('spawn')
       .then(Commands.argument('stage', Arguments.INTEGER.create(event))
@@ -836,8 +953,8 @@ ServerEvents.commandRegistry(function (event) {
           var p = ctx.source.player
           if (!p) return reply(ctx, 'Run as player.')
           var st = Arguments.INTEGER.getResult(ctx, 'stage')
-          var res = IA.spawnLootrChest(p.level, p.x, p.y, p.z, st, 1.0, false, 'Admin Stage ' + st)
-          return reply(ctx, '§aSpawned Lootr Chest (' + res.table + ') at ' + res.x + ', ' + res.y + ', ' + res.z)
+          var res = IA.spawnLootrChest(p.level, p.x, p.y, p.z, st, 1.0, false, 'Admin Airdrop Stage ' + st, { lootType: 'airdrop' })
+          return reply(ctx, '§aSpawned Airdrop Lootr Chest (' + res.table + ') at ' + res.x + ', ' + res.y + ', ' + res.z)
         })
         .then(Commands.argument('mult', Arguments.DOUBLE.create(event))
           .executes(function (ctx) {
@@ -845,10 +962,57 @@ ServerEvents.commandRegistry(function (event) {
             if (!p) return reply(ctx, 'Run as player.')
             var st = Arguments.INTEGER.getResult(ctx, 'stage')
             var m = Arguments.DOUBLE.getResult(ctx, 'mult')
-            var res = IA.spawnLootrChest(p.level, p.x, p.y, p.z, st, m, false, 'Admin Stage ' + st)
-            return reply(ctx, '§aSpawned Lootr Chest (' + res.table + ', mult=' + m.toFixed(2) + 'x) at ' + res.x + ', ' + res.y + ', ' + res.z)
+            var res = IA.spawnLootrChest(p.level, p.x, p.y, p.z, st, m, false, 'Admin Airdrop Stage ' + st, { lootType: 'airdrop' })
+            return reply(ctx, '§aSpawned Airdrop Lootr Chest (' + res.table + ', mult=' + m.toFixed(2) + 'x) at ' + res.x + ', ' + res.y + ', ' + res.z)
           })
+          .then(Commands.argument('type', Arguments.WORD.create(event))
+            .suggests(function (ctx, b) { b.suggest('airdrop'); b.suggest('siege'); return b.buildFuture() })
+            .executes(function (ctx) {
+              var p = ctx.source.player
+              if (!p) return reply(ctx, 'Run as player.')
+              var st = Arguments.INTEGER.getResult(ctx, 'stage')
+              var m = Arguments.DOUBLE.getResult(ctx, 'mult')
+              var lt = String(Arguments.WORD.getResult(ctx, 'type')).toLowerCase() === 'siege' ? 'siege' : 'airdrop'
+              var lbl = (lt === 'siege' ? 'Admin Siege Spoils Stage ' : 'Admin Airdrop Stage ') + st
+              var res = IA.spawnLootrChest(p.level, p.x, p.y, p.z, st, m, false, lbl, { lootType: lt })
+              return reply(ctx, '§aSpawned ' + lt.toUpperCase() + ' Lootr Chest (' + res.table + ', mult=' + m.toFixed(2) + 'x) at ' + res.x + ', ' + res.y + ', ' + res.z)
+            })
+          )
         )
+      )
+    )
+    .then(Commands.literal('affix_test')
+      .executes(function (ctx) {
+        var p = ctx.source.player
+        if (!p) return reply(ctx, 'Run as player.')
+        var st = Math.max(1, IA.getPlayerData(p).stage || 8)
+        var g = IA.buildSpecItemStack({ id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mcx_spear_lt', fireMode: 'AUTO', stage: st }, 1)
+        var a = Item.of('packengine:fracturepoint_killa_chestplate', 1)
+        var w = Item.of('born_in_chaos_v1:darkwarblade', 1)
+        if (IA.applySiegeAffixes) {
+          IA.applySiegeAffixes(g, st, true, p.server)
+          IA.applySiegeAffixes(a, st, true, p.server)
+          IA.applySiegeAffixes(w, st, true, p.server)
+        }
+        p.give(g); p.give(a); p.give(w)
+        return reply(ctx, '§aGave Stage ' + st + ' Siege-affixed gun, armor, and melee!')
+      })
+      .then(Commands.argument('stage', Arguments.INTEGER.create(event))
+        .executes(function (ctx) {
+          var p = ctx.source.player
+          if (!p) return reply(ctx, 'Run as player.')
+          var st = Math.max(1, Math.min(12, Arguments.INTEGER.getResult(ctx, 'stage')))
+          var g = IA.buildSpecItemStack({ id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mcx_spear_lt', fireMode: 'AUTO', stage: st }, 1)
+          var a = Item.of('packengine:fracturepoint_killa_chestplate', 1)
+          var w = Item.of('born_in_chaos_v1:darkwarblade', 1)
+          if (IA.applySiegeAffixes) {
+            IA.applySiegeAffixes(g, st, true, p.server)
+            IA.applySiegeAffixes(a, st, true, p.server)
+            IA.applySiegeAffixes(w, st, true, p.server)
+          }
+          p.give(g); p.give(a); p.give(w)
+          return reply(ctx, '§aGave Stage ' + st + ' Siege-affixed gun, armor, and melee!')
+        })
       )
     )
   )
@@ -957,7 +1121,7 @@ ServerEvents.commandRegistry(function (event) {
         var server = ctx.source.server
         var ov = server.overworld()
         var passed = 0
-        var total = 11
+        var total = 22
         var failures = []
         var errStart = (IA.errors || []).length
 
@@ -1493,6 +1657,823 @@ ServerEvents.commandRegistry(function (event) {
           else failures.push('11:global lootr M_all failed (ratio=' + ratio11.toFixed(2) + ', stackBase=' + sumStackBase + ', stackMult=' + sumStackMult + ', nonBase=' + sumNonBase + ', nonMult=' + sumNonMult + ', newErrs=' + newErrs11 + ')')
         } catch (e11) {
           failures.push('11:' + e11)
+        }
+
+        // 12. Global Obsidian Hardness Cap (6.5) + Preserved Blast Res + Heavy Miner 3x3 + Exact World Block Restoration
+        try {
+          var Blocks12 = Java.loadClass('net.minecraft.world.level.block.Blocks')
+          var BlockPos12 = Java.loadClass('net.minecraft.core.BlockPos')
+          var Direction12 = Java.loadClass('net.minecraft.core.Direction')
+          var StairBlock12 = Java.loadClass('net.minecraft.world.level.block.StairBlock')
+          var BuiltIn12 = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+          var RL12 = Java.loadClass('net.minecraft.resources.ResourceLocation')
+
+          var obsBlock = Blocks12.OBSIDIAN
+          var obsHard = Number(obsBlock.defaultBlockState().getDestroySpeed(null, null))
+          var obsBlast = Number(obsBlock.getExplosionResistance())
+          var fcBlock = BuiltIn12.BLOCK.get(RL12.parse('kubejs:fort_core'))
+          var fcHard = Number(fcBlock.defaultBlockState().getDestroySpeed(null, null))
+          var okObs = obsHard <= 6.51 && obsHard > 0 && obsBlast >= 1200.0 && fcHard >= 49.0
+
+          var tid12 = '_selftest_hm'
+          var fort12 = { teamId: tid12, dim: 'minecraft:overworld', x: 80, y: 120, z: 80, damagedBlocks: {} }
+          var siege12 = { teamId: tid12, phase: 'active', coreIntegrity: 100, tempBlocks: {} }
+          var saved12 = []
+          var hmEnt = null
+          try {
+            IA.forts[tid12] = fort12
+            IA.activeSieges[tid12] = siege12
+            var stairState = Blocks12.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock12.FACING, Direction12.EAST)
+            for (var wy12 = 120; wy12 <= 122; wy12++) {
+              for (var wz12 = 79; wz12 <= 81; wz12++) {
+                var bp12 = new BlockPos12(76, wy12, wz12)
+                saved12.push({ pos: bp12, state: ov.getBlockState(bp12) })
+                ov.setBlock(bp12, (wy12 === 121 && wz12 === 80) ? stairState : Blocks12.STONE_BRICKS.defaultBlockState(), 2)
+              }
+            }
+            hmEnt = ov.createEntity('minecraft:zombie')
+            hmEnt.setPos(74.5, 120.0, 80.5)
+            hmEnt.addTag('ia_siege_heavy_miner')
+            ov.addFreshEntity(hmEnt)
+            var carved = IA.breakHeavyMiner3x3 ? IA.breakHeavyMiner3x3(ov, hmEnt, new BlockPos12(76, 121, 80), fort12) : 0
+            var dmgCount12 = Object.keys(fort12.damagedBlocks).length
+            var restored12 = IA.restoreFortDamagedBlocks ? IA.restoreFortDamagedBlocks(server, fort12, true) : 0
+            var checkStair = ov.getBlockState(new BlockPos12(76, 121, 80))
+            var stairOk = String(BuiltIn12.BLOCK.getKey(checkStair.getBlock())) === 'minecraft:stone_brick_stairs' &&
+              String(checkStair.getValue(StairBlock12.FACING)) === 'east'
+            var newErrs12 = (IA.errors || []).length - errStart
+            if (okObs && carved === 9 && dmgCount12 === 9 && restored12 === 9 && stairOk && newErrs12 === 0) passed++
+            else failures.push('12:hardness/3x3/restore failed (obsHard=' + obsHard + ', obsBlast=' + obsBlast + ', fcHard=' + fcHard + ', carved=' + carved + ', dmg=' + dmgCount12 + ', rest=' + restored12 + ', stairOk=' + stairOk + ')')
+          } finally {
+            if (hmEnt && hmEnt.isAlive()) hmEnt.discard()
+            for (var s12 = saved12.length - 1; s12 >= 0; s12--) ov.setBlock(saved12[s12].pos, saved12[s12].state, 2)
+            delete IA.activeSieges[tid12]
+            delete IA.forts[tid12]
+          }
+        } catch (e12) {
+          failures.push('12:' + e12)
+        }
+
+        // 13. Temp Siege Block Exclusion & Auto-Decay Cleanup
+        try {
+          var Blocks13 = Java.loadClass('net.minecraft.world.level.block.Blocks')
+          var BlockPos13 = Java.loadClass('net.minecraft.core.BlockPos')
+          var tid13 = '_selftest_tmp'
+          var fort13 = { teamId: tid13, dim: 'minecraft:overworld', x: 96, y: 120, z: 96, damagedBlocks: {} }
+          var siege13 = { teamId: tid13, phase: 'active', coreIntegrity: 100, tempBlocks: {} }
+          var bp13 = new BlockPos13(98, 125, 98)
+          var orig13 = ov.getBlockState(bp13)
+          try {
+            IA.forts[tid13] = fort13
+            IA.activeSieges[tid13] = siege13
+            ov.setBlock(bp13, Blocks13.AIR.defaultBlockState(), 2)
+            var placed13 = IA.placeTempSiegeBlock(server, ov, fort13, siege13, bp13, Blocks13.PACKED_MUD.defaultBlockState())
+            var isTmp13 = IA.isTempSiegeBlock(fort13, bp13)
+            var recRejected13 = !IA.recordDamagedBlock(fort13, ov, bp13, Blocks13.PACKED_MUD.defaultBlockState())
+            var cleaned13 = IA.cleanupSiegeTempBlocks(server, tid13)
+            var isAirAfter13 = ov.getBlockState(bp13).isAir()
+            if (placed13 && isTmp13 && recRejected13 && cleaned13 === 1 && isAirAfter13) passed++
+            else failures.push('13:temp block failed (placed=' + placed13 + ', isTmp=' + isTmp13 + ', recRej=' + recRejected13 + ', clean=' + cleaned13 + ', air=' + isAirAfter13 + ')')
+          } finally {
+            ov.setBlock(bp13, orig13, 2)
+            delete IA.activeSieges[tid13]
+            delete IA.forts[tid13]
+          }
+        } catch (e13) {
+          failures.push('13:' + e13)
+        }
+
+        // 14. External Objective (>18b Anti-Snipe Shield, Zero Drops, +0.05 BonusVault, No Core Heal)
+        try {
+          var AABB14 = Java.loadClass('net.minecraft.world.phys.AABB')
+          var tid14 = '_selftest_obj'
+          var fort14 = { teamId: tid14, dim: 'minecraft:overworld', x: 120, y: 120, z: 120, damagedBlocks: {} }
+          var siege14 = { teamId: tid14, phase: 'active', coreIntegrity: 70, tempBlocks: {}, objectives: {}, bonusVaultMult: 0.0 }
+          var farAtk = null
+          var nearAtk = null
+          var objRec14 = null
+          try {
+            IA.forts[tid14] = fort14
+            IA.activeSieges[tid14] = siege14
+            objRec14 = IA.spawnSiegeObjective(server, ov, fort14, siege14, 'mortar', 1, -1)
+            var objEnt = objRec14 ? IA.getEntityByUuid(ov, objRec14.uuid) : null
+            var okType14 = !!(objEnt && String(objEnt.type) === 'minecraft:witch')
+            var BlockPos14 = Java.loadClass('net.minecraft.core.BlockPos')
+            var okBeacon14 = !!(objRec14 && String(ov.getBlockState(new BlockPos14(objRec14.x, objRec14.y + 1, objRec14.z)).block.id) === 'minecraft:beacon')
+            var okHeight14 = !!(objEnt && Math.abs(objEnt.y - (objRec14.y + 3.0)) < 0.25)
+            var okSpawn14 = !!(objRec14 && objEnt && objEnt.isAlive() && okType14 && okBeacon14 && okHeight14)
+            var hpPreWall = objEnt ? objEnt.getHealth() : 0
+            if (objEnt) { objEnt.attack(ov.damageSources().inWall(), 10.0); objEnt.invulnerableTime = 0 }
+            var okNoSuffoc14 = !!(objEnt && objEnt.getHealth() === hpPreWall)
+            var hpBefore = objEnt ? objEnt.getHealth() : 0
+            farAtk = ov.createEntity('minecraft:skeleton')
+            farAtk.setPos(objEnt.x + 28, objEnt.y, objEnt.z)
+            ov.addFreshEntity(farAtk)
+            objEnt.attack(ov.damageSources().mobAttack(farAtk), 20.0)
+            var dmgFar = hpBefore - objEnt.getHealth()
+            objEnt.invulnerableTime = 0
+            var hpMid = objEnt.getHealth()
+            nearAtk = ov.createEntity('minecraft:zombie')
+            nearAtk.setPos(objEnt.x + 5, objEnt.y, objEnt.z)
+            ov.addFreshEntity(nearAtk)
+            objEnt.attack(ov.damageSources().mobAttack(nearAtk), 20.0)
+            var dmgNear = hpMid - objEnt.getHealth()
+            objEnt.kill()
+            var noHeal14 = siege14.coreIntegrity === 70
+            var bonusOk14 = Math.abs((siege14.bonusVaultMult || 0) - 0.05) < 0.001
+            var postBox14 = new AABB14(objRec14.x - 4, objRec14.y - 3, objRec14.z - 4, objRec14.x + 5, objRec14.y + 5, objRec14.z + 5)
+            var dropCount14 = 0
+            var list14 = ov.getEntities(null, postBox14)
+            for (var l14 = 0; l14 < list14.size(); l14++) {
+              var e14x = list14.get(l14)
+              if (String(e14x.type) === 'minecraft:item' || String(e14x.type) === 'minecraft:experience_orb') {
+                dropCount14++
+                e14x.discard()
+              }
+            }
+            if (okSpawn14 && okNoSuffoc14 && dmgFar > 0 && dmgFar < dmgNear && dmgNear >= 15.0 && noHeal14 && bonusOk14 && dropCount14 === 0) passed++
+            else failures.push('14:objective failed (spawn=' + okSpawn14 + ', type=' + (objEnt ? String(objEnt.type) : 'null') + ', beacon=' + okBeacon14 + ', h=' + okHeight14 + ', noSuffoc=' + okNoSuffoc14 + ', dmgFar=' + dmgFar.toFixed(1) + ', dmgNear=' + dmgNear.toFixed(1) + ', noHeal=' + noHeal14 + ', bonus=' + siege14.bonusVaultMult + ', drops=' + dropCount14 + ')')
+          } finally {
+            if (farAtk) farAtk.discard()
+            if (nearAtk) nearAtk.discard()
+            IA.onSiegeEndedMechanics(server, tid14)
+            delete IA.activeSieges[tid14]
+            delete IA.forts[tid14]
+          }
+        } catch (e14) {
+          failures.push('14:' + e14)
+        }
+
+        // 15. Test Siege #25 (9 Waves, no tunneler, testOnly), Orbital Drop Pods, Assault Vector, TurretEnableType & No Disabled Turrets
+        try {
+          var enc25 = IA.findEncounter(25)
+          var okEnc25 = !!(enc25 && enc25.testOnly === true && enc25.waves.length === 9 &&
+            enc25.waves[0][0].role === 'miner' && enc25.waves[1][0].role === 'demoman' &&
+            enc25.waves[2][0].role === 'builder' && enc25.waves[3][0].role === 'heavy_miner' &&
+            enc25.waves[3][0].id === 'born_in_chaos_v1:zombie_bruiser' &&
+            enc25.waves[3][1].id === 'born_in_chaos_v1:pumpkin_bruiser' &&
+            enc25.waves[3][2].id === 'born_in_chaos_v1:skeleton_thrasher' &&
+            enc25.waves[4][0].role === 'lobber' &&
+            enc25.siegeConfig && enc25.siegeConfig.waveModifiers && enc25.siegeConfig.waveModifiers[8].indexOf('orbital_drop') !== -1)
+          var disabledTurrets = ['tacz_turrets:scrap_turret', 'tacz_turrets:basic_turret', 'tacz_turrets:steel_turret', 'tacz_turrets:tactical_turret', 'tacz_turrets:advanced_turret', 'tacz_turrets:elite_turret', 'tacz_turrets:ultimate_turret']
+          var badTurrets = []
+          for (var tst = 8; tst <= 12; tst++) {
+            var vp = IA.VAULT_STAGE_POOLS && IA.VAULT_STAGE_POOLS[tst] ? IA.VAULT_STAGE_POOLS[tst] : []
+            for (var vpi = 0; vpi < vp.length; vpi++) {
+              if (disabledTurrets.indexOf(String(vp[vpi].id)) !== -1) badTurrets.push('V' + tst + ':' + vp[vpi].id)
+            }
+            var jst = JsonIO.read('config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_' + tst + '.json')
+            if (jst && jst.pools) {
+              for (var jp = 0; jp < jst.pools.length; jp++) {
+                var je = jst.pools[jp].entries || []
+                for (var jei = 0; jei < je.length; jei++) {
+                  if (je[jei].name && disabledTurrets.indexOf(String(je[jei].name)) !== -1) badTurrets.push('J' + tst + ':' + je[jei].name)
+                }
+              }
+            }
+          }
+          var okTurretLoot = badTurrets.length === 0
+          var okSeasonal = true
+          try {
+            var BICGR = Java.loadClass('net.mcreator.borninchaosv.init.BornInChaosV1ModGameRules')
+            okSeasonal = !ov.getGameRules().getBoolean(BICGR.SEASONAL_EVENTS)
+          } catch (eGR) {}
+          var eligCheck = ctx.source.player ? IA.getEligibleEncounters(ctx.source.player, true) : []
+          var excluded25 = true
+          for (var el = 0; el < eligCheck.length; el++) {
+            if (eligCheck[el].id === 25) excluded25 = false
+          }
+          var fort15 = { teamId: '_selftest_15', dim: 'minecraft:overworld', x: 160, y: 120, z: 160 }
+          var siege15 = { teamId: '_selftest_15', assaultVector: null }
+          var v1 = IA.pickAssaultVector(siege15)
+          var v2 = IA.pickAssaultVector(siege15)
+          var pod15 = IA.scheduleOrbitalDropPod(server, ov, fort15, siege15, { id: '_st_enc15' }, { entityId: 'minecraft:zombie', opts: {} })
+          var podCnt15 = IA.countPendingDropPodsForEncounter('_st_enc15')
+          IA.onSiegeEndedMechanics(server, '_selftest_15')
+          var podAfter15 = IA.countPendingDropPodsForEncounter('_st_enc15')
+          var TetClass = Java.loadClass('com.entropy.tacz_turrets.turret.TurretEnableType')
+          var okTurretEnum = String(TetClass.ALWAYS_OFF.name()) === 'ALWAYS_OFF'
+          if (okEnc25 && excluded25 && okTurretLoot && okSeasonal && v1 !== v2 && pod15 && podCnt15 === 1 && podAfter15 === 0 && okTurretEnum) passed++
+          else failures.push('15:enc25/pod/vector/emp failed (ok25=' + okEnc25 + ', excl=' + excluded25 + ', turretLoot=' + okTurretLoot + '[' + badTurrets.join(',') + '], noSeason=' + okSeasonal + ', vec=' + v1 + '/' + v2 + ', pods=' + podCnt15 + '->' + podAfter15 + ', enum=' + okTurretEnum + ')')
+        } catch (e15) {
+          failures.push('15:' + e15)
+        }
+
+        // 16. Siege Loot Tables 1..12 Load + All Item IDs Valid in BuiltInRegistries.ITEM (incl. VAULT_STAGE_POOLS)
+        try {
+          var BIR16 = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+          var RL16 = Java.loadClass('net.minecraft.resources.ResourceLocation')
+          var RK16 = Java.loadClass('net.minecraft.resources.ResourceKey')
+          var Reg16 = Java.loadClass('net.minecraft.core.registries.Registries')
+          var LT16 = Java.loadClass('net.minecraft.world.level.storage.loot.LootTable')
+          var missingItems = []
+          var emptyTables = []
+          for (var st16 = 1; st16 <= 12; st16++) {
+            var k16 = RK16.create(Reg16.LOOT_TABLE, RL16.parse('archipelago:chests/siege_stage_' + st16))
+            var t16 = server.reloadableRegistries().getLootTable(k16)
+            if (!t16 || t16 == LT16.EMPTY) emptyTables.push('siege_stage_' + st16)
+            var vPool = IA.VAULT_STAGE_POOLS && IA.VAULT_STAGE_POOLS[st16] ? IA.VAULT_STAGE_POOLS[st16] : []
+            for (var vi16 = 0; vi16 < vPool.length; vi16++) {
+              var id16 = String(vPool[vi16].id)
+              var it16 = BIR16.ITEM.get(RL16.parse(id16))
+              if (!it16 || String(BIR16.ITEM.getKey(it16)) === 'minecraft:air') {
+                if (missingItems.indexOf('V' + st16 + ':' + id16) === -1) missingItems.push('V' + st16 + ':' + id16)
+              }
+            }
+            var parsed16 = JsonIO.read('config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_' + st16 + '.json')
+            if (parsed16 && parsed16.pools) {
+              var pools16 = parsed16.pools
+              for (var pi16 = 0; pi16 < pools16.length; pi16++) {
+                var ents16 = pools16[pi16].entries || []
+                for (var ei16 = 0; ei16 < ents16.length; ei16++) {
+                  var eName = ents16[ei16].name
+                  if (!eName) continue
+                  var eIt = BIR16.ITEM.get(RL16.parse(String(eName)))
+                  if (!eIt || String(BIR16.ITEM.getKey(eIt)) === 'minecraft:air') {
+                    if (missingItems.indexOf('J' + st16 + ':' + eName) === -1) missingItems.push('J' + st16 + ':' + eName)
+                  }
+                }
+              }
+            }
+          }
+          if (emptyTables.length === 0 && missingItems.length === 0) passed++
+          else failures.push('16:siegeTables/items failed (empty=' + emptyTables.join(',') + ', missing=' + missingItems.slice(0, 20).join(',') + ')')
+        } catch (e16) {
+          failures.push('16:' + e16)
+        }
+
+        // 17. Non-Stackable Deduplication (Lootr + War Vault) & 80/15/5 Preview Distribution
+        try {
+          var RL17 = Java.loadClass('net.minecraft.resources.ResourceLocation')
+          var RK17 = Java.loadClass('net.minecraft.resources.ResourceKey')
+          var Reg17 = Java.loadClass('net.minecraft.core.registries.Registries')
+          var Vec317 = Java.loadClass('net.minecraft.world.phys.Vec3')
+          var siege8Key = RK17.create(Reg17.LOOT_TABLE, RL17.parse('archipelago:chests/siege_stage_8'))
+          var dupLootr = 0
+          for (var lr17 = 0; lr17 < 10; lr17++) {
+            var res17 = IA.rollScaledStageLoot(server, ov, siege8Key, new Vec317(0.5, 100.5, 0.5), null, 3.0, { lootType: 'siege' })
+            var seen17 = {}
+            for (var si17 = 0; si17 < res17.stacks.length; si17++) {
+              var stObj17 = res17.stacks[si17]
+              if (stObj17.getMaxStackSize() > 1) continue
+              var k17 = IA.getNonStackKey(stObj17)
+              if (seen17[k17]) dupLootr++
+              seen17[k17] = true
+            }
+          }
+          // Test War Vault buildSplitStacksForPlayer at 3.0x with 3 non-stackables
+          var snap17 = [
+            { id: 'tacz:modern_kinetic_gun', gunId: 'tacz:ak47', fireMode: 'AUTO', count: 1, stage: 5 },
+            { id: 'packengine:fracturepoint_killa_chestplate', count: 1, stage: 8 },
+            { id: 'born_in_chaos_v1:darkwarblade', count: 1, stage: 6 }
+          ]
+          var out17 = IA.buildSplitStacksForPlayer(snap17, 3.0)
+          var seenV17 = {}
+          var dupVault = 0
+          for (var oi17 = 0; oi17 < out17.length; oi17++) {
+            var vo = out17[oi17]
+            var vk17 = String(vo.id || '') + '|' + String(vo.gunId || '') + '|' + String(vo.attachmentId || '')
+            if (seenV17[vk17]) dupVault++
+            seenV17[vk17] = true
+          }
+          // Empirical 400-roll check of rollSiegePreviewStage(5) & (9)
+          var n1_5 = 0, n2_5 = 0, n1_9 = 0, n2_9 = 0
+          for (var p17 = 0; p17 < 400; p17++) {
+            var s5 = IA.rollSiegePreviewStage(5)
+            if (s5 === 6) n1_5++
+            else if (s5 === 7) n2_5++
+            var s9 = IA.rollSiegePreviewStage(9)
+            if (s9 === 10) n1_9++
+            else if (s9 === 11) n2_9++
+          }
+          var okDist = (n1_5 >= 30 && n1_5 <= 95 && n2_5 >= 5 && n2_5 <= 45 && n1_9 >= 30 && n1_9 <= 95 && n2_9 >= 5 && n2_9 <= 45)
+          if (dupLootr === 0 && dupVault === 0 && out17.length === 9 && okDist) passed++
+          else failures.push('17:dedup/preview failed (dupLootr=' + dupLootr + ', dupVault=' + dupVault + ', vaultLen=' + out17.length + ', s5=' + n1_5 + '/' + n2_5 + ', s9=' + n1_9 + '/' + n2_9 + ')')
+        } catch (e17) {
+          failures.push('17:' + e17)
+        }
+
+        // 18. Siege Apothic Affixes & Gun Perks Component Preservation
+        try {
+          var DC18 = Java.loadClass('net.minecraft.core.component.DataComponents')
+          var IAM18 = Java.loadClass('net.minecraft.world.item.component.ItemAttributeModifiers')
+          var g18 = IA.buildSpecItemStack({ id: 'tacz:modern_kinetic_gun', gunId: 'tacz:mcx_spear_lt', fireMode: 'AUTO', stage: 9 }, 1)
+          var a18 = Item.of('packengine:fracturepoint_killa_chestplate', 1)
+          var m18 = Item.of('born_in_chaos_v1:darkwarblade', 1)
+          var okG = IA.applySiegeAffixes(g18, 9, true, server)
+          var okA = IA.applySiegeAffixes(a18, 9, true, server)
+          var okM = IA.applySiegeAffixes(m18, 9, true, server)
+          var gCd = g18.get(DC18.CUSTOM_DATA)
+          var gTag = gCd ? gCd.copyTag() : null
+          var gMods = g18.getOrDefault(DC18.ATTRIBUTE_MODIFIERS, IAM18.EMPTY)
+          var aMods = a18.getOrDefault(DC18.ATTRIBUTE_MODIFIERS, IAM18.EMPTY)
+          var mMods = m18.getOrDefault(DC18.ATTRIBUTE_MODIFIERS, IAM18.EMPTY)
+          var gunPreserved = !!(gTag && String(gTag.getString('GunId')) === 'tacz:mcx_spear_lt' && gTag.contains('IASiegeRarity'))
+          if (okG && okA && okM && gunPreserved && !gMods.modifiers().isEmpty() && !aMods.modifiers().isEmpty() && !mMods.modifiers().isEmpty()) passed++
+          else failures.push('18:affix check failed (ok=' + okG + '/' + okA + '/' + okM + ', preserved=' + gunPreserved + ', gMods=' + gMods.modifiers().size() + ', aMods=' + aMods.modifiers().size() + ', mMods=' + mMods.modifiers().size() + ')')
+        } catch (e18) {
+          failures.push('18:' + e18)
+        }
+
+        // 19. Miner 1-Block Step Exemption, Straight Cardinal Breach & Skeleton Thrasher 3x3 Breaker (Native Weapon)
+        try {
+          var Blocks19 = Java.loadClass('net.minecraft.world.level.block.Blocks')
+          var BlockPos19 = Java.loadClass('net.minecraft.core.BlockPos')
+          var BuiltIn19 = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+          var RL19 = Java.loadClass('net.minecraft.resources.ResourceLocation')
+          var tid19 = '_selftest_m19'
+          var fort19 = { teamId: tid19, dim: 'minecraft:overworld', x: 68, y: 120, z: 64, damagedBlocks: {} }
+          var siege19 = { teamId: tid19, phase: 'active', coreIntegrity: 100, tempBlocks: {} }
+          var saved19 = []
+          var minerZ = null
+          var thrasher = null
+          var saveBlock19 = function (bp) {
+            saved19.push({ pos: bp, state: ov.getBlockState(bp) })
+          }
+          var hasEaiMinerGoal = function (mob) {
+            try {
+              var itG = mob.goalSelector.getAvailableGoals().iterator()
+              while (itG.hasNext()) {
+                var wgG = itG.next()
+                if (wgG && String(wgG.getGoal().getClass().getSimpleName()) === 'MineTowardsTargetGoal') return true
+              }
+            } catch (eG) {}
+            return false
+          }
+          try {
+            IA.forts[tid19] = fort19
+            IA.activeSieges[tid19] = siege19
+            // Clear a clean box around x=58..62, y=119..124, z=58..62
+            for (var cx19 = 58; cx19 <= 62; cx19++) {
+              for (var cz19 = 58; cz19 <= 62; cz19++) {
+                var fl19 = new BlockPos19(cx19, 119, cz19)
+                saveBlock19(fl19)
+                ov.setBlock(fl19, Blocks19.STONE_BRICKS.defaultBlockState(), 2)
+                for (var cy19 = 120; cy19 <= 124; cy19++) {
+                  var air19 = new BlockPos19(cx19, cy19, cz19)
+                  saveBlock19(air19)
+                  ov.setBlock(air19, Blocks19.AIR.defaultBlockState(), 2)
+                }
+              }
+            }
+            minerZ = IA.spawnMobImmediate(ov, 'minecraft:zombie', 59, 120.0, 60, {
+              encounterId: 'selftest_m19',
+              teamId: tid19,
+              siegeRole: 'miner',
+              siegeAggro: true,
+              tags: ['ia_siege_mob', 'ia_siege_miner', 'ia_standard_zombie', 'ia_siege_team_' + tid19],
+              equipment: { mainhand: 'minecraft:iron_pickaxe' }
+            })
+            var st19 = { stuckTicks: 0, breachAxis: null }
+
+            // 19a. Walkable 1-block step at (60, 120, 60) -> MUST return null
+            ov.setBlock(new BlockPos19(60, 120, 60), Blocks19.STONE_BRICKS.defaultBlockState(), 2)
+            var stepHit = minerZ ? IA.findMinerWallBlockAhead(ov, minerZ, fort19, st19) : 'missing'
+            var okStep = (stepHit === null)
+
+            // 19b. Unjumpable 1-block cobblestone wall (1.5 height) -> MUST detect hit
+            ov.setBlock(new BlockPos19(60, 120, 60), Blocks19.COBBLESTONE_WALL.defaultBlockState(), 2)
+            var fenceHit = minerZ ? IA.findMinerWallBlockAhead(ov, minerZ, fort19, st19) : null
+            var okFence = !!(fenceHit && fenceHit.pos.getX() === 60 && fenceHit.pos.getY() === 120 && fenceHit.pos.getZ() === 60)
+
+            // 19c. 2-high diagonal wall -> locks breachAxis 'x', breaks top then bottom straight down same column
+            ov.setBlock(new BlockPos19(60, 120, 60), Blocks19.STONE_BRICKS.defaultBlockState(), 2)
+            ov.setBlock(new BlockPos19(60, 121, 60), Blocks19.STONE_BRICKS.defaultBlockState(), 2)
+            st19.breachAxis = null
+            var hitTop = minerZ ? IA.findMinerWallBlockAhead(ov, minerZ, fort19, st19) : null
+            var axisTop = st19.breachAxis
+            ov.setBlock(new BlockPos19(60, 121, 60), Blocks19.AIR.defaultBlockState(), 2)
+            var hitBot = minerZ ? IA.findMinerWallBlockAhead(ov, minerZ, fort19, st19) : null
+            // Now top cleared (y=121 air, y=122 air), remaining (60, 120, 60) is a walkable 1-block step -> MUST return null and clear breachAxis!
+            var okStraight = !!(hitTop && hitTop.pos.getX() === 60 && hitTop.pos.getY() === 121 && hitTop.pos.getZ() === 60 && axisTop === 'x' && hitBot === null && st19.breachAxis === null)
+
+            // 19d. 3-high wall -> after removing (60, 121, 60) with ceiling (60, 122, 60) still blocking, mines (60, 120, 60) same column
+            ov.setBlock(new BlockPos19(60, 122, 60), Blocks19.STONE_BRICKS.defaultBlockState(), 2)
+            var hitUnderCeil = minerZ ? IA.findMinerWallBlockAhead(ov, minerZ, fort19, st19) : null
+            var okUnderCeil = !!(hitUnderCeil && hitUnderCeil.pos.getX() === 60 && hitUnderCeil.pos.getY() === 120 && hitUnderCeil.pos.getZ() === 60 && st19.breachAxis === 'x')
+
+            // 19e. Verify no MineTowardsTargetGoal on miner zombie
+            var okNoEaiMiner = minerZ ? !hasEaiMinerGoal(minerZ) : false
+
+            // 19f. Skeleton Thrasher 3x3 breaker: keeps native weapon (no pickaxe), keeps natural scale (!= 1.45), no EAI miner goal, breaks 3x3
+            for (var wy19 = 120; wy19 <= 122; wy19++) {
+              for (var wz19 = 59; wz19 <= 61; wz19++) {
+                ov.setBlock(new BlockPos19(60, wy19, wz19), Blocks19.STONE_BRICKS.defaultBlockState(), 2)
+              }
+            }
+            thrasher = IA.spawnMobImmediate(ov, 'born_in_chaos_v1:skeleton_thrasher', 59, 120.0, 60, {
+              encounterId: 'selftest_m19',
+              teamId: tid19,
+              siegeRole: 'thrasher_breaker',
+              siegeAggro: true,
+              tags: ['ia_siege_mob', 'ia_siege_heavy_miner', 'ia_siege_3x3_breaker', 'ia_siege_team_' + tid19]
+            })
+            var thHand = thrasher ? String(BuiltIn19.ITEM.getKey(thrasher.getMainHandItem().getItem())) : 'null'
+            var thScaleInst = (thrasher && IA.getAttributeHolder) ? IA.getAttributeHolder(thrasher, 'minecraft:generic.scale') : null
+            var thScale = thScaleInst ? Number(thScaleInst.getBaseValue()) : 1.0
+            var thCarved = thrasher ? IA.breakHeavyMiner3x3(ov, thrasher, new BlockPos19(60, 121, 60), fort19, { breachAxis: 'x' }) : 0
+            var okThrasher = !!(thrasher && thHand.indexOf('pickaxe') === -1 && Math.abs(thScale - 1.45) > 0.05 && !hasEaiMinerGoal(thrasher) && thCarved === 9)
+
+            var newErrs19 = (IA.errors || []).length - errStart
+            if (okStep && okFence && okStraight && okUnderCeil && okNoEaiMiner && okThrasher && newErrs19 === 0) passed++
+            else failures.push('19:miner/thrasher failed (step=' + okStep + ', fence=' + okFence + ', straight=' + okStraight + ', underCeil=' + okUnderCeil + ', noEai=' + okNoEaiMiner + ', thrasher=' + okThrasher + ' [hand=' + thHand + ', scale=' + thScale.toFixed(2) + ', carved=' + thCarved + '], newErrs=' + newErrs19 + ')')
+          } finally {
+            if (minerZ) {
+              var mu = String(minerZ.uuid)
+              if (IA.activeMobs && IA.activeMobs[mu]) delete IA.activeMobs[mu]
+              if (IA.removeFromSiegeTeam) IA.removeFromSiegeTeam(server, mu)
+              if (minerZ.isAlive()) minerZ.discard()
+            }
+            if (thrasher) {
+              var tu = String(thrasher.uuid)
+              if (IA.activeMobs && IA.activeMobs[tu]) delete IA.activeMobs[tu]
+              if (IA.removeFromSiegeTeam) IA.removeFromSiegeTeam(server, tu)
+              if (thrasher.isAlive()) thrasher.discard()
+            }
+            for (var s19 = saved19.length - 1; s19 >= 0; s19--) ov.setBlock(saved19[s19].pos, saved19[s19].state, 2)
+            delete IA.activeSieges[tid19]
+            delete IA.forts[tid19]
+          }
+        } catch (e19) {
+          failures.push('19:' + e19)
+        }
+
+        // 20. Builder Target Lock + 4-Block Wall Tower, Bruiser/Pumpkin Bruiser 3x3 Miners & Decaying Zombie Unreachable Fallback
+        try {
+          var Blocks20 = Java.loadClass('net.minecraft.world.level.block.Blocks')
+          var BlockPos20 = Java.loadClass('net.minecraft.core.BlockPos')
+          var BuiltIn20 = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+          var tid20 = '_selftest_b20'
+          var fort20 = { teamId: tid20, dim: 'minecraft:overworld', x: 68, y: 120, z: 60, damagedBlocks: {} }
+          var siege20 = { teamId: tid20, phase: 'active', coreIntegrity: 100, tempBlocks: {} }
+          var saved20 = []
+          var bEnt = null
+          var zbEnt = null
+          var pbEnt = null
+          var dzEnt = null
+          var dummyTarget = null
+          var saveBlk20 = function (bp) { saved20.push({ pos: bp, state: ov.getBlockState(bp) }) }
+          var cleanupEnt20 = function (e) {
+            if (!e) return
+            var eu = String(e.uuid)
+            if (IA.activeMobs && IA.activeMobs[eu]) delete IA.activeMobs[eu]
+            if (IA.removeFromSiegeTeam) IA.removeFromSiegeTeam(server, eu)
+            if (e.isAlive()) e.discard()
+          }
+          try {
+            IA.forts[tid20] = fort20
+            IA.activeSieges[tid20] = siege20
+            // Build flat floor x=58..69, z=58..62, y=119 and clear air y=120..128
+            for (var bx20 = 58; bx20 <= 69; bx20++) {
+              for (var bz20 = 58; bz20 <= 62; bz20++) {
+                var fl20 = new BlockPos20(bx20, 119, bz20)
+                saveBlk20(fl20)
+                ov.setBlock(fl20, Blocks20.STONE_BRICKS.defaultBlockState(), 2)
+                for (var by20 = 120; by20 <= 128; by20++) {
+                  var air20 = new BlockPos20(bx20, by20, bz20)
+                  saveBlk20(air20)
+                  ov.setBlock(air20, Blocks20.AIR.defaultBlockState(), 2)
+                }
+              }
+            }
+            // Build 4-block-tall enclosed wall chute across x=60 (plus side walls at z=58,62 for x=58..60) so builder must pillar straight up
+            for (var wy20 = 120; wy20 <= 123; wy20++) {
+              for (var wz20 = 58; wz20 <= 62; wz20++) {
+                ov.setBlock(new BlockPos20(60, wy20, wz20), Blocks20.STONE_BRICKS.defaultBlockState(), 2)
+              }
+            }
+            for (var sx20 = 58; sx20 <= 59; sx20++) {
+              for (var sy20w = 120; sy20w <= 125; sy20w++) {
+                ov.setBlock(new BlockPos20(sx20, sy20w, 58), Blocks20.STONE_BRICKS.defaultBlockState(), 2)
+                ov.setBlock(new BlockPos20(sx20, sy20w, 62), Blocks20.STONE_BRICKS.defaultBlockState(), 2)
+              }
+            }
+            for (var bx20w = 120; bx20w <= 125; bx20w++) {
+              for (var bz20w = 58; bz20w <= 62; bz20w++) {
+                ov.setBlock(new BlockPos20(58, bx20w, bz20w), Blocks20.STONE_BRICKS.defaultBlockState(), 2)
+              }
+            }
+            // 20a. Builder ignores players (no targeting/melee goals) & towers all the way up 4-block wall with 0 sideways mud
+            bEnt = IA.spawnMobImmediate(ov, 'minecraft:zombie', 59, 120.0, 60, {
+              encounterId: 'selftest_b20',
+              teamId: tid20,
+              siegeRole: 'builder',
+              siegeAggro: true,
+              tags: ['ia_siege_mob', 'ia_siege_builder', 'ia_standard_zombie', 'ia_siege_team_' + tid20],
+              equipment: { offhand: 'minecraft:scaffolding', head: 'minecraft:golden_helmet' }
+            })
+            var noTargetGoals = true
+            if (bEnt) {
+              var itTg = bEnt.targetSelector.getAvailableGoals().iterator()
+              while (itTg.hasNext()) {
+                var tgObj = itTg.next()
+                var tgG = tgObj ? tgObj.getGoal() : null
+                var tgName = ''
+                if (tgG) {
+                  try { tgName = String(tgG.getClass().getSimpleName()) } catch (eTgN) { tgName = String(tgG) }
+                }
+                if (tgName.indexOf('NearestAttackableTarget') !== -1 || tgName.indexOf('HurtByTarget') !== -1) noTargetGoals = false
+              }
+              var itGg = bEnt.goalSelector.getAvailableGoals().iterator()
+              while (itGg.hasNext()) {
+                var ggObj = itGg.next()
+                var ggG = ggObj ? ggObj.getGoal() : null
+                var ggName = ''
+                if (ggG) {
+                  try { ggName = String(ggG.getClass().getSimpleName()) } catch (eGgN) { ggName = String(ggG) }
+                }
+                if (ggName.indexOf('MeleeAttackGoal') !== -1) noTargetGoals = false
+              }
+            } else {
+              noTargetGoals = false
+            }
+            var baseNow = server.tickCount
+            for (var ti20 = 0; ti20 < 45 && bEnt; ti20++) {
+              IA.tickSiegeBuilder(server, ov, bEnt, String(bEnt.uuid), fort20, siege20, baseNow + ti20 * 5)
+              if (bEnt.blockY >= 124 && bEnt.blockX >= 60) break
+            }
+            var bClimbed = !!(bEnt && bEnt.blockY >= 124 && bEnt.blockX >= 60)
+            var sideMud = 0
+            for (var sy20 = 120; sy20 <= 125; sy20++) {
+              var sIdN = String(BuiltIn20.BLOCK.getKey(ov.getBlockState(new BlockPos20(59, sy20, 59)).getBlock()))
+              var sIdS = String(BuiltIn20.BLOCK.getKey(ov.getBlockState(new BlockPos20(59, sy20, 61)).getBlock()))
+              if (sIdN === 'minecraft:packed_mud') sideMud++
+              if (sIdS === 'minecraft:packed_mud') sideMud++
+            }
+            var okBuilder = noTargetGoals && bClimbed && sideMud === 0
+
+            // 20b. Zombie Bruiser & Pumpkin Bruiser 3x3 heavy miners (no pickaxe, natural scale != 1.45, carve 9/9)
+            zbEnt = IA.spawnMobImmediate(ov, 'born_in_chaos_v1:zombie_bruiser', 59, 120.0, 60, {
+              encounterId: 'selftest_b20',
+              teamId: tid20,
+              siegeRole: 'heavy_miner',
+              siegeAggro: true,
+              tags: ['ia_siege_mob', 'ia_siege_heavy_miner', 'ia_siege_3x3_breaker', 'ia_siege_team_' + tid20]
+            })
+            pbEnt = IA.spawnMobImmediate(ov, 'born_in_chaos_v1:pumpkin_bruiser', 59, 120.0, 60, {
+              encounterId: 'selftest_b20',
+              teamId: tid20,
+              siegeRole: 'heavy_miner',
+              siegeAggro: true,
+              tags: ['ia_siege_mob', 'ia_siege_heavy_miner', 'ia_siege_3x3_breaker', 'ia_siege_team_' + tid20]
+            })
+            var zbHand = zbEnt ? String(BuiltIn20.ITEM.getKey(zbEnt.getMainHandItem().getItem())) : 'null'
+            var pbHand = pbEnt ? String(BuiltIn20.ITEM.getKey(pbEnt.getMainHandItem().getItem())) : 'null'
+            var zbScInst = (zbEnt && IA.getAttributeHolder) ? IA.getAttributeHolder(zbEnt, 'minecraft:generic.scale') : null
+            var pbScInst = (pbEnt && IA.getAttributeHolder) ? IA.getAttributeHolder(pbEnt, 'minecraft:generic.scale') : null
+            var zbScale = zbScInst ? Number(zbScInst.getBaseValue()) : 1.0
+            var pbScale = pbScInst ? Number(pbScInst.getBaseValue()) : 1.0
+            for (var cy20b = 120; cy20b <= 122; cy20b++) {
+              for (var cz20b = 59; cz20b <= 61; cz20b++) {
+                ov.setBlock(new BlockPos20(60, cy20b, cz20b), Blocks20.STONE_BRICKS.defaultBlockState(), 2)
+              }
+            }
+            var zbCarved = zbEnt ? IA.breakHeavyMiner3x3(ov, zbEnt, new BlockPos20(60, 121, 60), fort20, { breachAxis: 'x' }) : 0
+            for (var cy20c = 120; cy20c <= 122; cy20c++) {
+              for (var cz20c = 59; cz20c <= 61; cz20c++) {
+                ov.setBlock(new BlockPos20(60, cy20c, cz20c), Blocks20.STONE_BRICKS.defaultBlockState(), 2)
+              }
+            }
+            var pbCarved = pbEnt ? IA.breakHeavyMiner3x3(ov, pbEnt, new BlockPos20(60, 121, 60), fort20, { breachAxis: 'x' }) : 0
+            var okBruisers = !!(zbEnt && pbEnt && zbHand.indexOf('pickaxe') === -1 && pbHand.indexOf('pickaxe') === -1 &&
+              Math.abs(zbScale - 1.45) > 0.05 && Math.abs(pbScale - 1.45) > 0.05 && zbCarved === 9 && pbCarved === 9)
+
+            // 20c. Decaying Zombie unreachable target fallback (drops target & doesn't freeze)
+            dzEnt = IA.spawnMobImmediate(ov, 'born_in_chaos_v1:decaying_zombie', 58, 120.0, 60, {
+              encounterId: 'selftest_b20',
+              teamId: tid20,
+              siegeAggro: true,
+              tags: ['ia_siege_mob', 'ia_siege_team_' + tid20]
+            })
+            dummyTarget = ov.createEntity('minecraft:villager')
+            dummyTarget.setPos(58.5, 132.0, 60.5)
+            ov.addFreshEntity(dummyTarget)
+            var okDecaying = false
+            if (dzEnt) {
+              dzEnt.setTarget(dummyTarget)
+              for (var dti = 0; dti < 6; dti++) {
+                IA.tickSiegeCombatMob(server, ov, dzEnt, String(dzEnt.uuid), fort20, siege20, { teamId: tid20, isBoss: false }, baseNow + dti * 5)
+              }
+              okDecaying = (dzEnt.getTarget() == null)
+            }
+
+            var dbgPlan20 = ''
+            if (bEnt && !bClimbed && IA.computeBuilder3DPlan) {
+              var dp20 = IA.computeBuilder3DPlan(ov, bEnt, fort20, 36)
+              dbgPlan20 = ', planReached=' + dp20.reached + ', planLen=' + (dp20.plan ? dp20.plan.length : -1) + ', first=' + (dp20.plan && dp20.plan.length > 0 ? (dp20.plan[0].action + '@' + dp20.plan[0].x + ',' + dp20.plan[0].y + ',' + dp20.plan[0].z) : 'none')
+            }
+            var newErrs20 = (IA.errors || []).length - errStart
+            if (okBuilder && okBruisers && okDecaying && newErrs20 === 0) passed++
+            else failures.push('20:builder/bruisers/decaying failed (builder=' + okBuilder + '[noTgt=' + noTargetGoals + ', climbed=' + bClimbed + ', bPos=' + (bEnt ? (bEnt.blockX + ',' + bEnt.blockY + ',' + bEnt.blockZ) : 'null') + ', sideMud=' + sideMud + dbgPlan20 + '], bruisers=' + okBruisers + '[zb=' + zbHand + '/' + zbScale.toFixed(2) + '/' + zbCarved + ', pb=' + pbHand + '/' + pbScale.toFixed(2) + '/' + pbCarved + '], decaying=' + okDecaying + ', newErrs=' + newErrs20 + ')')
+          } finally {
+            cleanupEnt20(bEnt)
+            cleanupEnt20(zbEnt)
+            cleanupEnt20(pbEnt)
+            cleanupEnt20(dzEnt)
+            if (dummyTarget && dummyTarget.isAlive()) dummyTarget.discard()
+            if (IA.cleanupSiegeTempBlocks) IA.cleanupSiegeTempBlocks(server, tid20)
+            for (var s20 = saved20.length - 1; s20 >= 0; s20--) ov.setBlock(saved20[s20].pos, saved20[s20].state, 2)
+            delete IA.activeSieges[tid20]
+            delete IA.forts[tid20]
+          }
+        } catch (e20) {
+          failures.push('20:' + e20)
+        }
+
+        // 21. Fort Outer Perimeter Side-Face & Multi-Block Placement Lock (no 1-block bleed into ring)
+        try {
+          var FakePlayerFactory21 = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory')
+          var Direction21 = Java.loadClass('net.minecraft.core.Direction')
+          var BlockPos21 = Java.loadClass('net.minecraft.core.BlockPos')
+          var Blocks21 = Java.loadClass('net.minecraft.world.level.block.Blocks')
+          var fakeP21 = FakePlayerFactory21.getMinecraft(ov)
+          var tid21 = IA.getTeamId(fakeP21)
+          var prevFort21 = IA.forts[tid21] || null
+          var fort21 = { teamId: tid21, dim: 'minecraft:overworld', x: 1600, y: 70, z: 1600, damagedBlocks: {} }
+          var pInnerEdge = new BlockPos21(1631, 70, 1600) // chunk 101 (inner) bordering chunk 102 (ring)
+          var pRingEdge = new BlockPos21(1632, 70, 1600)  // chunk 102 (ring)
+          var pWildEdge = new BlockPos21(1664, 70, 1600)  // chunk 104 (wild) bordering chunk 103 (ring)
+          var origIn = ov.getBlockState(pInnerEdge)
+          var origWild = ov.getBlockState(pWildEdge)
+          try {
+            IA.forts[tid21] = fort21
+            ov.setBlock(pInnerEdge, Blocks21.STONE_BRICKS.defaultBlockState(), 2)
+            ov.setBlock(pWildEdge, Blocks21.STONE_BRICKS.defaultBlockState(), 2)
+
+            var rInBlock = IA.isFortPerimeterPlacementBlocked(ov, fakeP21, pInnerEdge, Direction21.EAST, Item.of('minecraft:stone_bricks', 1))
+            var rInTurret = IA.isFortPerimeterPlacementBlocked(ov, fakeP21, pInnerEdge, Direction21.EAST, Item.of('tacz_turrets:modern_turret', 1))
+            var rWildBlock = IA.isFortPerimeterPlacementBlocked(ov, fakeP21, pWildEdge, Direction21.WEST, Item.of('minecraft:stone_bricks', 1))
+            var rInward = IA.isFortPerimeterPlacementBlocked(ov, fakeP21, pInnerEdge, Direction21.WEST, Item.of('minecraft:stone_bricks', 1))
+            var rSword = IA.isFortPerimeterPlacementBlocked(ov, fakeP21, pInnerEdge, Direction21.EAST, Item.of('minecraft:iron_sword', 1))
+            var rMulti = IA.isFortMultiPlaceBlocked(ov, fakeP21, [pInnerEdge, pRingEdge])
+
+            var ok21 = !!(
+              rInBlock.blocked && rInBlock.reason === 'ring' &&
+              rInTurret.blocked && rInTurret.reason === 'ring' &&
+              rWildBlock.blocked && rWildBlock.reason === 'ring' &&
+              !rInward.blocked &&
+              !rSword.blocked &&
+              rMulti.blocked && rMulti.reason === 'ring'
+            )
+            var newErrs21 = (IA.errors || []).length - errStart
+            if (ok21 && newErrs21 === 0) passed++
+            else failures.push('21:perimeter lock failed (inBlk=' + rInBlock.blocked + '/' + rInBlock.reason + ', inTur=' + rInTurret.blocked + '/' + rInTurret.reason + ', wild=' + rWildBlock.blocked + '/' + rWildBlock.reason + ', inward=' + rInward.blocked + ', sword=' + rSword.blocked + ', multi=' + rMulti.blocked + '/' + rMulti.reason + ', newErrs=' + newErrs21 + ')')
+          } finally {
+            ov.setBlock(pInnerEdge, origIn, 2)
+            ov.setBlock(pWildEdge, origWild, 2)
+            if (prevFort21) IA.forts[tid21] = prevFort21
+            else delete IA.forts[tid21]
+          }
+        } catch (e21) {
+          failures.push('21:' + e21)
+        }
+
+        // 22. Slow 3x3 Miner, Builder Open-Core Path, Lobber >=6b No-Man's-Land, CBC Mortar Shell & Cataclysm EMP Triple Pulse
+        try {
+          var BlockPos22 = Java.loadClass('net.minecraft.core.BlockPos')
+          var Blocks22 = Java.loadClass('net.minecraft.world.level.block.Blocks')
+          var BuiltIn22 = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+          var RL22 = Java.loadClass('net.minecraft.resources.ResourceLocation')
+          var sbPos22 = new BlockPos22(1600, 120, 1600)
+          var origSb22 = ov.getBlockState(sbPos22)
+          var shell22 = null
+          var prevWaveLen = IA.empShockwaves ? IA.empShockwaves.length : 0
+          try {
+            ov.setBlock(sbPos22, Blocks22.STONE_BRICKS.defaultBlockState(), 2)
+            var hmTicks22 = IA.computeMinerBreakTicks ? IA.computeMinerBreakTicks(ov, sbPos22, true) : 0
+            var nmTicks22 = IA.computeMinerBreakTicks ? IA.computeMinerBreakTicks(ov, sbPos22, false) : 0
+            var okHmSlow = hmTicks22 >= 80 && nmTicks22 >= 50
+
+            var fort22 = { teamId: '_selftest_22', dim: 'minecraft:overworld', x: 1600, y: 70, z: 1600, damagedBlocks: {} }
+            var outIn = IA.getDistanceOutsideFortInner ? IA.getDistanceOutsideFortInner(fort22, 1631.5, 1600.5) : -1
+            var outSix = IA.getDistanceOutsideFortInner ? IA.getDistanceOutsideFortInner(fort22, 1638.5, 1600.5) : -1
+            var okLobDist = (outIn === 0 && outSix >= 6.0)
+
+            var okRegs = !!(
+              BuiltIn22.ENTITY_TYPE.containsKey(RL22.parse('createbigcannons:drop_mortar_shell')) &&
+              BuiltIn22.ITEM.containsKey(RL22.parse('createbigcannons:impact_fuze')) &&
+              BuiltIn22.SOUND_EVENT.containsKey(RL22.parse('createbigcannons:fire_drop_mortar')) &&
+              BuiltIn22.SOUND_EVENT.containsKey(RL22.parse('createbigcannons:shell_flying')) &&
+              BuiltIn22.PARTICLE_TYPE.containsKey(RL22.parse('cataclysm:spark')) &&
+              BuiltIn22.PARTICLE_TYPE.containsKey(RL22.parse('cataclysm:em_pulse')) &&
+              BuiltIn22.SOUND_EVENT.containsKey(RL22.parse('cataclysm:emp_activated'))
+            )
+
+            var obj22 = { x: 1640, y: 70, z: 1600 }
+            shell22 = IA.launchSiegeMortarShell ? IA.launchSiegeMortarShell(ov, fort22, obj22, null, 1605, 70, 1605) : null
+            var okShell = !!(shell22 && shell22.isAlive() && String(shell22.type) === 'createbigcannons:drop_mortar_shell' && Number(shell22.getDeltaMovement().y()) > 0.5)
+
+            IA.triggerEmpShockwave(ov, 1640, 70, 1600, fort22)
+            var lastWave = IA.empShockwaves.length > prevWaveLen ? IA.empShockwaves[IA.empShockwaves.length - 1] : null
+            var okEmp = !!(lastWave && lastWave.pulsesLeft === 3 && lastWave.scale === 5.0)
+            while (IA.empShockwaves.length > prevWaveLen) IA.empShockwaves.pop()
+
+            // 3D Builder A* opening-finder, courtyard-drop & grass-replaceability assertions
+            var savedB22 = []
+            var b22 = null
+            var tidB22 = '_selftest_b22'
+            var fortB22 = { teamId: tidB22, dim: 'minecraft:overworld', x: 68, y: 120, z: 60, damagedBlocks: {} }
+            var siegeB22 = { teamId: tidB22, phase: 'active', coreIntegrity: 100, tempBlocks: {} }
+            var okBunk = false
+            var okDrop = false
+            var okGrass = false
+            var saveBlkB22 = function (bp) { savedB22.push({ pos: bp, state: ov.getBlockState(bp) }) }
+            try {
+              IA.forts[tidB22] = fortB22
+              IA.activeSieges[tidB22] = siegeB22
+              for (var bx22 = 60; bx22 <= 71; bx22++) {
+                for (var bz22 = 56; bz22 <= 65; bz22++) {
+                  var fl22 = new BlockPos22(bx22, 119, bz22)
+                  saveBlkB22(fl22)
+                  ov.setBlock(fl22, Blocks22.STONE_BRICKS.defaultBlockState(), 2)
+                  for (var by22 = 120; by22 <= 126; by22++) {
+                    var air22 = new BlockPos22(bx22, by22, bz22)
+                    saveBlkB22(air22)
+                    ov.setBlock(air22, Blocks22.AIR.defaultBlockState(), 2)
+                  }
+                }
+              }
+              // Bunker enclosing Core (68,120,60): x=64..70, z=58..62, y=120..124, solid roof at y=124
+              for (var wx22 = 64; wx22 <= 70; wx22++) {
+                for (var wz22 = 58; wz22 <= 62; wz22++) {
+                  var isWall22 = (wx22 === 64 || wx22 === 70 || wz22 === 58 || wz22 === 62)
+                  if (isWall22) {
+                    for (var wy22 = 120; wy22 <= 123; wy22++) {
+                      // Elevated 2-tall open window on side wall at (66, 122..123, 62)
+                      if (wz22 === 62 && wx22 === 66 && (wy22 === 122 || wy22 === 123)) continue
+                      ov.setBlock(new BlockPos22(wx22, wy22, wz22), Blocks22.STONE_BRICKS.defaultBlockState(), 2)
+                    }
+                  }
+                  ov.setBlock(new BlockPos22(wx22, 124, wz22), Blocks22.STONE_BRICKS.defaultBlockState(), 2)
+                }
+              }
+              b22 = IA.spawnMobImmediate(ov, 'minecraft:zombie', 62, 120.0, 60, {
+                encounterId: 'selftest_b22',
+                teamId: tidB22,
+                siegeRole: 'builder',
+                siegeAggro: true,
+                tags: ['ia_siege_mob', 'ia_siege_builder', 'ia_standard_zombie', 'ia_siege_team_' + tidB22],
+                equipment: { offhand: 'minecraft:scaffolding', head: 'minecraft:golden_helmet' }
+              })
+              if (b22 && IA.computeBuilder3DPlan) {
+                var bunkPlan = IA.computeBuilder3DPlan(ov, b22, fortB22, 36)
+                var hasPillar = false
+                var hasWalk = false
+                if (bunkPlan && bunkPlan.plan) {
+                  for (var pi22 = 0; pi22 < bunkPlan.plan.length; pi22++) {
+                    if (bunkPlan.plan[pi22].action === 'pillar') hasPillar = true
+                    if (bunkPlan.plan[pi22].action === 'walk') hasWalk = true
+                  }
+                }
+                okBunk = !!(bunkPlan && bunkPlan.reached && hasPillar && hasWalk)
+
+                // Open courtyard drop: remove roof, place builder on top of front wall (64, 125, 60) -> drop into courtyard
+                for (var rx22 = 64; rx22 <= 70; rx22++) {
+                  for (var rz22 = 58; rz22 <= 62; rz22++) {
+                    ov.setBlock(new BlockPos22(rx22, 124, rz22), Blocks22.AIR.defaultBlockState(), 2)
+                  }
+                }
+                b22.setPos(64.5, 124.0, 60.5)
+                var dropPlan = IA.computeBuilder3DPlan(ov, b22, fortB22, 36)
+                var hasDrop = false
+                var bridgeCount = 0
+                if (dropPlan && dropPlan.plan) {
+                  for (var di22 = 0; di22 < dropPlan.plan.length; di22++) {
+                    if (dropPlan.plan[di22].action === 'drop') hasDrop = true
+                    if (dropPlan.plan[di22].action === 'bridge') bridgeCount++
+                  }
+                }
+                okDrop = !!(dropPlan && dropPlan.reached && hasDrop && bridgeCount === 0)
+              }
+
+              // Grass replaceability check for temp siege blocks
+              var grassPos22 = new BlockPos22(62, 120, 62)
+              ov.setBlock(grassPos22, Blocks22.SHORT_GRASS.defaultBlockState(), 2)
+              okGrass = !!(IA.placeTempSiegeBlock && IA.placeTempSiegeBlock(server, ov, fortB22, siegeB22, grassPos22, Blocks22.SCAFFOLDING.defaultBlockState()))
+              if (IA.cleanupSiegeTempBlocks) IA.cleanupSiegeTempBlocks(server, tidB22)
+            } finally {
+              if (b22) {
+                var bu22 = String(b22.uuid)
+                if (IA.activeMobs && IA.activeMobs[bu22]) delete IA.activeMobs[bu22]
+                if (IA.removeFromSiegeTeam) IA.removeFromSiegeTeam(server, bu22)
+                if (b22.isAlive()) b22.discard()
+              }
+              if (IA.cleanupSiegeTempBlocks) IA.cleanupSiegeTempBlocks(server, tidB22)
+              for (var sbB = savedB22.length - 1; sbB >= 0; sbB--) ov.setBlock(savedB22[sbB].pos, savedB22[sbB].state, 2)
+              delete IA.activeSieges[tidB22]
+              delete IA.forts[tidB22]
+            }
+
+            var newErrs22 = (IA.errors || []).length - errStart
+            if (okHmSlow && okLobDist && okRegs && okShell && okEmp && okBunk && okDrop && okGrass && newErrs22 === 0) passed++
+            else failures.push('22:siege polish failed (hmTicks=' + hmTicks22 + ', nmTicks=' + nmTicks22 + ', lobOut=' + outIn + '/' + outSix + ', regs=' + okRegs + ', shell=' + okShell + ', emp=' + okEmp + ', bunk=' + okBunk + ', drop=' + okDrop + ', grass=' + okGrass + ', newErrs=' + newErrs22 + ')')
+          } finally {
+            if (shell22 && shell22.isAlive()) shell22.discard()
+            ov.setBlock(sbPos22, origSb22, 2)
+            while (IA.empShockwaves && IA.empShockwaves.length > prevWaveLen) IA.empShockwaves.pop()
+          }
+        } catch (e22) {
+          failures.push('22:' + e22)
         }
 
         var summary = '[IA SELFTEST] PASSED ' + passed + '/' + total + ' | Runtime Errors: ' + (IA.errors || []).length

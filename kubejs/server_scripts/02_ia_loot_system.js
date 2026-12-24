@@ -11,6 +11,9 @@
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
   var ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
   var CriteriaTriggers = Java.loadClass('net.minecraft.advancements.CriteriaTriggers')
+  var DataComponents = Java.loadClass('net.minecraft.core.component.DataComponents')
+  var CustomData = Java.loadClass('net.minecraft.world.item.component.CustomData')
+  var CompoundTag = Java.loadClass('net.minecraft.nbt.CompoundTag')
   var LootTable = Java.loadClass('net.minecraft.world.level.storage.loot.LootTable')
   var LootParamsBuilder = Java.loadClass('net.minecraft.world.level.storage.loot.LootParams$Builder')
   var LootContextParams = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParams')
@@ -41,6 +44,7 @@
   IA.buildSpecItemStack = function (spec, countOverride) {
     if (!spec) return Item.of('minecraft:iron_ingot', 1)
     var cnt = Math.max(1, Math.floor(countOverride != null ? countOverride : (spec.count || 1)))
+    var out = null
     try {
       if (spec.gunId && GunItemBuilder && FireMode) {
         var fm = FireMode.SEMI
@@ -53,26 +57,46 @@
           .setFireMode(fm)
           .setCount(1)
           .build()
-        if (g && !g.isEmpty()) return g
-      }
-      if (spec.ammoId && AmmoItemBuilder) {
+        if (g && !g.isEmpty()) out = g
+      } else if (spec.ammoId && AmmoItemBuilder) {
         var a = AmmoItemBuilder.create()
           .setId(ResourceLocation.parse(String(spec.ammoId)))
           .setCount(cnt)
           .build()
-        if (a && !a.isEmpty()) return a
-      }
-      if (spec.attachmentId && AttachmentItemBuilder) {
+        if (a && !a.isEmpty()) out = a
+      } else if (spec.attachmentId && AttachmentItemBuilder) {
         var att = AttachmentItemBuilder.create()
           .setId(ResourceLocation.parse(String(spec.attachmentId)))
           .setCount(cnt)
           .build()
-        if (att && !att.isEmpty()) return att
+        if (att && !att.isEmpty()) out = att
+      } else if (spec.throwableId) {
+        var thr = Item.of('lrtactical:throwable', cnt)
+        if (thr && !thr.isEmpty()) {
+          var tTag = new CompoundTag()
+          tTag.putString('ThrowableId', String(spec.throwableId))
+          thr.set(DataComponents.CUSTOM_DATA, CustomData.of(tTag))
+          out = thr
+        }
       }
     } catch (e) {
       IA.logError('02_loot:buildSpecItemStack', e)
     }
-    return Item.of(String(spec.id || 'minecraft:iron_ingot'), cnt)
+    if (!out || out.isEmpty()) {
+      out = Item.of(String(spec.id || 'minecraft:iron_ingot'), cnt)
+    }
+    if (spec.applySiegeAffix && IA.applySiegeAffixes && out && !out.isEmpty()) {
+      IA.applySiegeAffixes(out, spec.stage || 1, true)
+    }
+    return out
+  }
+
+  IA.buildSpecItemStackWithAffix = function (spec, countOverride, isVault) {
+    var st = IA.buildSpecItemStack(spec, countOverride)
+    if (spec && spec.applySiegeAffix && IA.applySiegeAffixes && st && !st.isEmpty()) {
+      IA.applySiegeAffixes(st, spec.stage || 1, isVault !== false)
+    }
+    return st
   }
 
   IA.specDisplayName = function (spec) {
@@ -81,7 +105,39 @@
     if (spec.gunId) return 'Gun: ' + pretty(spec.gunId)
     if (spec.ammoId) return 'Ammo: ' + pretty(spec.ammoId)
     if (spec.attachmentId) return 'Attachment: ' + pretty(spec.attachmentId)
+    if (spec.throwableId) return 'Grenade: ' + pretty(spec.throwableId)
     return pretty(spec.id)
+  }
+
+  IA.getNonStackKey = function (stack) {
+    if (!stack || stack.isEmpty()) return ''
+    var id = String(BuiltInRegistries.ITEM.getKey(stack.getItem()))
+    var extra = ''
+    try {
+      var cd = stack.get(DataComponents.CUSTOM_DATA)
+      if (cd) {
+        var tag = cd.copyTag()
+        if (tag.contains('GunId')) extra += '|gun=' + String(tag.getString('GunId'))
+        if (tag.contains('AttachmentId')) extra += '|att=' + String(tag.getString('AttachmentId'))
+        if (tag.contains('AmmoId')) extra += '|ammo=' + String(tag.getString('AmmoId'))
+        if (tag.contains('ThrowableId')) extra += '|thr=' + String(tag.getString('ThrowableId'))
+      }
+      var storedEnch = stack.get(DataComponents.STORED_ENCHANTMENTS)
+      if (storedEnch && !storedEnch.isEmpty()) extra += '|sench=' + String(storedEnch)
+      var ench = stack.get(DataComponents.ENCHANTMENTS)
+      if (ench && !ench.isEmpty()) extra += '|ench=' + String(ench)
+    } catch (e) {}
+    return id + extra
+  }
+
+  // Exact Siege cross-stage preview distribution: 80% N, 15% N+1, 5% N+2 (clamped at 12)
+  IA.rollSiegePreviewStage = function (baseStage) {
+    var st = Math.max(1, Math.min(12, Math.floor(baseStage || 1)))
+    if (st >= 12) return 12
+    var r = Math.random()
+    if (r < 0.05) return Math.min(12, st + 2)
+    if (r < 0.20) return Math.min(12, st + 1)
+    return st
   }
 
   function chestKey(dim, x, y, z) {
@@ -98,10 +154,10 @@
     }
   }
 
-  IA.rollScaledStageLoot = function (server, level, lootTableKey, posVec, player, totalM) {
+  IA.rollScaledStageLoot = function (server, level, lootTableKey, posVec, player, totalM, opts) {
     var lootTable = server.reloadableRegistries().getLootTable(lootTableKey)
     if (!lootTable || lootTable == LootTable.EMPTY) {
-      return { stacks: [], baseStackables: 0, scaledStackables: 0, baseNonStack: 0, finalNonStack: 0, ok: false }
+      return { stacks: [], baseStackables: 0, scaledStackables: 0, baseNonStack: 0, finalNonStack: 0, previewN1: 0, previewN2: 0, duplicateNonStackCount: 0, ok: false }
     }
 
     var builder = new LootParamsBuilder(level).withParameter(LootContextParams.ORIGIN, posVec)
@@ -111,19 +167,93 @@
     }
     var params = builder.create(LootContextParamSets.CHEST)
 
+    var locStr = String(lootTableKey.location())
+    var isSiege = locStr.indexOf('archipelago:chests/siege_stage_') === 0 || !!(opts && opts.lootType === 'siege')
+    var baseStage = 1
+    if (isSiege) {
+      var m = locStr.match(/siege_stage_(\d+)$/)
+      baseStage = m ? Math.max(1, Math.min(12, parseInt(m[1], 10))) : 1
+    } else {
+      var m2 = locStr.match(/stage_(\d+)$/)
+      baseStage = m2 ? Math.max(1, Math.min(12, parseInt(m2[1], 10))) : 1
+    }
+
+    function getTableForStage(st) {
+      var safeSt = Math.max(1, Math.min(12, Math.floor(st || 1)))
+      var prefix = isSiege ? 'archipelago:chests/siege_stage_' : 'archipelago:chests/stage_'
+      var k = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(prefix + safeSt))
+      var t = server.reloadableRegistries().getLootTable(k)
+      return (t && t != LootTable.EMPTY) ? t : lootTable
+    }
+
+    function drawOneMatching(tbl, wantNonStack, seenMap, maxTries) {
+      var tries = maxTries || 12
+      var fallback = null
+      for (var t = 0; t < tries; t++) {
+        var list = tbl.getRandomItems(params)
+        for (var li = 0; li < list.size(); li++) {
+          var cand = list.get(li)
+          if (!cand || cand.isEmpty()) continue
+          var isNs = cand.getMaxStackSize() <= 1
+          if (wantNonStack && isNs) {
+            var k = IA.getNonStackKey(cand)
+            if (!fallback) fallback = cand.copy()
+            if (!seenMap[k]) {
+              return { stack: cand.copy(), key: k, isDup: false }
+            }
+          } else if (!wantNonStack && !isNs) {
+            return { stack: cand.copy(), key: '', isDup: false }
+          }
+        }
+      }
+      if (fallback) {
+        return { stack: fallback, key: IA.getNonStackKey(fallback), isDup: true }
+      }
+      return null
+    }
+
     var M = Math.max(0.0, Number(totalM != null ? totalM : 1.0))
     var baseList = lootTable.getRandomItems(params)
     var stackableGroups = []
     var nonStackables = []
+    var seenNonStack = {}
     var baseStackables = 0
     var baseNonStack = 0
+    var previewN1 = 0
+    var previewN2 = 0
+    var dupCount = 0
 
     for (var i = 0; i < baseList.size(); i++) {
       var st = baseList.get(i)
       if (!st || st.isEmpty()) continue
+      var effStage = baseStage
+      if (isSiege) {
+        effStage = IA.rollSiegePreviewStage(baseStage)
+        if (effStage === Math.min(12, baseStage + 2) && effStage > baseStage) previewN2++
+        else if (effStage === Math.min(12, baseStage + 1) && effStage > baseStage) previewN1++
+        if (effStage !== baseStage) {
+          var wantNs = st.getMaxStackSize() <= 1
+          var rep = drawOneMatching(getTableForStage(effStage), wantNs, seenNonStack, 12)
+          if (rep && rep.stack) {
+            st = rep.stack
+          }
+        }
+      }
+
       var maxSt = Math.max(1, st.getMaxStackSize())
       if (maxSt <= 1) {
-        nonStackables.push(st.copy())
+        var nsKey = IA.getNonStackKey(st)
+        if (seenNonStack[nsKey]) {
+          var reroll = drawOneMatching(getTableForStage(effStage), true, seenNonStack, 12)
+          if (reroll && reroll.stack && !reroll.isDup) {
+            st = reroll.stack
+            nsKey = reroll.key
+          } else {
+            dupCount++
+          }
+        }
+        seenNonStack[nsKey] = true
+        nonStackables.push({ stack: st.copy(), stage: effStage })
         baseNonStack += st.getCount()
       } else {
         baseStackables += st.getCount()
@@ -158,31 +288,69 @@
     }
 
     var finalNonStack = 0
+    var chosenNonStackEntries = []
     if (M >= 1.0) {
       for (var nsi = 0; nsi < nonStackables.length; nsi++) {
-        finalStacks.push(nonStackables[nsi])
-        finalNonStack++
+        chosenNonStackEntries.push(nonStackables[nsi])
       }
       var extraFactor = M - 1.0
       var extraRolls = Math.floor(extraFactor) + (Math.random() < (extraFactor - Math.floor(extraFactor)) ? 1 : 0)
       for (var r = 0; r < extraRolls; r++) {
-        var extraList = lootTable.getRandomItems(params)
-        for (var ei = 0; ei < extraList.size(); ei++) {
-          var est = extraList.get(ei)
-          if (!est || est.isEmpty()) continue
-          if (est.getMaxStackSize() <= 1) {
-            finalStacks.push(est.copy())
-            finalNonStack++
+        var rStage = isSiege ? IA.rollSiegePreviewStage(baseStage) : baseStage
+        if (isSiege) {
+          if (rStage === Math.min(12, baseStage + 2) && rStage > baseStage) previewN2++
+          else if (rStage === Math.min(12, baseStage + 1) && rStage > baseStage) previewN1++
+        }
+        var rTable = getTableForStage(rStage)
+        // Determine target number of extra non-stackables from this roll
+        var targetCount = 0
+        var probeList = rTable.getRandomItems(params)
+        var uniqueThisRoll = []
+        for (var ei = 0; ei < probeList.size(); ei++) {
+          var est = probeList.get(ei)
+          if (!est || est.isEmpty() || est.getMaxStackSize() > 1) continue
+          targetCount++
+          var eKey = IA.getNonStackKey(est)
+          if (!seenNonStack[eKey]) {
+            seenNonStack[eKey] = true
+            uniqueThisRoll.push({ stack: est.copy(), stage: rStage })
           }
+        }
+        // Fill any slots that collided with already-seen non-stackables using distinct retries
+        var need = Math.max(0, targetCount - uniqueThisRoll.length)
+        for (var nd = 0; nd < need; nd++) {
+          var pick = drawOneMatching(rTable, true, seenNonStack, 14)
+          if (pick && pick.stack && !pick.isDup) {
+            seenNonStack[pick.key] = true
+            uniqueThisRoll.push({ stack: pick.stack, stage: rStage })
+          } else if (isSiege && rStage !== baseStage) {
+            var pickBase = drawOneMatching(lootTable, true, seenNonStack, 10)
+            if (pickBase && pickBase.stack && !pickBase.isDup) {
+              seenNonStack[pickBase.key] = true
+              uniqueThisRoll.push({ stack: pickBase.stack, stage: baseStage })
+            }
+          }
+        }
+        for (var u = 0; u < uniqueThisRoll.length; u++) {
+          chosenNonStackEntries.push(uniqueThisRoll[u])
         }
       }
     } else {
       for (var nsj = 0; nsj < nonStackables.length; nsj++) {
         if (Math.random() < M) {
-          finalStacks.push(nonStackables[nsj])
-          finalNonStack++
+          chosenNonStackEntries.push(nonStackables[nsj])
         }
       }
+    }
+
+    var applyAffix = isSiege && !(opts && opts.skipAffix) && IA.applySiegeAffixes
+    for (var ce = 0; ce < chosenNonStackEntries.length; ce++) {
+      var entryObj = chosenNonStackEntries[ce]
+      if (applyAffix) {
+        IA.applySiegeAffixes(entryObj.stack, entryObj.stage, !!(opts && opts.isVault), server)
+      }
+      finalStacks.push(entryObj.stack)
+      finalNonStack++
     }
 
     return {
@@ -191,6 +359,9 @@
       scaledStackables: scaledStackables,
       baseNonStack: baseNonStack,
       finalNonStack: finalNonStack,
+      previewN1: previewN1,
+      previewN2: previewN2,
+      duplicateNonStackCount: dupCount,
       ok: true
     }
   }
@@ -238,7 +409,10 @@
     var cx = Math.floor(x)
     var cy = IA.clampY(y)
     var cz = Math.floor(z)
-    var tableId = 'archipelago:chests/stage_' + st
+    var lootType = (extraOpts && extraOpts.lootType) ? String(extraOpts.lootType) : 'airdrop'
+    var tableId = (extraOpts && extraOpts.tableId)
+      ? String(extraOpts.tableId)
+      : (lootType === 'siege' ? ('archipelago:chests/siege_stage_' + st) : ('archipelago:chests/stage_' + st))
 
     // Clear any existing Lootr chest block entity first so Lootr assigns a fresh tileId UUID
     var targetPos = new BlockPos(cx, cy, cz)
@@ -276,6 +450,8 @@
     entry.putInt('stage', st)
     entry.putDouble('baseMult', Number(baseMult || 1.0))
     entry.putBoolean('isVault', !!isVault)
+    entry.putString('lootType', lootType)
+    entry.putString('table', tableId)
     entry.putString('label', String(label || ('Stage ' + st + ' Supply Crate')))
     entry.putString('openedBy', '')
 
@@ -480,14 +656,27 @@
           IA.logError('02_loot:parseVaultItems', e)
         }
         var deliveredStacks = 0
+        var seenLegacyNs = {}
         for (var vi = 0; vi < vaultItems.length; vi++) {
           var vItem = vaultItems[vi]
           if (!vItem || !vItem.id || vItem.count <= 0) continue
-          var rawV = Number(vItem.count) * totalM
-          var amtV = Math.floor(rawV) + (Math.random() < (rawV - Math.floor(rawV)) ? 1 : 0)
-          if (amtV > 0) {
-            player.give(Item.of(vItem.id, amtV))
-            deliveredStacks++
+          var sampleV = IA.buildSpecItemStack(vItem, 1)
+          if (!sampleV || sampleV.isEmpty()) continue
+          if (sampleV.getMaxStackSize() <= 1) {
+            var lk = IA.getNonStackKey(sampleV)
+            if (!seenLegacyNs[lk]) {
+              seenLegacyNs[lk] = true
+              if (IA.applySiegeAffixes) IA.applySiegeAffixes(sampleV, vItem.stage || stage, true, player.server)
+              player.give(sampleV)
+              deliveredStacks++
+            }
+          } else {
+            var rawV = Number(vItem.count) * totalM
+            var amtV = Math.floor(rawV) + (Math.random() < (rawV - Math.floor(rawV)) ? 1 : 0)
+            if (amtV > 0) {
+              player.give(IA.buildSpecItemStack(vItem, amtV))
+              deliveredStacks++
+            }
           }
         }
         player.tell('§6[War Vault Cash-Out] §eDelivered §f' + deliveredStacks + ' §ebanked stacks at §f' + totalM.toFixed(2) + 'x §7(M_vault ' + baseMult.toFixed(2) + 'x × Personal ' + mAll.toFixed(2) + 'x)!')
@@ -498,23 +687,24 @@
       if (!provider || !provider.canPlayerOpen(player)) return
 
       var savedData = LootrAPI.getData(provider)
-      if (savedData != null && savedData.getInventory(player) != null) return
+      if (savedData != null && savedData.getInventory(player.getUUID()) != null) return
 
       entry.putString('openedBy', openedStr ? (openedStr + ',' + uuidStr) : uuidStr)
       chestsTag.put(key, entry)
       sdata.put('ia_loot_chests', chestsTag)
 
-      if (Math.abs(totalM - 1.0) <= 0.001) return
-
+      var savedLootType = entry.contains('lootType') ? String(entry.getString('lootType')) : 'airdrop'
+      var savedTable = entry.contains('table') ? String(entry.getString('table')) : ''
       var lootTableKey = provider.getInfoLootTable()
       if (!lootTableKey) {
-        lootTableKey = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse('archipelago:chests/stage_' + stage))
+        var fallbackTable = savedTable || (savedLootType === 'siege' ? ('archipelago:chests/siege_stage_' + stage) : ('archipelago:chests/stage_' + stage))
+        lootTableKey = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(fallbackTable))
       }
 
       var inv = LootrAPI.getInventory(provider, player, EmptyLootFiller.INSTANCE, null)
       if (!inv) return
 
-      var rolled = IA.rollScaledStageLoot(player.server, player.level, lootTableKey, provider.getInfoVec(), player, totalM)
+      var rolled = IA.rollScaledStageLoot(player.server, player.level, lootTableKey, provider.getInfoVec(), player, totalM, { lootType: savedLootType, isVault: isVault })
       if (rolled.ok) {
         var fillRes = IA.fillContainerWithScaledLoot(inv, rolled.stacks)
         try {
@@ -534,7 +724,7 @@
           player.inventoryMenu.broadcastChanges()
         }
 
-        var modeLabel = isVault ? 'War Vault' : 'Supply Crate'
+        var modeLabel = isVault ? 'War Vault' : (savedLootType === 'siege' ? 'Siege Spoils' : 'Supply Crate')
         player.tell(
           '§6[' + modeLabel + '] §eStage §f' + stage + ' §eloot scaled to §f' + totalM.toFixed(2) +
           'x §7(Base ' + baseMult.toFixed(2) + 'x × Personal ' + mAll.toFixed(2) + 'x) — ' +

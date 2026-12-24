@@ -107,6 +107,7 @@
 
   IA.resetZombieScale = function (entity) {
     if (!entity || entity.level.clientSide || entity.isPlayer()) return
+    if (entity.tags && entity.tags.contains('ia_siege_heavy_miner')) return
     if (!IA.isZombieScaleLocked(String(entity.type))) return
     var inst = IA.getAttributeHolder(entity, ATTR_SCALE)
     if (!inst) return
@@ -292,7 +293,7 @@
 
   IA.isSiegeDropSuppressedEntity = function (ent) {
     if (!ent || ent.isPlayer()) return false
-    if (ent.tags && (ent.tags.contains('ia_siege_mob') || ent.tags.contains('ia_garrison_captain'))) return true
+    if (ent.tags && (ent.tags.contains('ia_siege_mob') || ent.tags.contains('ia_garrison_captain') || ent.tags.contains('ia_siege_objective'))) return true
     var mInfo = IA.activeMobs ? IA.activeMobs[String(ent.uuid)] : null
     if (mInfo && mInfo.teamId != null) return true
     if (IA.activeSiegeNight && IA.isHostileEntity(ent) && IA.findNearestActiveSiegeFort(ent.level, ent.x, ent.z, 128) != null) {
@@ -310,7 +311,7 @@
     for (var i = 0; i < list.size(); i++) {
       var e = list.get(i)
       if (!e || !e.isAlive() || e.isPlayer()) continue
-      if (e.tags && (e.tags.contains('ia_encounter_mob') || e.tags.contains('ia_siege_mob') || e.tags.contains('ia_garrison_captain') || e.tags.contains('ia_boss_mob') || e.tags.contains('ia_fort_core_anchor'))) continue
+      if (e.tags && (e.tags.contains('ia_encounter_mob') || e.tags.contains('ia_siege_mob') || e.tags.contains('ia_garrison_captain') || e.tags.contains('ia_boss_mob') || e.tags.contains('ia_fort_core_anchor') || e.tags.contains('ia_siege_objective'))) continue
       if (e.hasCustomName()) continue
       if (IA.isHostileEntity(e)) {
         toDiscard.push(e)
@@ -549,10 +550,6 @@
 
     level.addFreshEntity(ent)
 
-    if (opts && opts.siegeRole === 'miner' && (ent instanceof Mob) && IA.applyNativeMinerAI) {
-      IA.applyNativeMinerAI(ent, true)
-    }
-
     if (isStandardZombie && IA.applyStagedZombieGear && (ent instanceof Mob)) {
       IA.applyStagedZombieGear(ent, {
         stage: snap ? snap.sEff : null,
@@ -562,7 +559,7 @@
         preservePreEquipped: !!(opts && opts.equipment)
       })
     }
-    if (isSiegeMob && !(opts && opts.siegeRole === 'miner') && (ent instanceof Mob) && IA.applyNativeAxeMinerAI) {
+    if (isSiegeMob && !(opts && (opts.siegeRole === 'miner' || opts.siegeRole === 'heavy_miner' || opts.siegeRole === 'thrasher_breaker')) && (ent instanceof Mob) && IA.applyNativeAxeMinerAI) {
       IA.applyNativeAxeMinerAI(ent, true, snap ? snap.sEff : 1)
     }
     IA.resetZombieScale(ent)
@@ -1091,11 +1088,19 @@
       var act = source ? source.getActual() : null
 
       if (entity.tags && entity.tags.contains('ia_siege_mob')) {
-        if ((act && act.tags && act.tags.contains('ia_siege_mob')) || (imm && imm.tags && imm.tags.contains('ia_siege_mob'))) {
+        if ((act && act.tags && (act.tags.contains('ia_siege_mob') || act.tags.contains('ia_siege_objective'))) ||
+            (imm && imm.tags && (imm.tags.contains('ia_siege_mob') || imm.tags.contains('ia_siege_objective')))) {
           shouldCancel = true
           if (act instanceof Mob && act.getTarget() === entity) {
             act.setTarget(null)
           }
+          return
+        }
+      }
+      if (entity.tags && entity.tags.contains('ia_siege_objective')) {
+        if ((act && act.tags && (act.tags.contains('ia_siege_mob') || act.tags.contains('ia_siege_objective'))) ||
+            (imm && imm.tags && (imm.tags.contains('ia_siege_mob') || imm.tags.contains('ia_siege_objective')))) {
+          shouldCancel = true
           return
         }
       }
@@ -1125,6 +1130,10 @@
       var isIndirectProj = (imm != null && imm !== act)
       var isProjectile = source && (dmgType.indexOf('arrow') !== -1 || dmgType.indexOf('bullet') !== -1 || dmgType.indexOf('tacz') !== -1 || isIndirectProj)
       if (isProjectile) {
+        if (entity.tags && entity.tags.contains('ia_siege_heavy_miner') && typeId !== 'born_in_chaos_v1:skeleton_thrasher') {
+          event.setDamage(event.getDamage() * 0.70)
+          dmg = event.getDamage()
+        }
         if (typeId === 'rottencreatures:immortal') {
           event.setDamage(dmg * 0.75)
         } else if (typeId.startsWith('rottencreatures:')) {
@@ -1307,5 +1316,17 @@
         IA.scheduledTasks = remainingTasks
       })
     }
+  })
+
+  // Disable Born in Chaos seasonal/Christmas mob gear & events on world load
+  ServerEvents.loaded(function (event) {
+    IA.safeCall('00_core:disableSeasonalEvents', function () {
+      var srv = event.server
+      srv.runCommandSilent('gamerule seasonalEvents false')
+      srv.runCommandSilent('gamerule chillingHorrorEvent false')
+      srv.runCommandSilent('gamerule halloweenEvent false')
+      srv.runCommandSilent('gamerule chaoticSpringEvent false')
+      srv.runCommandSilent('gamerule krampusSpawn false')
+    })
   })
 })()

@@ -74,14 +74,25 @@
     }
 
     // Slot 4: Fort Core Status
-    container.setItem(4, btn('minecraft:beacon', 1, '§6§lFrontier Fort Core', [
+    var coreLore = [
       '§7Status: ' + statusText,
       '§7Core Integrity: §f' + Math.max(0, integ) + '%',
       '§7Location: §f' + fort.x + ', ' + fort.y + ', ' + fort.z + ' §8(7x7 claim: 3x3 buildable)',
       '§7Biome: §b' + biomeStr,
       '§7Fort Wins: §a' + (fort.wins || 0) + ' §7| Pending Siege: §f' + (fort.pendingSiege ? 'Yes' : 'No'),
       '§7World Day: §f' + worldDay + (meta && meta.nextSiegeDay > 0 ? (' §7| Next Siege: §eDay ' + meta.nextSiegeDay) : '')
-    ], !!siege))
+    ]
+    if (siege && siege.objectives) {
+      var oKeys4 = Object.keys(siege.objectives)
+      if (oKeys4.length > 0) {
+        coreLore.push('§cActive Objectives: §f' + oKeys4.length)
+        for (var oi4 = 0; oi4 < oKeys4.length && oi4 < 3; oi4++) {
+          var ob4 = siege.objectives[oKeys4[oi4]]
+          coreLore.push('§8- §e' + ob4.type.toUpperCase() + ' §f(' + ob4.x + ', ' + ob4.z + ')')
+        }
+      }
+    }
+    container.setItem(4, btn('minecraft:beacon', 1, '§6§lFrontier Fort Core', coreLore, !!siege))
 
     // Slot 11: OPAC Factory Tier
     var tierLore = [
@@ -138,24 +149,24 @@
     }
     container.setItem(15, btn('minecraft:firework_rocket', 1, '§6War Vault Cash-Out', cashLore, fort.cashoutEndTick > gameTime))
 
-    // Slot 20: Block Salvage Vault (CLICKABLE)
+    // Slot 20: Fort Auto-Restoration (plus legacy Salvage Vault access if old items exist)
+    var damagedCount = fort.damagedBlocks ? Object.keys(fort.damagedBlocks).length : 0
     var salvageItems = fort.salvageItems || []
     var totalSalvageQty = 0
     for (var sv = 0; sv < salvageItems.length; sv++) totalSalvageQty += (salvageItems[sv].count || 0)
     var salvageLore = [
-      '§7Stored Block Types: §f' + salvageItems.length + ' §7(' + totalSalvageQty + ' blocks)',
-      '§7Collects all Fort blocks broken or exploded',
-      '§7during sieges with zero floor drops.'
+      '§7Queued Rebuild Blocks: §f' + damagedCount,
+      '§7Broken Fort blocks auto-restore back',
+      '§7into the world on Siege Victory.'
     ]
-    if (siege) {
-      salvageLore.push('§cLocked during active Telegraph / Siege!')
-      salvageLore.push('§7Collect broken blocks once the siege ends.')
-    } else if (salvageItems.length === 0) {
-      salvageLore.push('§aNo broken blocks stored.')
-    } else {
-      salvageLore.push('§e» Click to open Block Salvage Vault & claim!')
+    if (salvageItems.length > 0) {
+      salvageLore.push('§8Legacy Salvage Vault: §f' + totalSalvageQty + ' §8block(s)')
+      if (!siege) salvageLore.push('§e» Click to claim legacy salvaged blocks!')
+      else salvageLore.push('§cLegacy claim locked during siege.')
+    } else if (damagedCount === 0) {
+      salvageLore.push('§aFort structure intact.')
     }
-    container.setItem(20, btn('minecraft:barrel', 1, '§e§lBlock Salvage Vault', salvageLore, !siege && salvageItems.length > 0))
+    container.setItem(20, btn('minecraft:barrel', 1, '§e§lFort Auto-Restoration', salvageLore, damagedCount > 0 || (!siege && salvageItems.length > 0)))
 
     // Slot 22: Solo Siege Opt-In Toggle (CLICKABLE)
     var soloOn = !!IA.soloOptIn[fort.teamId]
@@ -223,6 +234,16 @@
       if (elig.length > 0) {
         var preview = elig.slice(0, 3).map(function (e) { return e.name }).join(', ')
         teleLore.push('§8Sample: ' + preview + (elig.length > 3 ? '...' : ''))
+      }
+    }
+    if (siege && siege.objectives) {
+      var oKeys40 = Object.keys(siege.objectives)
+      if (oKeys40.length > 0) {
+        teleLore.push('§cSally-Out Objectives: §f' + oKeys40.length)
+        for (var oi40 = 0; oi40 < oKeys40.length && oi40 < 4; oi40++) {
+          var ob40 = siege.objectives[oKeys40[oi40]]
+          teleLore.push('§8- §e' + ob40.type.toUpperCase() + ' §7@ §f' + ob40.x + ', ' + ob40.z)
+        }
       }
     }
     container.setItem(40, btn('minecraft:compass', 1, '§bSiege & Biome Telemetry', teleLore, false))
@@ -334,6 +355,11 @@
             return
           }
           if (slot === 20) {
+            if (!fort.salvageItems || fort.salvageItems.length === 0) {
+              var dmgCnt = fort.damagedBlocks ? Object.keys(fort.damagedBlocks).length : 0
+              sp.tell('§e[Fort Auto-Restoration] §7' + dmgCnt + ' damaged block(s) queued to rebuild automatically on Siege Victory.')
+              return
+            }
             if (IA.activeSieges[fort.teamId]) {
               sp.tell('§c[Block Salvage Vault] §7Locked during active Telegraph / Siege! Collect broken blocks after the siege.')
               return
@@ -514,7 +540,7 @@
             var kept = []
             for (var i = 0; i < liveStacks.length; i++) {
               var s = liveStacks[i]
-              if (!s || (!s.id && !s.gunId && !s.ammoId && !s.attachmentId) || s.count <= 0) continue
+              if (!s || (!s.id && !s.gunId && !s.ammoId && !s.attachmentId && !s.throwableId) || s.count <= 0) continue
               var itemStack = IA.buildSpecItemStack ? IA.buildSpecItemStack(s, s.count) : ChestGuiMenu.createItem(String(s.id), s.count)
               inv.add(itemStack)
               var rem = itemStack.getCount()
@@ -525,6 +551,9 @@
                 if (s.fireMode) remObj.fireMode = s.fireMode
                 if (s.ammoId) remObj.ammoId = s.ammoId
                 if (s.attachmentId) remObj.attachmentId = s.attachmentId
+                if (s.throwableId) remObj.throwableId = s.throwableId
+                if (s.stage) remObj.stage = s.stage
+                if (s.applySiegeAffix) remObj.applySiegeAffix = true
                 kept.push(remObj)
               }
             }

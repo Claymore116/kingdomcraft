@@ -6,7 +6,7 @@ hash = "9e10257ba04396b468105bc7bd3ada38bb23fccf5d7e1deea5a972b856036bd2"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "c2184a2655a26eaf70f6e40b44123f56dedf1d0df6d679f5013d6cb91e8624d3"
+hash = "936be17ef735429d3fb3896aff19f73d903341df89e76f0b538e4e4a36b18f25"
 
 [[files]]
 file = "config/aeroclaims-server.toml"
@@ -53,8 +53,12 @@ file = "config/badmobs-common.toml"
 hash = "d1304b22a4bc16aa001d9bf8f4eb7d6e446aafcea038571f360d3e3bc6ab7004"
 
 [[files]]
+file = "config/borderline.json"
+hash = "6a1073faf9f562886be40a4a0189b23d3153604dd1a55478b613cb888743f2c6"
+
+[[files]]
 file = "config/c2me.toml"
-hash = "f56d374919545adce119d868c056b8b51c47daba7fd6731cbd2573d45c57d51d"
+hash = "6be6e0e8fc6e367742846a3e6a7ac18dab4129547658d15f3165ffa4f6240c1d"
 
 [[files]]
 file = "config/catalyst-client.toml"
@@ -75,6 +79,10 @@ hash = "11f67eaaaade5ade5e2b5382fdffb6550104b666b8676536783739cb79ccf0ef"
 [[files]]
 file = "config/create_submarine-common.toml"
 hash = "0ca7b141faa16a52b49b71de5dd1ee7a4b0cb7dd45c2af561fcbf91503d99d4d"
+
+[[files]]
+file = "config/createaddition-common.toml"
+hash = "c369dc3f0ae2f4d46ac37cdcc24ac631e6e6c56cbd5dfd9b075d617ea570d3f1"
 
 [[files]]
 file = "config/crush_depth-client.toml"
@@ -143,6 +151,54 @@ hash = "113b243281bef46c6d93a7d8981e937d3d00c9abdaf2753eadc66d0af85fb17d"
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_security/pack.mcmeta"
 hash = "c68c697894a40a068ad9e7c078fbd0f83021fa65e81b52a7dc81e91a39942bdf"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_1.json"
+hash = "feba733c5994764d15907bdc78bd59c4cb118ea09ce47ddb3fc38aa8cff19ab2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_10.json"
+hash = "ed19525e7f8f31165f2d292c7ee6777beef32342067a7cce44e4a37d416fe5a2"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_11.json"
+hash = "d3e67cd559f40123313a7b08706e90b869bb70ed2c4a2211600bfc8c0bff9311"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_12.json"
+hash = "f375a5ee481c7d326393cea49aa26e06607b39e3c4b3a03d6eb6ff83fec42781"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_2.json"
+hash = "e25a0531ca253c11e7eeca177f0409af9c7a2785c7133733074a5fa853ffad33"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_3.json"
+hash = "0f2e5edc8dac230e70e22c7e62dbc44d27778e5d29027fd23285158df2c9ae4b"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_4.json"
+hash = "e4eb2fa4b2585bd4820e8a05a1375f6ae97b4077177b358fd99b19eca0b6e26a"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_5.json"
+hash = "8253a7a6054d66796a671a6f86243c0db280326ef5c57904f062257039d8a057"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_6.json"
+hash = "290662da12a0ecaba097908da48030b6de44e6d448bccf6948872ece88f0cdfb"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_7.json"
+hash = "05ff3fcbd3ec56e802266a08446b97216a59f7d4798db7d32a8bdf9959629323"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_8.json"
+hash = "87574fca9960c018c4cb9b708a3c4b5303fff6f7afa1635990e351f11f99e805"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/siege_stage_9.json"
+hash = "2cb6abe14402c631864f07c84c427dfa3ab8f8534320b7c9cfe666b6b923bb2e"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_skills/data/archipelago/loot_table/chests/stage_1.json"
@@ -893,12 +949,24 @@ file = "config/progressivestages/stages/stage_9/stage.toml"
 hash = "e49dc12b1647848d956ac97e0144375e19a3b2f5d830f38daf8cc9b7423abe69"
 
 [[files]]
+file = "config/respawningstructures.json"
+hash = "7af1594df9c19434194619ffb71888f566df523d29f1a7269655b0f28b5d235d"
+
+[[files]]
 file = "config/rks_airdrops.json"
 hash = "3455e0bbfc8ca052ed484a7262e075b7ae3341d2c063d71ff9fa92c2070ae318"
 
 [[files]]
 file = "config/seedgen.json"
 hash = "846f0c57c6064831b93f7b372e2ad1dda39144fc40668b5491ebf3b2e8244144"
+
+[[files]]
+file = "config/servercore/config.yml"
+hash = "8071f6a53d3c97f79ecbe54a9dec4e04c1b58fe5b4eb9d421043c125d00dc0da"
+
+[[files]]
+file = "config/servercore/optimizations.yml"
+hash = "63ba7034fdf1f45f1b40798d3212f8d838f7c299fbe5795075fbafe1e2265192"
 
 [[files]]
 file = "config/sparsestructures.json5"
@@ -929,6 +997,10 @@ file = "config/tectonic.json"
 hash = "257978b02afcee8da841a3c44ee04fbc268207a126f30309277a8e645684fa77"
 
 [[files]]
+file = "config/voicechat/voicechat-server.properties"
+hash = "029d2648e29b36e77319b7d953493f7b1162deb0119dce47d8abe21bf24b716a"
+
+[[files]]
 file = "defaultconfigs/create_submarine-server.toml"
 hash = "55657c6e3dd0742f58f6fb642c1e553b0498ace3bd5a8610e39208000b61bcfd"
 
@@ -946,7 +1018,7 @@ hash = "df46a5a3e2fa49c9a5041f8bbce120734fafa714aefc6b258de31dd6968e1464"
 
 [[files]]
 file = "kubejs/server_scripts/00_ia_core.js"
-hash = "9d9ee1f460c3f74e22d587855c11f39fd09ce842c54af44d555585c131504f0f"
+hash = "6d8e1982dca13b7c91ad4b2a3db4a7b9cbc598926928e6402cbafcc14a4a100a"
 
 [[files]]
 file = "kubejs/server_scripts/01_ia_difficulty_progression.js"
@@ -958,35 +1030,39 @@ hash = "ce6e824dc4dbe59d71577ee8dee4731c8bd2b956e11547f851b7ef4499429f1c"
 
 [[files]]
 file = "kubejs/server_scripts/01c_ia_zombie_gear.js"
-hash = "bea2ee580bd0fc5ae2a116b5e2ff6bb6d9e4e02cc95c6341b8f7bc9f547fccd7"
+hash = "6c13f001b86544026ec95889aed691df98eaffd2eb4c11fb3d4add856ca41707"
 
 [[files]]
 file = "kubejs/server_scripts/02_ia_loot_system.js"
-hash = "714975ef5124bac8be52bfdaab5b4851a77e4210c0bc854780b41e7de616a22a"
+hash = "dcd07769bfb9d387d569dad050895d032c6a0f9928f779a1a4ef6d2d298ab91b"
+
+[[files]]
+file = "kubejs/server_scripts/02b_ia_siege_affixes.js"
+hash = "f9498d2b63edfa7c4d900a2d00255adf9633180f2ff51efc99533d70b2f2cdf3"
 
 [[files]]
 file = "kubejs/server_scripts/03_ia_encounters.js"
-hash = "ac26e42df9c7b4e147ea2b2992fe6d7fa3da2e5135b6b3d8d45640cfda6d3ea1"
+hash = "1141ac74cc5ccd5b3d537ee5d7f288b5d5b46c294bba181a2023dfa1b95ddedc"
 
 [[files]]
 file = "kubejs/server_scripts/04_ia_siege_fort.js"
-hash = "d685078999b6576855dacf0d900ffb2c4d8b6dada507e0bd92345732293b2fbb"
+hash = "d7511c2a7c59fef7606c4bcec41dd428030c1f5b3cbd4254073738d7f574ebc5"
 
 [[files]]
 file = "kubejs/server_scripts/04b_ia_fort_menu.js"
-hash = "964b6198252f1e7dcdec363803e3158db97875e8b4d918ff802df141d1ab9555"
+hash = "c84eceb0aa0ef1c2107e9b85468530909006c319372b1694e6df0a446cc85ea1"
 
 [[files]]
 file = "kubejs/server_scripts/04c_ia_siege_breach_ice.js"
-hash = "3e9efdb1f38a414e717ed1479f7a11faea8d660ed321214c10b8a7537a910f7c"
+hash = "a896b4da42f22196443b4d78c1aa50acb74b20d270bfefa095a3f4350e6d350d"
+
+[[files]]
+file = "kubejs/server_scripts/04d_ia_siege_mechanics.js"
+hash = "6bfc3a109d8a16656521a3c6c8a55a3d4c337577b5c160c98a04f5fe0d6fd92a"
 
 [[files]]
 file = "kubejs/server_scripts/05_ia_airdrops.js"
 hash = "850b23ff0dfbb0831e38c0120a60f17a50dcbda125fe99ec3e012040f900a02f"
-
-[[files]]
-file = "kubejs/server_scripts/06_ia_wandering_raids.js"
-hash = "86021aebe86822fdd6f287efea63a69855cca533f770e10bfba43b7dbd2d22ab"
 
 [[files]]
 file = "kubejs/server_scripts/07_ia_skill_synergies.js"
@@ -994,7 +1070,7 @@ hash = "6cead6b03eed769198ebe68cede6b385cd09d1de14e7d2b797c00792fca4f69a"
 
 [[files]]
 file = "kubejs/server_scripts/08_ia_commands.js"
-hash = "d3e95b48b6b00bf854545586db464c88bae44c6d23440ec7d3aa24fd4b4aa958"
+hash = "4b0dc536b0216e0102912e53cbec27da8999ac7e3759df01b06d5675dd6ba3c0"
 
 [[files]]
 file = "kubejs/server_scripts/anti_exploits.js"
@@ -1003,6 +1079,10 @@ hash = "46e744ce6584bbbda8cd34201c4ce96e0d547d401c0638fe54a1c3fb3f7a6a41"
 [[files]]
 file = "kubejs/server_scripts/aquatic_mob_cap.js"
 hash = "1900d16544386decf37bc464278b129dde891411adac1c4b93714d3a22eebf4f"
+
+[[files]]
+file = "kubejs/startup_scripts/ia_block_balance.js"
+hash = "8f089f56eccedf1d1f15ac902a8a85a6d302d2badaeb93405aad30023895e765"
 
 [[files]]
 file = "kubejs/startup_scripts/ia_items.js"
@@ -1065,7 +1145,7 @@ metafile = true
 
 [[files]]
 file = "mods/archipelago_caves_fix-1.0.0.jar"
-hash = "f1937923a64ebcd935c2463547da82dc3d39e86478a40eb95a6c4839a1804033"
+hash = "51b2e5e617dbc776f31cb914dad34438933f433b4e112db3cfd1889b8f56649f"
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
@@ -1094,7 +1174,7 @@ metafile = true
 
 [[files]]
 file = "mods/better-advanced-tooltips.pw.toml"
-hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
+hash = "d9f912d43efb74c5ed07a3a9ef1cb078cec2bcdf369e05637d698e84f1fb67d6"
 metafile = true
 
 [[files]]

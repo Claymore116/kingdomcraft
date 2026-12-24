@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "skipWhenUnbounded": true,
+  "nether": {
+    "enabled": true,
+    "sizeScale": 0.125,
+    "centerScale": 1.0
+  },
+  "end": {
+    "enabled": true,
+    "sizeScale": 0.5,
+    "centerScale": 1.0
+  }
+}

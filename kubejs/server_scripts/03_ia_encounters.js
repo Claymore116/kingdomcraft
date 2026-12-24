@@ -77,6 +77,7 @@
       id: 8, slug: 'pharaohs_toll', name: "Pharaoh's Toll", tier: 'T2',
       minStage: 2, maxStage: 7, minDiff: 30, flags: [], biomeTag: 'archipelago:hot_south_biomes',
       special: null,
+      siegeConfig: { objectives: ['obelisk'] },
       waves: [
         [{ id: 'rottencreatures:mummy', count: 6 }, { id: 'rottencreatures:scarab', count: 5 }],
         [{ id: 'cataclysm:koboleton', count: 6 }, { id: 'cataclysm:wadjet', count: 1, boss: true }]
@@ -133,6 +134,7 @@
       id: 14, slug: 'ironclad_incursion', name: 'Ironclad Incursion', tier: 'T3',
       minStage: 5, maxStage: 12, minDiff: 150, flags: ['flag_ancient_factory'], biomeTag: null,
       special: null,
+      siegeConfig: { objectives: ['mortar', 'emp'] },
       waves: [
         [{ id: 'cataclysm:the_watcher', count: 5 }, { id: 'born_in_chaos_v1:skeleton_demoman', count: 3, role: 'breacher' }],
         [{ id: 'cataclysm:the_watcher', count: 4 }, { id: 'cataclysm:the_prowler', count: 2, boss: true }]
@@ -202,12 +204,59 @@
       id: 21, slug: 'archipelago_zero', name: 'Operation: Archipelago Zero', tier: 'T4',
       minStage: 12, maxStage: 12, minDiff: 295, flags: ['flag_celestech'], biomeTag: null,
       special: null,
+      siegeConfig: { modifiers: ['orbital_drop'], objectives: ['mortar', 'emp'] },
       waves: [
         [{ id: 'born_in_chaos_v1:fallen_chaos_knight', count: 6, role: 'elite' }, { id: 'born_in_chaos_v1:skeleton_demoman', count: 4, role: 'breacher' }],
         [{ id: 'cataclysm:the_watcher', count: 6 }, { id: 'cataclysm:ignited_revenant', count: 4 }],
         [{ id: 'cataclysm:the_prowler', count: 2, boss: true }, { id: 'cataclysm:ignited_berserker', count: 2 }],
         [{ id: 'cataclysm:aptrgangr', count: 1, boss: true }, { id: 'cataclysm:kobolediator', count: 2, boss: true }],
         [{ id: 'cataclysm:the_harbinger', count: 1, boss: true }, { id: 'cataclysm:the_prowler', count: 1, boss: true }]
+      ]
+    },
+
+    // --- QA / Showcase Test Siege (excluded from random pools) ---
+    {
+      id: 25, slug: 'siege_showcase_test', name: 'Siege Mechanics Showcase (Test)', tier: 'TEST',
+      minStage: 1, maxStage: 12, minDiff: 0, flags: [], biomeTag: null,
+      special: null,
+      testOnly: true,
+      siegeConfig: {
+        rollRandomModifiers: false,
+        injectDefaultSpecialists: false,
+        exactCounts: true,
+        requireObjectiveKillForWave: false,
+        waveObjectives: {
+          5: ['mortar'],
+          6: ['obelisk'],
+          7: ['emp']
+        },
+        waveModifiers: {
+          8: ['orbital_drop']
+        }
+      },
+      waves: [
+        // Wave 1: Normal Miners / Sappers
+        [{ id: 'minecraft:zombie', count: 3, role: 'miner' }],
+        // Wave 2: Skeleton Demomen
+        [{ id: 'born_in_chaos_v1:skeleton_demoman', count: 3, role: 'demoman' }],
+        // Wave 3: Siege Builders (auto-decaying bridges & ramps)
+        [{ id: 'minecraft:zombie', count: 3, role: 'builder' }],
+        // Wave 4: Heavy 3x3 Miners (Zombie Bruiser, Pumpkin Bruiser & Skeleton Thrasher)
+        [
+          { id: 'born_in_chaos_v1:zombie_bruiser', count: 1, role: 'heavy_miner' },
+          { id: 'born_in_chaos_v1:pumpkin_bruiser', count: 1, role: 'heavy_miner' },
+          { id: 'born_in_chaos_v1:skeleton_thrasher', count: 1, role: 'thrasher_breaker' }
+        ],
+        // Wave 5: Ballistic Lobbers + 6 zombies to throw
+        [{ id: 'born_in_chaos_v1:zombie_bruiser', count: 3, role: 'lobber' }, { id: 'minecraft:zombie', count: 6 }],
+        // Wave 6: External Siege Mortar
+        [{ id: 'minecraft:zombie', count: 3 }],
+        // Wave 7: External Necrotic Obelisk
+        [{ id: 'minecraft:zombie', count: 3 }],
+        // Wave 8: External EMP Jammer
+        [{ id: 'minecraft:zombie', count: 3 }],
+        // Wave 9: Helldivers Orbital Drop-Pods
+        [{ id: 'minecraft:zombie', count: 4 }, { id: 'born_in_chaos_v1:skeleton_demoman', count: 2, role: 'demoman' }]
       ]
     }
   ]
@@ -237,6 +286,7 @@
     var eligible = []
     for (var i = 0; i < ENCOUNTERS.length; i++) {
       var enc = ENCOUNTERS[i]
+      if (enc.testOnly) continue
       if (snap.sEff < enc.minStage) continue
       if (snap.dEff < enc.minDiff) continue
       var flagOk = true
@@ -270,7 +320,9 @@
     if (!level || !wave) return
 
     var snap = inst.snapshot
-    var countMult = (inst.countMultOverride || 1.0) * snap.waveCountMult
+    var sCfg = enc.siegeConfig || {}
+    var exactCounts = !!sCfg.exactCounts
+    var countMult = exactCounts ? 1.0 : ((inst.countMultOverride || 1.0) * snap.waveCountMult)
     var radius = enc.special === 'triangle_bosses' ? 28 : 24
     inst.waveTotal = 0
     inst.glowApplied = false
@@ -279,10 +331,17 @@
     var waveMiners = 0
     var waveBreachers = 0
     var isSiege = inst.source === 'siege'
+    var siege = (isSiege && inst.teamId && IA.activeSieges) ? IA.activeSieges[inst.teamId] : null
+    var useOrbital = isSiege && siege && IA.hasSiegeModifier && IA.hasSiegeModifier(siege, 'orbital_drop', waveIndex)
+    var assaultVec = (isSiege && !useOrbital && IA.pickAssaultVector) ? IA.pickAssaultVector(siege) : null
     var siegeNormals = []
     var siegeBosses = []
 
     var pickId = IA.getMinerPickaxeForStage ? IA.getMinerPickaxeForStage(snap.sEff) : 'minecraft:wooden_pickaxe'
+
+    if (isSiege && siege && IA.onSiegeWaveStartMechanics) {
+      IA.onSiegeWaveStartMechanics(inst.server, level, inst.fort, siege, inst, waveIndex)
+    }
 
     function shuffleArray(arr) {
       for (var i = arr.length - 1; i > 0; i--) {
@@ -299,17 +358,113 @@
         var az = inst.z + Math.sin(angle) * dist
         return { x: ax, y: IA.clampY(Math.max(inst.y + 8, 380)), z: az }
       }
-      if (isSiege && inst.fort && IA.pickFortRingSpawnPos) {
-        return IA.pickFortRingSpawnPos(level, inst.fort)
+      if (isSiege && inst.fort) {
+        if (assaultVec && IA.pickDirectionalFortRingPos) {
+          var isFlank = Math.random() < 0.30
+          return IA.pickDirectionalFortRingPos(level, inst.fort, assaultVec, isFlank)
+        }
+        if (IA.pickFortRingSpawnPos) {
+          return IA.pickFortRingSpawnPos(level, inst.fort)
+        }
       }
       var fx = inst.x + Math.cos(angle) * dist
       var fz = inst.z + Math.sin(angle) * dist
       return { x: fx, y: findSurfaceY(level, fx, inst.y, fz), z: fz }
     }
 
+    function buildSpecialistSpec(roleName, entityId, sx, sy, sz) {
+      var tags = ['ia_siege_mob']
+      if (inst.teamId) tags.push('ia_siege_team_' + inst.teamId)
+      if (IA.isStandardZombieClass && IA.isStandardZombieClass(entityId)) tags.push('ia_standard_zombie')
+
+      var opts = {
+        encounterId: inst.id,
+        wave: waveIndex + 1,
+        isBoss: false,
+        snapshot: snap,
+        tags: tags,
+        teamId: inst.teamId,
+        siegeRole: roleName,
+        siegeAggro: true
+      }
+
+      if (roleName === 'miner') {
+        tags.push('ia_siege_miner')
+        opts.equipment = { mainhand: pickId }
+        waveMiners++
+      } else if (roleName === 'demoman') {
+        tags.push('ia_siege_demoman')
+        waveBreachers++
+      } else if (roleName === 'builder') {
+        tags.push('ia_siege_builder')
+        opts.customName = '§eSiege Builder'
+        opts.equipment = { offhand: 'minecraft:scaffolding', head: 'minecraft:golden_helmet' }
+      } else if (roleName === 'thrasher_breaker' || (roleName === 'heavy_miner' && entityId === 'born_in_chaos_v1:skeleton_thrasher')) {
+        tags.push('ia_siege_heavy_miner')
+        tags.push('ia_siege_3x3_breaker')
+        opts.siegeRole = 'thrasher_breaker'
+        waveMiners++
+      } else if (roleName === 'heavy_miner') {
+        tags.push('ia_siege_heavy_miner')
+        tags.push('ia_siege_3x3_breaker')
+        opts.customName = '§c§lHeavy Siege Miner'
+        if (entityId === 'born_in_chaos_v1:zombie_bruiser' || entityId === 'born_in_chaos_v1:pumpkin_bruiser') {
+          opts.extraHpMult = 1.5
+        } else {
+          opts.extraHpMult = 2.0
+          var hmPick = snap.sEff >= 5 ? 'minecraft:netherite_pickaxe' : (snap.sEff >= 3 ? 'minecraft:diamond_pickaxe' : 'minecraft:iron_pickaxe')
+          var hmTier = snap.sEff >= 5 ? 'netherite' : 'iron'
+          opts.equipment = {
+            mainhand: hmPick,
+            head: 'minecraft:' + hmTier + '_helmet',
+            chest: 'minecraft:' + hmTier + '_chestplate',
+            legs: 'minecraft:' + hmTier + '_leggings',
+            feet: 'minecraft:' + hmTier + '_boots'
+          }
+        }
+        waveMiners++
+      } else if (roleName === 'lobber') {
+        tags.push('ia_siege_lobber')
+        opts.customName = '§dSiege Lobber'
+        opts.extraHpMult = 0.6
+        opts.equipment = { head: 'minecraft:iron_helmet' }
+      }
+
+      return { entityId: entityId, x: sx, y: sy, z: sz, opts: opts }
+    }
+
+    function applyHeavyMinerAttrs(ent) {
+      if (!ent || !IA.addAttrMod) return
+      var eType = String(ent.type)
+      if (eType === 'born_in_chaos_v1:skeleton_thrasher') return
+      if (eType === 'born_in_chaos_v1:zombie_bruiser' || eType === 'born_in_chaos_v1:pumpkin_bruiser') {
+        IA.addAttrMod(ent, 'minecraft:generic.armor', 'ia_hm_armor', 6.0, 'addition')
+        IA.addAttrMod(ent, 'minecraft:generic.knockback_resistance', 'ia_hm_kb', 0.8, 'addition')
+        IA.addAttrMod(ent, 'minecraft:generic.movement_speed', 'ia_hm_slow', -0.15, 'multiply_base')
+        return
+      }
+      IA.addAttrMod(ent, 'minecraft:generic.armor', 'ia_hm_armor', 8.0, 'addition')
+      IA.addAttrMod(ent, 'minecraft:generic.knockback_resistance', 'ia_hm_kb', 0.8, 'addition')
+      IA.addAttrMod(ent, 'minecraft:generic.movement_speed', 'ia_hm_slow', -0.25, 'multiply_base')
+      var scInst = IA.getAttributeHolder ? IA.getAttributeHolder(ent, 'minecraft:generic.scale') : null
+      if (scInst) scInst.setBaseValue(1.45)
+    }
+
+    function dispatchSiegeSpec(spec) {
+      if (useOrbital && siege && IA.scheduleOrbitalDropPod) {
+        IA.scheduleOrbitalDropPod(inst.server, level, inst.fort, siege, inst, spec)
+        return
+      }
+      var spawned = IA.queueOrSpawnMob(level, spec.entityId, spec.x, spec.y, spec.z, spec.opts)
+      if (spawned) {
+        inst.spawnedCount++
+        if (spec.opts && spec.opts.siegeRole === 'heavy_miner') applyHeavyMinerAttrs(spawned)
+      }
+    }
+
     for (var g = 0; g < wave.length; g++) {
       var entry = wave[g]
-      var rawCount = entry.boss ? entry.count : Math.max(1, Math.round(entry.count * countMult))
+      var rawCount = (entry.boss || exactCounts) ? entry.count : Math.max(1, Math.round(entry.count * countMult))
       for (var c = 0; c < rawCount; c++) {
         var angle = enc.special === 'triangle_bosses' && entry.boss
           ? ((g * 120) * Math.PI / 180)
@@ -322,29 +477,19 @@
         var sy = spPos.y
         var sz = spPos.z
 
+        if (isSiege && (entry.role === 'miner' || entry.role === 'demoman' || entry.role === 'builder' ||
+            entry.role === 'heavy_miner' || entry.role === 'thrasher_breaker' || entry.role === 'lobber')) {
+          siegeNormals.push(buildSpecialistSpec(entry.role, entry.id, sx, sy, sz))
+          continue
+        }
+
+        if (isSiege && entry.id === 'born_in_chaos_v1:skeleton_thrasher' && entry.break3x3) {
+          siegeNormals.push(buildSpecialistSpec('thrasher_breaker', entry.id, sx, sy, sz))
+          continue
+        }
+
         if (isSiege && entry.id === 'rottencreatures:undead_miner') {
-          var minerTags = ['ia_siege_mob', 'ia_siege_miner', 'ia_standard_zombie']
-          if (inst.teamId) minerTags.push('ia_siege_team_' + inst.teamId)
-          siegeNormals.push({
-            entityId: 'rottencreatures:undead_miner',
-            x: sx,
-            y: sy,
-            z: sz,
-            opts: {
-              encounterId: inst.id,
-              wave: waveIndex + 1,
-              isBoss: false,
-              snapshot: snap,
-              tags: minerTags,
-              teamId: inst.teamId,
-              siegeRole: 'miner',
-              siegeAggro: true,
-              equipment: {
-                mainhand: pickId
-              }
-            }
-          })
-          waveMiners++
+          siegeNormals.push(buildSpecialistSpec('miner', 'rottencreatures:undead_miner', sx, sy, sz))
           continue
         }
 
@@ -469,36 +614,16 @@
     var NO_SAPPER_ENCOUNTERS = new Set([9, 17, 18, 20])
     if (isSiege) {
       var vanguard = []
-      if (!NO_SAPPER_ENCOUNTERS.has(enc.id)) {
-        var minMiners = Math.max(2, Math.min(5, Math.round(2 * countMult)))
-        var needMiners = Math.max(2, minMiners - waveMiners)
+      var shouldInject = sCfg.injectDefaultSpecialists !== false && !NO_SAPPER_ENCOUNTERS.has(enc.id)
+      if (shouldInject) {
+        var hasSapperSwarm = siege && IA.hasSiegeModifier && IA.hasSiegeModifier(siege, 'sapper_swarm', waveIndex)
+        var hasHeavyVanguard = siege && IA.hasSiegeModifier && IA.hasSiegeModifier(siege, 'heavy_vanguard', waveIndex)
 
+        var minMiners = Math.max(2, Math.min(5, Math.round((hasSapperSwarm ? 3 : 2) * countMult)))
+        var needMiners = Math.max(hasSapperSwarm ? 3 : 2, minMiners - waveMiners)
         for (var mi = 0; mi < needMiners; mi++) {
           var mPos = resolveWaveSpawnPos(Math.random() * Math.PI * 2, 42 + Math.random() * 18, false)
-          var mxS = mPos.x
-          var myS = mPos.y
-          var mzS = mPos.z
-          var mTags = ['ia_siege_mob', 'ia_siege_miner', 'ia_standard_zombie']
-          if (inst.teamId) mTags.push('ia_siege_team_' + inst.teamId)
-          var sapperSpec = {
-            entityId: 'minecraft:zombie',
-            x: mxS,
-            y: myS,
-            z: mzS,
-            opts: {
-              encounterId: inst.id,
-              wave: waveIndex + 1,
-              isBoss: false,
-              snapshot: snap,
-              tags: mTags,
-              teamId: inst.teamId,
-              siegeRole: 'miner',
-              siegeAggro: true,
-              equipment: {
-                mainhand: pickId
-              }
-            }
-          }
+          var sapperSpec = buildSpecialistSpec('miner', 'minecraft:zombie', mPos.x, mPos.y, mPos.z)
           if (mi === 0) vanguard.push(sapperSpec)
           else siegeNormals.push(sapperSpec)
         }
@@ -507,44 +632,49 @@
         var needBreachers = Math.max(1, minBreachers - waveBreachers)
         for (var bi = 0; bi < needBreachers; bi++) {
           var bPos = resolveWaveSpawnPos(Math.random() * Math.PI * 2, 42 + Math.random() * 18, false)
-          var bxS = bPos.x
-          var byS = bPos.y
-          var bzS = bPos.z
-          var bTags = ['ia_siege_mob', 'ia_siege_demoman']
-          if (inst.teamId) bTags.push('ia_siege_team_' + inst.teamId)
-          var breacherSpec = {
-            entityId: 'born_in_chaos_v1:skeleton_demoman',
-            x: bxS,
-            y: byS,
-            z: bzS,
-            opts: {
-              encounterId: inst.id,
-              wave: waveIndex + 1,
-              isBoss: false,
-              snapshot: snap,
-              tags: bTags,
-              teamId: inst.teamId,
-              siegeRole: 'demoman',
-              siegeAggro: true
-            }
-          }
+          var breacherSpec = buildSpecialistSpec('demoman', 'born_in_chaos_v1:skeleton_demoman', bPos.x, bPos.y, bPos.z)
           if (bi === 0) vanguard.push(breacherSpec)
           else siegeNormals.push(breacherSpec)
+        }
+
+        // Stage-gated new breaching specialists (silent)
+        var numBuilders = hasSapperSwarm ? 2 : 1
+        for (var bui = 0; bui < numBuilders; bui++) {
+          var buPos = resolveWaveSpawnPos(Math.random() * Math.PI * 2, 42 + Math.random() * 18, false)
+          siegeNormals.push(buildSpecialistSpec('builder', 'minecraft:zombie', buPos.x, buPos.y, buPos.z))
+        }
+        if (snap.sEff >= 2) {
+          var numHeavy = hasHeavyVanguard ? 2 : 1
+          var hmId = snap.sEff >= 5 ? 'born_in_chaos_v1:pumpkin_bruiser' : 'born_in_chaos_v1:zombie_bruiser'
+          for (var hmi = 0; hmi < numHeavy; hmi++) {
+            var hmPos = resolveWaveSpawnPos(Math.random() * Math.PI * 2, 42 + Math.random() * 18, false)
+            if (hmi === 1 && snap.sEff >= 5) {
+              siegeNormals.push(buildSpecialistSpec('thrasher_breaker', 'born_in_chaos_v1:skeleton_thrasher', hmPos.x, hmPos.y, hmPos.z))
+            } else {
+              siegeNormals.push(buildSpecialistSpec('heavy_miner', hmId, hmPos.x, hmPos.y, hmPos.z))
+            }
+          }
+        }
+        if (snap.sEff >= 3) {
+          var numLobbers = hasHeavyVanguard ? 2 : 1
+          for (var lbi = 0; lbi < numLobbers; lbi++) {
+            var lbPos = resolveWaveSpawnPos(Math.random() * Math.PI * 2, 42 + Math.random() * 18, false)
+            siegeNormals.push(buildSpecialistSpec('lobber', 'born_in_chaos_v1:zombie_bruiser', lbPos.x, lbPos.y, lbPos.z))
+          }
         }
       }
 
       shuffleArray(siegeNormals)
       var allSpecs = vanguard.concat(siegeNormals).concat(siegeBosses)
       inst.waveTotal = allSpecs.length
+      inst._useOrbitalThisWave = !!useOrbital
 
-      var initialBurst = Math.min(2, allSpecs.length)
+      var initialBurst = Math.min(useOrbital ? 4 : 2, allSpecs.length)
       for (var initIdx = 0; initIdx < initialBurst; initIdx++) {
-        var sp0 = allSpecs[initIdx]
-        var initEnt = IA.queueOrSpawnMob(level, sp0.entityId, sp0.x, sp0.y, sp0.z, sp0.opts)
-        if (initEnt) inst.spawnedCount++
+        dispatchSiegeSpec(allSpecs[initIdx])
       }
       inst.pendingWaveSpawns = allSpecs.slice(initialBurst)
-      inst.nextTrickleTick = inst.server.tickCount + 40
+      inst.nextTrickleTick = inst.server.tickCount + (useOrbital ? 25 : 40)
     }
   }
 
@@ -580,6 +710,13 @@
     }
     if (inst.pendingWaveSpawns && inst.pendingWaveSpawns.length > 0) {
       count += inst.pendingWaveSpawns.length
+    }
+    if (IA.countPendingDropPodsForEncounter) {
+      count += IA.countPendingDropPodsForEncounter(inst.id)
+    }
+    if (inst.source === 'siege' && inst.teamId && inst.encounter && inst.encounter.siegeConfig &&
+        inst.encounter.siegeConfig.requireObjectiveKillForWave && IA.countActiveSiegeObjectives) {
+      count += IA.countActiveSiegeObjectives(inst.teamId, inst.waveIndex)
     }
     return count
   }
@@ -647,7 +784,7 @@
     }
     var wNum = inst.waveIndex + 1
     var wMax = inst.encounter.waves.length
-    var prefix = inst.source === 'raid' ? 'AMBUSH: ' : (inst.source === 'siege' ? 'SIEGE: ' : '')
+    var prefix = inst.source === 'siege' ? 'SIEGE: ' : ''
     var title = prefix + inst.encounter.name + ' — Wave ' + wNum + '/' + wMax + ' | ' + alive + ' Left'
     var prog = inst.waveTotal > 0 ? (alive / inst.waveTotal) : 0.0
     IA.updateRaidBar(inst.raidBar, title, prog, level, inst.x, inst.z, 160, null, inst.alwaysBarPlayers)
@@ -709,10 +846,31 @@
           if (now >= (inst.nextTrickleTick || 0)) {
             var nextSpec = inst.pendingWaveSpawns.shift()
             if (nextSpec) {
-              var spawnedEnt = IA.queueOrSpawnMob(level, nextSpec.entityId, nextSpec.x, nextSpec.y, nextSpec.z, nextSpec.opts)
-              if (spawnedEnt) inst.spawnedCount++
+              var sObjT = (inst.source === 'siege' && inst.teamId && IA.activeSieges) ? IA.activeSieges[inst.teamId] : null
+              var dropMode = inst._useOrbitalThisWave || (sObjT && IA.hasSiegeModifier && IA.hasSiegeModifier(sObjT, 'orbital_drop', inst.waveIndex))
+              if (dropMode && sObjT && inst.fort && IA.scheduleOrbitalDropPod) {
+                IA.scheduleOrbitalDropPod(server, level, inst.fort, sObjT, inst, nextSpec)
+              } else {
+                var spawnedEnt = IA.queueOrSpawnMob(level, nextSpec.entityId, nextSpec.x, nextSpec.y, nextSpec.z, nextSpec.opts)
+                if (spawnedEnt) {
+                  inst.spawnedCount++
+                  if (nextSpec.opts && nextSpec.opts.siegeRole === 'heavy_miner' && nextSpec.entityId !== 'born_in_chaos_v1:skeleton_thrasher' && IA.addAttrMod) {
+                    if (nextSpec.entityId === 'born_in_chaos_v1:zombie_bruiser' || nextSpec.entityId === 'born_in_chaos_v1:pumpkin_bruiser') {
+                      IA.addAttrMod(spawnedEnt, 'minecraft:generic.armor', 'ia_hm_armor', 6.0, 'addition')
+                      IA.addAttrMod(spawnedEnt, 'minecraft:generic.knockback_resistance', 'ia_hm_kb', 0.8, 'addition')
+                      IA.addAttrMod(spawnedEnt, 'minecraft:generic.movement_speed', 'ia_hm_slow', -0.15, 'multiply_base')
+                    } else {
+                      IA.addAttrMod(spawnedEnt, 'minecraft:generic.armor', 'ia_hm_armor', 8.0, 'addition')
+                      IA.addAttrMod(spawnedEnt, 'minecraft:generic.knockback_resistance', 'ia_hm_kb', 0.8, 'addition')
+                      IA.addAttrMod(spawnedEnt, 'minecraft:generic.movement_speed', 'ia_hm_slow', -0.25, 'multiply_base')
+                      var scHmT = IA.getAttributeHolder ? IA.getAttributeHolder(spawnedEnt, 'minecraft:generic.scale') : null
+                      if (scHmT) scHmT.setBaseValue(1.45)
+                    }
+                  }
+                }
+              }
             }
-            inst.nextTrickleTick = now + (inst.pendingWaveSpawns.length > 15 ? 20 : 40)
+            inst.nextTrickleTick = now + (inst.pendingWaveSpawns.length > 15 ? 20 : (inst._useOrbitalThisWave ? 25 : 40))
           }
         }
 
@@ -755,7 +913,7 @@
         }
       }
 
-      // 45s Glowing warning + 90s stuck-mob relocation (ambushes/encounters only complete when mobs are actually defeated)
+      // 45s Glowing warning + 90s stuck-mob relocation (encounters only complete when mobs are actually defeated)
       var idleSec = (now - inst.lastKillTick) / 20
       if (alive > 0 && idleSec >= 45 && !inst.glowApplied) {
         inst.glowApplied = true
