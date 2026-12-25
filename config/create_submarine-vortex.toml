@@ -1,0 +1,37 @@
+[vortex]
+	# Disabled so Iris shaders handle underwater lighting, caustics, and refraction without conflicting overlays.
+	enabled = false
+
+[lights]
+	lights = false
+	brightness = 100
+	reach = 100
+	saturation = 100
+	animatedLights = false
+	lightDistance = 64
+	maxLights = 256
+	pixelLighting = true
+	lightResolution = "FULL"
+	temporalAccumulation = false
+	shadows = false
+	haze = false
+	autoGlow = false
+	allBlocks = false
+	bloom = false
+	bloomStrength = 0
+	haloStrength = 0
+	sunlight = 0
+
+[effects]
+	reflections = false
+
+[mist]
+	mist = false
+	maxPuffs = 0
+
+[styles]
+	lightStyle = "FLOOD"
+	haloStyle = "NONE"
+	waterStyle = "NONE"
+	mistStyle = "VOXEL"
+	motesStyle = "NONE"

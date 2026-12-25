@@ -81,6 +81,10 @@ file = "config/create_submarine-common.toml"
 hash = "0ca7b141faa16a52b49b71de5dd1ee7a4b0cb7dd45c2af561fcbf91503d99d4d"
 
 [[files]]
+file = "config/create_submarine-vortex.toml"
+hash = "6b3d179406ace05e6c54a9f415c93c4527903b322b66945848675663eb771236"
+
+[[files]]
 file = "config/createaddition-common.toml"
 hash = "c369dc3f0ae2f4d46ac37cdcc24ac631e6e6c56cbd5dfd9b075d617ea570d3f1"
 
@@ -641,6 +645,10 @@ file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago
 hash = "f00ec3ad57885434050fd34e01c28f8ba3565fee331c29236f975a797cce096a"
 
 [[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise_settings/biome_compare.json"
+hash = "b48488cd3314a5cd6809277973c86b4e5acaa7f62bd605d7639b81bd3e781e30"
+
+[[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/noise_settings/the_abyss.json"
 hash = "63f6c831220a7bc9a98cdbc4c130db5138a087e9c29ead10f8388178d6a11bb9"
 
@@ -687,6 +695,10 @@ hash = "adffbec193c25b35969ef5789ff0d64e7279e85364d7f39989fde663aef46142"
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/placed_feature/mountain_peak_iron_vein.json"
 hash = "57c644676b6e730d3c26312d03862c92621d528421f853080a9217d6130f5f01"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/archipelago/worldgen/world_preset/biome_compare.json"
+hash = "e9c789c126e28c87d73281ebaaecdaccf8190c7da74c59a3bfb00f1404c4a59c"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json"
@@ -759,6 +771,10 @@ hash = "418333bc651a8722d6fe8d10490772469e7b480c0c8d7aab3f3e0e99e33114e6"
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/tags/item/enchantable/armor.json"
 hash = "f0c2f0644dd9dae579f3b9d5598521d7d98a7f460ed3a1c4d9fa21ca8e732576"
+
+[[files]]
+file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/tags/worldgen/world_preset/normal.json"
+hash = "0effb50d2627f3cc54048411a77d50aa9135ec5b26f596c77f0c8a26ab0ef39a"
 
 [[files]]
 file = "config/openloader/packs/industrial_archipelago_worldgen/data/minecraft/worldgen/density_function/overworld/continents.json"
@@ -1137,6 +1153,10 @@ file = "defaultconfigs/tacz_turrets-server.toml"
 hash = "df46a5a3e2fa49c9a5041f8bbce120734fafa714aefc6b258de31dd6968e1464"
 
 [[files]]
+file = "kubejs/assets/archipelago/lang/en_us.json"
+hash = "0fd2ad2acce17e389c298a9e7921e1894653a326cd5cec61c47c451f6402f497"
+
+[[files]]
 file = "kubejs/server_scripts/00_ia_core.js"
 hash = "6d8e1982dca13b7c91ad4b2a3db4a7b9cbc598926928e6402cbafcc14a4a100a"
 
@@ -1269,7 +1289,7 @@ metafile = true
 
 [[files]]
 file = "mods/archipelago_caves_fix-1.0.0.jar"
-hash = "4c0745548e4728d028a33bb0e914502863f7ac406ecb8e5a583e838917534d79"
+hash = "90b812854394b3dcb0026aa58bfc99c0588198e5957066295efce50f78ab07a5"
 
 [[files]]
 file = "mods/architectury-api.pw.toml"

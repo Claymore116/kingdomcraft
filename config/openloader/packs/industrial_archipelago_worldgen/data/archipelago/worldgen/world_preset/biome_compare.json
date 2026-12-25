@@ -1,0 +1,907 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "biomes": [
+            {
+              "biome": "spawn:tropical_island",
+              "parameters": {
+                "temperature": [
+                  -0.25,
+                  -0.125
+                ],
+                "humidity": [
+                  0.0,
+                  0.125
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:sandy_island",
+              "parameters": {
+                "temperature": [
+                  -0.25,
+                  -0.125
+                ],
+                "humidity": [
+                  0.125,
+                  0.25
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:dodo_island",
+              "parameters": {
+                "temperature": [
+                  -0.25,
+                  -0.125
+                ],
+                "humidity": [
+                  0.25,
+                  0.375
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:cold_island",
+              "parameters": {
+                "temperature": [
+                  -0.25,
+                  -0.125
+                ],
+                "humidity": [
+                  0.375,
+                  0.5
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:volcanic_island",
+              "parameters": {
+                "temperature": [
+                  -0.25,
+                  -0.125
+                ],
+                "humidity": [
+                  0.5,
+                  0.625
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:deep_warm_ocean",
+              "parameters": {
+                "temperature": [
+                  -0.125,
+                  0.0
+                ],
+                "humidity": [
+                  0.0,
+                  0.125
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:seagrass_meadow",
+              "parameters": {
+                "temperature": [
+                  -0.125,
+                  0.0
+                ],
+                "humidity": [
+                  0.125,
+                  0.25
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:tide_pool",
+              "parameters": {
+                "temperature": [
+                  -0.125,
+                  0.0
+                ],
+                "humidity": [
+                  0.25,
+                  0.375
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:rocky_shore",
+              "parameters": {
+                "temperature": [
+                  -0.125,
+                  0.0
+                ],
+                "humidity": [
+                  0.375,
+                  0.5
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "spawn:ant_gardens",
+              "parameters": {
+                "temperature": [
+                  -0.125,
+                  0.0
+                ],
+                "humidity": [
+                  0.5,
+                  0.625
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:deep_warm_ocean",
+              "parameters": {
+                "temperature": [
+                  0.0,
+                  0.125
+                ],
+                "humidity": [
+                  0.0,
+                  0.125
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:seagrass_bed",
+              "parameters": {
+                "temperature": [
+                  0.0,
+                  0.125
+                ],
+                "humidity": [
+                  0.125,
+                  0.25
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:tide_pools",
+              "parameters": {
+                "temperature": [
+                  0.0,
+                  0.125
+                ],
+                "humidity": [
+                  0.25,
+                  0.375
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:coral_reef",
+              "parameters": {
+                "temperature": [
+                  0.0,
+                  0.125
+                ],
+                "humidity": [
+                  0.375,
+                  0.5
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:red_meadow",
+              "parameters": {
+                "temperature": [
+                  0.0,
+                  0.125
+                ],
+                "humidity": [
+                  0.5,
+                  0.625
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:deep_coral_reef",
+              "parameters": {
+                "temperature": [
+                  0.125,
+                  0.25
+                ],
+                "humidity": [
+                  0.0,
+                  0.125
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:tropical_deep_coral_reef",
+              "parameters": {
+                "temperature": [
+                  0.125,
+                  0.25
+                ],
+                "humidity": [
+                  0.125,
+                  0.25
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:tropical_river",
+              "parameters": {
+                "temperature": [
+                  0.125,
+                  0.25
+                ],
+                "humidity": [
+                  0.25,
+                  0.375
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:sulfuric_caves",
+              "parameters": {
+                "temperature": [
+                  0.125,
+                  0.25
+                ],
+                "humidity": [
+                  0.375,
+                  0.5
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:trench",
+              "parameters": {
+                "temperature": [
+                  0.125,
+                  0.25
+                ],
+                "humidity": [
+                  0.5,
+                  0.625
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:warm_trench",
+              "parameters": {
+                "temperature": [
+                  0.25,
+                  0.375
+                ],
+                "humidity": [
+                  0.0,
+                  0.125
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:lukewarm_trench",
+              "parameters": {
+                "temperature": [
+                  0.25,
+                  0.375
+                ],
+                "humidity": [
+                  0.125,
+                  0.25
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:cold_trench",
+              "parameters": {
+                "temperature": [
+                  0.25,
+                  0.375
+                ],
+                "humidity": [
+                  0.25,
+                  0.375
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "hybrid_aquatic:frozen_trench",
+              "parameters": {
+                "temperature": [
+                  0.25,
+                  0.375
+                ],
+                "humidity": [
+                  0.375,
+                  0.5
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "minecraft:ocean",
+              "parameters": {
+                "temperature": [
+                  0.25,
+                  0.375
+                ],
+                "humidity": [
+                  0.5,
+                  0.625
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "minecraft:ocean",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  -0.25
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "minecraft:ocean",
+              "parameters": {
+                "temperature": [
+                  0.375,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "minecraft:ocean",
+              "parameters": {
+                "temperature": [
+                  -0.25,
+                  0.375
+                ],
+                "humidity": [
+                  -2.0,
+                  0.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "minecraft:ocean",
+              "parameters": {
+                "temperature": [
+                  -0.25,
+                  0.375
+                ],
+                "humidity": [
+                  0.625,
+                  2.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": [
+                  -2.0,
+                  2.0
+                ],
+                "offset": 0.0
+              }
+            }
+          ]
+        },
+        "settings": "archipelago:biome_compare"
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        },
+        "settings": "minecraft:nether"
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        },
+        "settings": "minecraft:end"
+      }
+    }
+  }
+}
