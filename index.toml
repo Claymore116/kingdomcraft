@@ -1237,7 +1237,7 @@ metafile = true
 
 [[files]]
 file = "mods/archipelago_caves_fix-1.0.0.jar"
-hash = "c59620a07b1a6bebe22407a1e7460cbc3892f470a011c3c34827435b89ca35c7"
+hash = "4c0745548e4728d028a33bb0e914502863f7ac406ecb8e5a583e838917534d79"
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
