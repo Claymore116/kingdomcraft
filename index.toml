@@ -1053,6 +1053,10 @@ file = "config/sparsestructures.json5"
 hash = "14bd3fd52b62e0cdbfcc55ab8e804ce740b648b7d9ca710699b791f59789de39"
 
 [[files]]
+file = "config/ssrd-common.toml"
+hash = "e8e56690f4d0cf7476fc6204939d95035c89aa2733f095f9e14233b6c04840fc"
+
+[[files]]
 file = "config/streamsreflowing-client.properties"
 hash = "067798a0a1e25f82efc153d6037a695223371d7c98f2e613256608e97fac9a14"
 
@@ -2177,7 +2181,7 @@ metafile = true
 
 [[files]]
 file = "mods/ssrd.pw.toml"
-hash = "f1e69c815ce224021cbcb661a6424c6ef6a39041616957bce58017242c253b65"
+hash = "e9729222b509d513cd3270b8c59a5f257432647f06651b4d94825e1738a845a3"
 metafile = true
 
 [[files]]

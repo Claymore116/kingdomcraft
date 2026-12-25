@@ -1,6 +1,6 @@
 name = "Separate Sable Render Distance (Create Aeronautics Addon)"
 filename = "SSRD-2.1.1-beta-1.21.1.jar"
-side = "client"
+side = "both"
 
 [download]
 url = "https://cdn.modrinth.com/data/fJ183v3D/versions/1yrCelAs/SSRD-2.1.1-beta-1.21.1.jar"
