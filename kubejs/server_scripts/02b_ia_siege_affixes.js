@@ -26,10 +26,10 @@
   var LivingEntity = Java.loadClass('net.minecraft.world.entity.LivingEntity')
 
   var RARITIES = {
-    uncommon: { id: 'uncommon', label: 'Uncommon', color: '§a', affixCount: 1, scale: 1.00, enchantChance: 0.35, perkChance: 0.00 },
-    rare:     { id: 'rare',     label: 'Rare',     color: '§9', affixCount: 2, scale: 1.25, enchantChance: 0.55, perkChance: 0.45 },
-    epic:     { id: 'epic',     label: 'Epic',     color: '§5', affixCount: 3, scale: 1.55, enchantChance: 0.80, perkChance: 0.75 },
-    mythic:   { id: 'mythic',   label: 'Mythic',   color: '§6', affixCount: 3, scale: 1.95, enchantChance: 1.00, perkChance: 1.00 }
+    uncommon: { id: 'uncommon', label: 'Uncommon', color: '§a', rgb: 0x55FF55, affixCount: 1, scale: 1.00, enchantChance: 0.35, perkChance: 0.00 },
+    rare:     { id: 'rare',     label: 'Rare',     color: '§9', rgb: 0x5555FF, affixCount: 2, scale: 1.25, enchantChance: 0.55, perkChance: 0.45 },
+    epic:     { id: 'epic',     label: 'Epic',     color: '§5', rgb: 0xAA00AA, affixCount: 3, scale: 1.55, enchantChance: 0.80, perkChance: 0.75 },
+    mythic:   { id: 'mythic',   label: 'Mythic',   color: '§6', rgb: 0xFFAA00, affixCount: 3, scale: 1.95, enchantChance: 1.00, perkChance: 1.00 }
   }
 
   var GUN_AFFIXES = [
@@ -45,11 +45,11 @@
   ]
 
   var GUN_PERKS = [
-    { id: 'incendiary',   label: 'Incendiary Rounds',  desc: 'Ignites targets for 4s on hit' },
-    { id: 'cryo_shock',   label: 'Cryo-Shock',         desc: 'Applies Slowness II (3s) on hit' },
-    { id: 'executioner',  label: 'Executioner',        desc: '+25% bonus dmg vs foes <35% HP' },
-    { id: 'shatterpoint', label: 'Shatterpoint',       desc: 'Applies Weakness I (4s) on hit' },
-    { id: 'leech',        label: 'Leech Rounds',       desc: 'Restores 0.75 HP per hit (1s CD)' }
+    { id: 'incendiary',   label: 'Incendiary',   desc: 'Ignites target (4s)' },
+    { id: 'cryo_shock',   label: 'Cryo-Shock',   desc: 'Slowness II on hit (3s)' },
+    { id: 'executioner',  label: 'Executioner',  desc: '+25% dmg (<35% HP)' },
+    { id: 'shatterpoint', label: 'Shatterpoint', desc: 'Weakness I on hit (4s)' },
+    { id: 'leech',        label: 'Leech Rounds', desc: '+0.75 HP/hit (1s CD)' }
   ]
 
   var ARMOR_AFFIXES = [
@@ -292,9 +292,14 @@
     var count = arch.kind === 'gun' ? Math.max(1, Math.min(2, rarity.affixCount)) : rarity.affixCount
     var picked = pickDistinct(pool, count)
 
+    if (arch.kind === 'gun' && IA.unloadTaczGun) {
+      IA.unloadTaczGun(stack)
+    }
+
+    var kindLabel = arch.kind === 'gun' ? 'Weapon' : (arch.kind === 'melee' ? 'Blade' : (arch.kind === 'shield' ? 'Shield' : 'Armor'))
     var modBuilder = copyBaseModifiers(stack)
     var loreLines = new ArrayList()
-    loreLines.add(Component.literal(rarity.color + '★ ' + rarity.label + ' Siege ' + (arch.kind === 'gun' ? 'Weapon' : (arch.kind === 'melee' ? 'Blade' : (arch.kind === 'shield' ? 'Shield' : 'Armor'))) + ' §8[Stage ' + st + ']'))
+    loreLines.add(Component.literal(rarity.color + '★ ' + rarity.label + ' ' + kindLabel).setStyle(Style.EMPTY.withItalic(false)))
 
     var addedCount = 0
     for (var i = 0; i < picked.length; i++) {
@@ -307,7 +312,6 @@
       var op = def.op === 'ADD_MULTIPLIED_BASE' ? AttributeModifierOp.ADD_MULTIPLIED_BASE : AttributeModifierOp.ADD_VALUE
       var modId = ResourceLocation.parse('archipelago:siege_affix_' + arch.slotKey + '_' + i)
       modBuilder.add(holder, new AttributeModifier(modId, finalVal, op), arch.slotGroup)
-      loreLines.add(Component.literal('§7  • ' + rarity.color + formatAffixVal(finalVal, def.pct) + ' ' + def.label))
       addedCount++
     }
 
@@ -319,20 +323,14 @@
     if (arch.kind === 'gun' && Math.random() < rarity.perkChance) {
       var perk = GUN_PERKS[Math.floor(Math.random() * GUN_PERKS.length)]
       perkId = perk.id
-      loreLines.add(Component.literal('§6  ◆ Perk: §e' + perk.label + ' §7— ' + perk.desc))
+      loreLines.add(Component.literal('§6◆ ' + perk.label + ' §8— §7' + perk.desc).setStyle(Style.EMPTY.withItalic(false)))
     }
 
     if (arch.kind === 'armor' || arch.kind === 'melee' || arch.kind === 'shield') {
       var enchPool = arch.kind === 'melee' ? MELEE_ENCHANTS : (arch.kind === 'shield' ? SHIELD_ENCHANTS : ARMOR_ENCHANTS)
       var eDesc = applyBonusEnchant(server, stack, enchPool, rarity)
-      if (eDesc) {
-        loreLines.add(Component.literal('§b  ✦ Bonus Enchant: §f' + eDesc))
-      }
       if (rarity.id === 'mythic' && Math.random() < 0.65) {
         var eDesc2 = applyBonusEnchant(server, stack, enchPool, rarity)
-        if (eDesc2 && eDesc2 !== eDesc) {
-          loreLines.add(Component.literal('§b  ✦ Bonus Enchant: §f' + eDesc2))
-        }
       }
     }
 
@@ -348,8 +346,14 @@
       IA.logError('02b_affix:customData', e)
     }
 
-    var baseName = getBaseDisplayName(stack)
-    stack.set(DataComponents.CUSTOM_NAME, Component.literal(rarity.color + rarity.label + ' ' + baseName).setStyle(Style.EMPTY.withItalic(false)))
+    var baseNameComp = null
+    if (IA.getLocalizedStackNameComponent) {
+      baseNameComp = IA.getLocalizedStackNameComponent(stack)
+    }
+    if (!baseNameComp) {
+      baseNameComp = Component.literal(getBaseDisplayName(stack))
+    }
+    stack.set(DataComponents.CUSTOM_NAME, Component.literal(rarity.label + ' ').append(baseNameComp).setStyle(Style.EMPTY.withItalic(false)).withColor(rarity.rgb))
     stack.set(DataComponents.LORE, new ItemLore(loreLines))
     return true
   }

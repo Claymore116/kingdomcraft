@@ -1154,11 +1154,11 @@ hash = "6c13f001b86544026ec95889aed691df98eaffd2eb4c11fb3d4add856ca41707"
 
 [[files]]
 file = "kubejs/server_scripts/02_ia_loot_system.js"
-hash = "dcd07769bfb9d387d569dad050895d032c6a0f9928f779a1a4ef6d2d298ab91b"
+hash = "2f7fada040fbbbb39a373c7f6c352efd3271d317cfe4beb99d35318fa0911442"
 
 [[files]]
 file = "kubejs/server_scripts/02b_ia_siege_affixes.js"
-hash = "f9498d2b63edfa7c4d900a2d00255adf9633180f2ff51efc99533d70b2f2cdf3"
+hash = "72f5df848abde47a7f1d74db5041954abc28b98f0a3a07a9dbc28f85f60f9fcb"
 
 [[files]]
 file = "kubejs/server_scripts/03_ia_encounters.js"
@@ -1170,7 +1170,7 @@ hash = "e9b780c42ff7217c83d8bce1554f01adf5ea707308584cb5288f7370af6a2cc1"
 
 [[files]]
 file = "kubejs/server_scripts/04b_ia_fort_menu.js"
-hash = "c84eceb0aa0ef1c2107e9b85468530909006c319372b1694e6df0a446cc85ea1"
+hash = "91ffb4bfda3bae904d31b89bdeb63494e6886a3f87cb1f7426336a7ab27af827"
 
 [[files]]
 file = "kubejs/server_scripts/04c_ia_siege_breach_ice.js"
@@ -1190,7 +1190,7 @@ hash = "6cead6b03eed769198ebe68cede6b385cd09d1de14e7d2b797c00792fca4f69a"
 
 [[files]]
 file = "kubejs/server_scripts/08_ia_commands.js"
-hash = "a3edd4fa460b7cbba3e2b8dbc9c5c6177a91e65f884b344bb3bb6d6ac439c7ac"
+hash = "c65a1e9fac1951c011c89223656ce8aa9be84988b6f92d1e027c31e8bfe5c91f"
 
 [[files]]
 file = "kubejs/server_scripts/09_ia_feedback.js"

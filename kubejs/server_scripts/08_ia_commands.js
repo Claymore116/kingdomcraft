@@ -1970,7 +1970,7 @@ ServerEvents.commandRegistry(function (event) {
           failures.push('17:' + e17)
         }
 
-        // 18. Siege Apothic Affixes & Gun Perks Component Preservation
+        // 18. Siege Apothic Affixes & Gun Perks Component Preservation + Unloaded Guns + Concise Tooltips
         try {
           var DC18 = Java.loadClass('net.minecraft.core.component.DataComponents')
           var IAM18 = Java.loadClass('net.minecraft.world.item.component.ItemAttributeModifiers')
@@ -1986,8 +1986,29 @@ ServerEvents.commandRegistry(function (event) {
           var aMods = a18.getOrDefault(DC18.ATTRIBUTE_MODIFIERS, IAM18.EMPTY)
           var mMods = m18.getOrDefault(DC18.ATTRIBUTE_MODIFIERS, IAM18.EMPTY)
           var gunPreserved = !!(gTag && String(gTag.getString('GunId')) === 'tacz:mcx_spear_lt' && gTag.contains('IASiegeRarity'))
-          if (okG && okA && okM && gunPreserved && !gMods.modifiers().isEmpty() && !aMods.modifiers().isEmpty() && !mMods.modifiers().isEmpty()) passed++
-          else failures.push('18:affix check failed (ok=' + okG + '/' + okA + '/' + okM + ', preserved=' + gunPreserved + ', gMods=' + gMods.modifiers().size() + ', aMods=' + aMods.modifiers().size() + ', mMods=' + mMods.modifiers().size() + ')')
+          var gunUnloaded = !!(gTag && gTag.getInt('GunCurrentAmmoCount') === 0 && !gTag.getBoolean('HasBulletInBarrel'))
+          var gCustomName = g18.get(DC18.CUSTOM_NAME)
+          var gNameStr = gCustomName ? String(gCustomName) : ''
+          var realGunKey = gNameStr.indexOf('tacz.gun.mcx_spear_lt.name') !== -1 && gNameStr.indexOf('Mcx Spear Lt') === -1
+          var gLore = g18.get(DC18.LORE)
+          var aLore = a18.get(DC18.LORE)
+          var gLoreLines = gLore ? gLore.lines() : null
+          var aLoreLines = aLore ? aLore.lines() : null
+          var loreOk = !!(gLoreLines && gLoreLines.size() >= 1 && gLoreLines.size() <= 2 && aLoreLines && aLoreLines.size() === 1)
+          if (loreOk) {
+            var gLine0 = String(gLoreLines.get(0).getString())
+            if (gLine0.indexOf('★ ') === -1) loreOk = false
+            for (var li18 = 0; li18 < gLoreLines.size(); li18++) {
+              var gs18 = String(gLoreLines.get(li18).getString())
+              if (gs18.indexOf('[Stage') !== -1 || gs18.indexOf('Bonus Enchant') !== -1 || gs18.indexOf('•') !== -1) loreOk = false
+            }
+            for (var al18 = 0; al18 < aLoreLines.size(); al18++) {
+              var as18 = String(aLoreLines.get(al18).getString())
+              if (as18.indexOf('[Stage') !== -1 || as18.indexOf('Bonus Enchant') !== -1 || as18.indexOf('•') !== -1) loreOk = false
+            }
+          }
+          if (okG && okA && okM && gunPreserved && gunUnloaded && realGunKey && loreOk && !gMods.modifiers().isEmpty() && !aMods.modifiers().isEmpty() && !mMods.modifiers().isEmpty()) passed++
+          else failures.push('18:affix check failed (ok=' + okG + '/' + okA + '/' + okM + ', preserved=' + gunPreserved + ', unloaded=' + gunUnloaded + ', realGunKey=' + realGunKey + ', name=' + gNameStr + ', loreOk=' + loreOk + ', gLore=' + (gLoreLines ? gLoreLines.size() : -1) + ', aLore=' + (aLoreLines ? aLoreLines.size() : -1) + ', gMods=' + gMods.modifiers().size() + ', aMods=' + aMods.modifiers().size() + ', mMods=' + mMods.modifiers().size() + ')')
         } catch (e18) {
           failures.push('18:' + e18)
         }

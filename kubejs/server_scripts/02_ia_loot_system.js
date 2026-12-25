@@ -29,12 +29,176 @@
   var AmmoItemBuilder = null
   var AttachmentItemBuilder = null
   var FireMode = null
+  var TimelessAPI = null
+  var IGun = null
+  var Component = null
+  var Style = null
   try {
     GunItemBuilder = Java.loadClass('com.tacz.guns.api.item.builder.GunItemBuilder')
     AmmoItemBuilder = Java.loadClass('com.tacz.guns.api.item.builder.AmmoItemBuilder')
     AttachmentItemBuilder = Java.loadClass('com.tacz.guns.api.item.builder.AttachmentItemBuilder')
     FireMode = Java.loadClass('com.tacz.guns.api.item.gun.FireMode')
+    TimelessAPI = Java.loadClass('com.tacz.guns.api.TimelessAPI')
+    IGun = Java.loadClass('com.tacz.guns.api.item.IGun')
   } catch (e) {}
+  try {
+    Component = Java.loadClass('net.minecraft.network.chat.Component')
+    Style = Java.loadClass('net.minecraft.network.chat.Style')
+  } catch (e) {}
+
+  function prettyRawId(rawId) {
+    var s = String(rawId || '')
+    var raw = s.indexOf(':') !== -1 ? s.split(':')[1] : s
+    return raw.replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase() })
+  }
+
+  IA.unloadTaczGun = function (stack) {
+    if (!stack || stack.isEmpty()) return false
+    var item = stack.getItem()
+    var id = String(BuiltInRegistries.ITEM.getKey(item))
+    if (id !== 'tacz:modern_kinetic_gun') return false
+    try {
+      if (IGun && item instanceof IGun) {
+        item.setCurrentAmmoCount(stack, 0)
+        item.setBulletInBarrel(stack, false)
+      }
+    } catch (e) {}
+    try {
+      var cdPrev = stack.get(DataComponents.CUSTOM_DATA)
+      var tag = cdPrev ? cdPrev.copyTag() : new CompoundTag()
+      tag.putInt('GunCurrentAmmoCount', 0)
+      tag.putBoolean('HasBulletInBarrel', false)
+      stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag))
+    } catch (e) {
+      IA.logError('02_loot:unloadTaczGun', e)
+    }
+    return true
+  }
+
+  IA.getLocalizedStackNameComponent = function (stack) {
+    if (!stack || stack.isEmpty()) return Component ? Component.literal('Item') : null
+    var item = stack.getItem()
+    var id = String(BuiltInRegistries.ITEM.getKey(item))
+    try {
+      var cd = stack.get(DataComponents.CUSTOM_DATA)
+      if (cd && TimelessAPI && Component) {
+        var tag = cd.copyTag()
+        if (id === 'tacz:modern_kinetic_gun' && tag.contains('GunId')) {
+          var gid = String(tag.getString('GunId'))
+          var gOpt = TimelessAPI.getCommonGunIndex(ResourceLocation.parse(gid))
+          if (gOpt && gOpt.isPresent()) {
+            var gNameKey = String(gOpt.get().getPojo().getName() || '')
+            if (gNameKey) return Component.translatable(gNameKey)
+          }
+          return Component.literal(prettyRawId(gid))
+        }
+        if (id === 'tacz:ammo' && tag.contains('AmmoId')) {
+          var aid = String(tag.getString('AmmoId'))
+          var aOpt = TimelessAPI.getCommonAmmoIndex(ResourceLocation.parse(aid))
+          if (aOpt && aOpt.isPresent()) {
+            var aNameKey = String(aOpt.get().getPojo().getName() || '')
+            if (aNameKey) return Component.translatable(aNameKey)
+          }
+          return Component.literal(prettyRawId(aid))
+        }
+        if (id === 'tacz:attachment' && tag.contains('AttachmentId')) {
+          var attId = String(tag.getString('AttachmentId'))
+          var attOpt = TimelessAPI.getCommonAttachmentIndex(ResourceLocation.parse(attId))
+          if (attOpt && attOpt.isPresent()) {
+            var attNameKey = String(attOpt.get().getPojo().getName() || '')
+            if (attNameKey) return Component.translatable(attNameKey)
+          }
+          return Component.literal(prettyRawId(attId))
+        }
+      }
+      var itemName = item.getName(stack)
+      if (itemName) return itemName.copy()
+    } catch (e) {}
+    try {
+      return Component.literal(prettyRawId(id))
+    } catch (e2) {
+      return null
+    }
+  }
+
+  IA.getSpecNameComponent = function (spec) {
+    if (!spec) return Component ? Component.literal('Item') : null
+    try {
+      if (TimelessAPI && Component) {
+        if (spec.gunId) {
+          var gOpt = TimelessAPI.getCommonGunIndex(ResourceLocation.parse(String(spec.gunId)))
+          if (gOpt && gOpt.isPresent()) {
+            var gKey = String(gOpt.get().getPojo().getName() || '')
+            if (gKey) return Component.translatable(gKey)
+          }
+          return Component.literal(prettyRawId(spec.gunId))
+        }
+        if (spec.ammoId) {
+          var aOpt = TimelessAPI.getCommonAmmoIndex(ResourceLocation.parse(String(spec.ammoId)))
+          if (aOpt && aOpt.isPresent()) {
+            var aKey = String(aOpt.get().getPojo().getName() || '')
+            if (aKey) return Component.translatable(aKey)
+          }
+          return Component.literal(prettyRawId(spec.ammoId))
+        }
+        if (spec.attachmentId) {
+          var attOpt = TimelessAPI.getCommonAttachmentIndex(ResourceLocation.parse(String(spec.attachmentId)))
+          if (attOpt && attOpt.isPresent()) {
+            var attKey = String(attOpt.get().getPojo().getName() || '')
+            if (attKey) return Component.translatable(attKey)
+          }
+          return Component.literal(prettyRawId(spec.attachmentId))
+        }
+      }
+      if (spec.id) {
+        var sample = Item.of(String(spec.id), 1)
+        if (sample && !sample.isEmpty()) {
+          var baseComp = sample.getItem().getName(sample)
+          if (baseComp) return baseComp.copy()
+        }
+      }
+    } catch (e) {}
+    return Component ? Component.literal(IA.specDisplayName ? IA.specDisplayName(spec) : prettyRawId(spec.id)) : null
+  }
+
+  // Safe replacement for Inventory.add(ItemStack): vanilla silently deletes items
+  // (setCount(0); return true) in Creative mode when the inventory is full.
+  IA.insertIntoPlayerInventorySafe = function (player, stack) {
+    if (!player || !stack || stack.isEmpty()) return 0
+    var inv = player.getInventory()
+    var invMax = Math.max(1, inv.getMaxStackSize())
+
+    // Pass 1: merge into existing matching stacks in main inventory (slots 0..35)
+    if (stack.isStackable()) {
+      for (var i = 0; i < 36; i++) {
+        var existing = inv.getItem(i)
+        if (existing.isEmpty()) continue
+        if (!ItemStack.isSameItemSameComponents(existing, stack)) continue
+        var mergeCap = Math.min(invMax, existing.getMaxStackSize())
+        var room = mergeCap - existing.getCount()
+        if (room > 0) {
+          var addAmt = Math.min(room, stack.getCount())
+          existing.grow(addAmt)
+          stack.shrink(addAmt)
+          if (stack.isEmpty()) break
+        }
+      }
+    }
+
+    // Pass 2: place remainder into empty main inventory slots (slots 0..35)
+    if (!stack.isEmpty()) {
+      for (var j = 0; j < 36; j++) {
+        if (!inv.getItem(j).isEmpty()) continue
+        var slotCap = Math.min(invMax, stack.getMaxStackSize())
+        var take = Math.min(slotCap, stack.getCount())
+        inv.setItem(j, stack.split(take))
+        if (stack.isEmpty()) break
+      }
+    }
+
+    inv.setChanged()
+    return stack.getCount()
+  }
 
   function getLevelTime(lvl) {
     if (!lvl) return 0
@@ -52,8 +216,8 @@
         else if (spec.fireMode === 'BURST') fm = FireMode.BURST
         var g = GunItemBuilder.create()
           .setId(ResourceLocation.parse(String(spec.gunId)))
-          .setAmmoCount(15)
-          .setAmmoInBarrel(true)
+          .setAmmoCount(0)
+          .setAmmoInBarrel(false)
           .setFireMode(fm)
           .setCount(1)
           .build()
@@ -84,6 +248,9 @@
     }
     if (!out || out.isEmpty()) {
       out = Item.of(String(spec.id || 'minecraft:iron_ingot'), cnt)
+    }
+    if (out && !out.isEmpty()) {
+      IA.unloadTaczGun(out)
     }
     if (spec.applySiegeAffix && IA.applySiegeAffixes && out && !out.isEmpty()) {
       IA.applySiegeAffixes(out, spec.stage || 1, true)
@@ -346,6 +513,7 @@
     var applyAffix = isSiege && !(opts && opts.skipAffix) && IA.applySiegeAffixes
     for (var ce = 0; ce < chosenNonStackEntries.length; ce++) {
       var entryObj = chosenNonStackEntries[ce]
+      if (IA.unloadTaczGun) IA.unloadTaczGun(entryObj.stack)
       if (applyAffix) {
         IA.applySiegeAffixes(entryObj.stack, entryObj.stage, !!(opts && opts.isVault), server)
       }
@@ -713,11 +881,10 @@
 
         var overflowCount = fillRes.overflow.length
         if (overflowCount > 0) {
-          var pInv = player.getInventory()
           for (var oi = 0; oi < overflowCount; oi++) {
             var ost = fillRes.overflow[oi]
-            pInv.add(ost)
-            if (!ost.isEmpty()) {
+            var remO = IA.insertIntoPlayerInventorySafe(player, ost)
+            if (remO > 0 && !ost.isEmpty()) {
               player.drop(ost, false)
             }
           }

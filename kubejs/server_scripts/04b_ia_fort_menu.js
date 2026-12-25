@@ -6,6 +6,8 @@
   var ChestGuiMenu = Java.loadClass('com.archipelago.cavesfix.ChestGuiMenu')
   var Arrays = Java.loadClass('java.util.Arrays')
   var BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+  var DataComponents = Java.loadClass('net.minecraft.core.component.DataComponents')
+  var Style = Java.loadClass('net.minecraft.network.chat.Style')
 
   var abandonConfirm = {} // playerUuid -> { teamId, expireTick }
 
@@ -284,12 +286,17 @@
         var est = Math.round((entry.count || 1) * totalM)
         var dispName = IA.specDisplayName ? IA.specDisplayName(entry) : prettyItemName(entry.id)
         var baseStack = IA.buildSpecItemStack ? IA.buildSpecItemStack(entry, Math.max(1, Math.min(64, entry.count || 1))) : ChestGuiMenu.createItem(String(entry.id), Math.max(1, Math.min(64, entry.count || 1)))
-        container.setItem(slot, ChestGuiMenu.makeButton(baseStack, '§f' + dispName, Arrays.asList([
+        var btnStack = ChestGuiMenu.makeButton(baseStack, null, Arrays.asList([
           '§7Stored Base: §fx' + entry.count,
           '§7Banked Stage: §bStage ' + (entry.stage || 1),
           '§7Team M_vault: §e' + mVault.toFixed(2) + 'x §7| Your M_all: §e' + mAll.toFixed(2) + 'x',
           '§7Projected Payout: §a~x' + est
-        ]), false))
+        ]), false)
+        var specNameComp = IA.getSpecNameComponent ? IA.getSpecNameComponent(entry) : null
+        if (specNameComp) {
+          btnStack.set(DataComponents.CUSTOM_NAME, specNameComp.copy().setStyle(Style.EMPTY.withItalic(false)).withColor(0xFFFFFF))
+        }
+        container.setItem(slot, btnStack)
       }
     }
 
@@ -452,10 +459,15 @@
         var st = stacks[idx]
         var dispNameP = IA.specDisplayName ? IA.specDisplayName(st) : prettyItemName(st.id)
         var baseStackP = IA.buildSpecItemStack ? IA.buildSpecItemStack(st, Math.max(1, Math.min(64, st.count || 1))) : ChestGuiMenu.createItem(String(st.id), Math.max(1, Math.min(64, st.count || 1)))
-        container.setItem(slot, ChestGuiMenu.makeButton(baseStackP, '§f' + dispNameP, Arrays.asList([
+        var btnStackP = ChestGuiMenu.makeButton(baseStackP, null, Arrays.asList([
           '§7Amount: §fx' + st.count,
           '§e» Click to take into inventory!'
-        ]), false))
+        ]), false)
+        var specNameCompP = IA.getSpecNameComponent ? IA.getSpecNameComponent(st) : null
+        if (specNameCompP) {
+          btnStackP.set(DataComponents.CUSTOM_NAME, specNameCompP.copy().setStyle(Style.EMPTY.withItalic(false)).withColor(0xFFFFFF))
+        }
+        container.setItem(slot, btnStackP)
       }
     }
 
@@ -535,15 +547,13 @@
             return
           }
           if (slot === 49) {
-            var inv = sp.getInventory()
             var movedCount = 0
             var kept = []
             for (var i = 0; i < liveStacks.length; i++) {
               var s = liveStacks[i]
               if (!s || (!s.id && !s.gunId && !s.ammoId && !s.attachmentId && !s.throwableId) || s.count <= 0) continue
               var itemStack = IA.buildSpecItemStack ? IA.buildSpecItemStack(s, s.count) : ChestGuiMenu.createItem(String(s.id), s.count)
-              inv.add(itemStack)
-              var rem = itemStack.getCount()
+              var rem = IA.insertIntoPlayerInventorySafe(sp, itemStack)
               if (rem < s.count) movedCount += (s.count - rem)
               if (rem > 0) {
                 var remObj = { id: s.id, count: rem }
@@ -560,10 +570,12 @@
             liveEntry.stacks = kept
             sp.inventoryMenu.broadcastChanges()
             IA.saveVaultPayoutChestData(server, chestKey, liveData.payouts)
-            if (movedCount > 0) {
-              sp.tell('§a[War Vault] §eClaimed §f' + movedCount + ' §eitem(s) into your inventory.')
+            if (movedCount > 0 && kept.length > 0) {
+              sp.tell('§a[War Vault] §eClaimed §f' + movedCount + ' §eitem(s). §cInventory full — §f' + kept.length + ' §cstack(s) remain safely in the War Vault Chest!')
+            } else if (movedCount > 0) {
+              sp.tell('§a[War Vault] §eClaimed all §f' + movedCount + ' §eitem(s) from your War Vault payout!')
             } else if (kept.length > 0) {
-              sp.tell('§c[War Vault] §7Your inventory is full! Free up space to claim remaining items.')
+              sp.tell('§c[War Vault] §7Your inventory is full! Free up space to claim the remaining §f' + kept.length + ' §7stack(s).')
             }
             if (kept.length === 0) {
               closePlayerMenu(sp)
@@ -580,8 +592,7 @@
             if (idx >= liveStacks.length) return
             var target = liveStacks[idx]
             var takeStack = IA.buildSpecItemStack ? IA.buildSpecItemStack(target, target.count) : ChestGuiMenu.createItem(String(target.id), target.count)
-            sp.getInventory().add(takeStack)
-            var left = takeStack.getCount()
+            var left = IA.insertIntoPlayerInventorySafe(sp, takeStack)
             if (left === target.count) {
               sp.tell('§c[War Vault] §7Inventory full! Free up a slot to take that stack.')
               return
@@ -693,7 +704,6 @@
             return
           }
           if (slot === 49) {
-            var inv = sp.getInventory()
             var movedCount = 0
             var kept = []
             for (var i = 0; i < liveItems.length; i++) {
@@ -705,8 +715,7 @@
               while (remTotal > 0) {
                 var take = Math.min(maxSt, remTotal)
                 var addStack = ChestGuiMenu.createItem(String(s.id), take)
-                inv.add(addStack)
-                var left = addStack.getCount()
+                var left = IA.insertIntoPlayerInventorySafe(sp, addStack)
                 var took = take - left
                 movedCount += took
                 remTotal -= took
@@ -717,8 +726,10 @@
             fort.salvageItems = kept
             sp.inventoryMenu.broadcastChanges()
             IA.saveFort(server, fort)
-            if (movedCount > 0) {
-              sp.tell('§a[Block Salvage Vault] §eClaimed §f' + movedCount + ' §eblock(s) into your inventory.')
+            if (movedCount > 0 && kept.length > 0) {
+              sp.tell('§a[Block Salvage Vault] §eClaimed §f' + movedCount + ' §eblock(s). §cInventory full — §f' + kept.length + ' §cstack(s) remain in the vault!')
+            } else if (movedCount > 0) {
+              sp.tell('§a[Block Salvage Vault] §eClaimed all §f' + movedCount + ' §eblock(s) into your inventory.')
             } else if (kept.length > 0) {
               sp.tell('§c[Block Salvage Vault] §7Your inventory is full! Free up space to claim remaining blocks.')
             }
@@ -737,8 +748,7 @@
             var maxStT = Math.max(1, Math.min(64, sampleT.maxStackSize || 64))
             var giveAmt = Math.min(maxStT, target.count)
             var takeStack = ChestGuiMenu.createItem(String(target.id), giveAmt)
-            sp.getInventory().add(takeStack)
-            var leftT = takeStack.getCount()
+            var leftT = IA.insertIntoPlayerInventorySafe(sp, takeStack)
             var tookT = giveAmt - leftT
             if (tookT <= 0) {
               sp.tell('§c[Block Salvage Vault] §7Inventory full! Free up a slot to take those blocks.')
