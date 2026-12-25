@@ -1,0 +1,13 @@
+name = "Fancy Tab Sections"
+filename = "fancytabsections-7.0-NEOFORGE-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/K0NYarUG/versions/eYkZTDV9/fancytabsections-7.0-NEOFORGE-1.21.1.jar"
+hash-format = "sha512"
+hash = "9908f91c279f1014e04e2492b1b978087dcc567b4f26628bd40190a44827ebf8e576ff3cf297679c16536b15dc06871c5354c197a399d43b28ca27eef78d61bd"
+
+[update]
+[update.modrinth]
+mod-id = "K0NYarUG"
+version = "eYkZTDV9"

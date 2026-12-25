@@ -1691,6 +1691,11 @@ hash = "d22716ce357af6e0685aadbfc4ecf78a97a7b922eb87fc8a8a9a48aa6408d2d2"
 metafile = true
 
 [[files]]
+file = "mods/fancytabsections.pw.toml"
+hash = "d1a95fb824bfce92cc8a5ca3b0c2511ca9b377ae242b1ad2c0f1e4916b80ee92"
+metafile = true
+
+[[files]]
 file = "mods/farmers-delight.pw.toml"
 hash = "97347efd9e808841d72fe3599da8a11add8422e97f89ae1c85cdfc0acfa18f96"
 metafile = true
@@ -1703,6 +1708,11 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/field-guide.pw.toml"
+hash = "9a2a230bf9f3bc1aa6f11ce247359375fa1c43610e196a19c90a73218b77f678"
 metafile = true
 
 [[files]]
@@ -1806,6 +1816,11 @@ hash = "db1c1e6382878b78e994dba1b9026935f8d1c5ca685c89d2437858e0a0dcab58"
 metafile = true
 
 [[files]]
+file = "mods/item-descriptions.pw.toml"
+hash = "e5347f876614ddeaff10c2e7417f946ac5ef56c56acf7838d166d1cd5a8d9d1c"
+metafile = true
+
+[[files]]
 file = "mods/jade.pw.toml"
 hash = "4de3e4a1a49e332c1ad313283e0403c4273b628d634c17a9ff0c9da3d6b67f9a"
 metafile = true
@@ -1868,6 +1883,11 @@ metafile = true
 [[files]]
 file = "mods/lexiconfig.pw.toml"
 hash = "db0fdc6b9fdea926727a9220890c12541557f733f2fda7c3cb1a62f1e1bf0c4f"
+metafile = true
+
+[[files]]
+file = "mods/libtooltips.pw.toml"
+hash = "85caa041c7af12692f391e051881f8bf7fe5423b08507092dc8018aa6386e6de"
 metafile = true
 
 [[files]]
@@ -2211,6 +2231,11 @@ hash = "993b4e4970e1a5ef2fe7c6712212f57a84dcf8b31d4b6863540b6395c4f9ce09"
 metafile = true
 
 [[files]]
+file = "mods/spawn-mod.pw.toml"
+hash = "51421cfbef7ed7f78ffb7925cfd3e713a8beb8bbd174975b9b745c1e0cc083b2"
+metafile = true
+
+[[files]]
 file = "mods/spice-of-life-lime-pie-edition.pw.toml"
 hash = "84986cb8f31c8cd78a4c1ab15a1fb580be0a7a793c239149ac428e587d6ed0b7"
 metafile = true
@@ -2218,6 +2243,11 @@ metafile = true
 [[files]]
 file = "mods/ssrd.pw.toml"
 hash = "e9729222b509d513cd3270b8c59a5f257432647f06651b4d94825e1738a845a3"
+metafile = true
+
+[[files]]
+file = "mods/starcatcher.pw.toml"
+hash = "98701f8c5e3195e4398c0954a9053af09ae529f62d3afb44ce0ef4fad34231d6"
 metafile = true
 
 [[files]]
@@ -2268,6 +2298,11 @@ metafile = true
 [[files]]
 file = "mods/tacz-x-guns-lights-addon.pw.toml"
 hash = "5009fbdae84d605175eb7fd37546d9634301a8d7afdbe63affab82e41325f8c5"
+metafile = true
+
+[[files]]
+file = "mods/teallib.pw.toml"
+hash = "99f89e803723e4684bff03fe6bf7c1dae431e198ed50ef06f624d0d6397568ab"
 metafile = true
 
 [[files]]
@@ -2323,6 +2358,11 @@ metafile = true
 [[files]]
 file = "mods/wavey-capes.pw.toml"
 hash = "47daf06798db07909fd61558d4233a339865b87b0f13159f6ecc8076539d294b"
+metafile = true
+
+[[files]]
+file = "mods/wds-selling-bin.pw.toml"
+hash = "f36c6ad100a8f3df0fdcb5bd6c11c444054b31be83e2e0db2d030c73840a1a1b"
 metafile = true
 
 [[files]]

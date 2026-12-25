@@ -1,0 +1,13 @@
+name = "LibTooltips"
+filename = "libtooltips-4.0-NEOFORGE-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar"
+hash-format = "sha512"
+hash = "efb55fabc2a0a8ecaa3600e1b8057c555b0a0baa2f2e3e2835672ec815cb10f8ce7a50d6be76c5a4b22b35765af03aad98704eaa4e0cbd035c1e68a021b01c5a"
+
+[update]
+[update.modrinth]
+mod-id = "L95W3cqk"
+version = "I0DS6GN6"

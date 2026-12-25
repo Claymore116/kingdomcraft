@@ -1,0 +1,13 @@
+name = "wd's Selling Bin"
+filename = "selling_bin-2.2-NEOFORGE-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/niDbB1Li/versions/1lGZ05gz/selling_bin-2.2-NEOFORGE-1.21.1.jar"
+hash-format = "sha512"
+hash = "bfb2a70e0ed9c0508236c4f7db2a5d33d575e3121532b46c7d61b9fe1745e224420cee7e8ce37a7e4bc2cb2ba251e72dd980b8b8f169bef8b891a48a7493dda7"
+
+[update]
+[update.modrinth]
+mod-id = "niDbB1Li"
+version = "1lGZ05gz"
