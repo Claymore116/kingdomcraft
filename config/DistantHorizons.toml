@@ -1,4 +1,4 @@
-_version = 5
+_version = 6
 
 [client]
 	#
@@ -27,7 +27,7 @@ _version = 5
 				# Note: this is a best effort number. 
 				# The actual render distance may be above or below this number 
 				# depending on your other graphic settings.
-				lodChunkRenderDistanceRadius = 256
+				lodChunkRenderDistanceRadius = 192
 				#
 				# This indicates how far apart drops in LOD quality are. 
 				# 
@@ -54,7 +54,7 @@ _version = 5
 				# 
 				# Lowest Quality: HEIGHT_MAP
 				# Highest Quality: PIXEL_ART
-				verticalQuality = "MEDIUM"
+				verticalQuality = "LOW"
 				#
 				# If true DH will try to use the camera position when 
 				# determining LOD quality drop-off. 
@@ -188,7 +188,7 @@ _version = 5
 				# 0.0: Fog starts at the player's position. 
 				# 1.0: Fog starts at the closest edge of the vanilla render distance. 
 				# 1.414: Fog starts at the corner of the vanilla render distance.
-				farFogStart = "0.4"
+				farFogStart = "0.35"
 				#
 				# Where should the far fog end? 
 				# 
@@ -217,7 +217,7 @@ _version = 5
 				farFogFalloff = "EXPONENTIAL_SQUARED"
 				#
 				# Used in conjunction with the Fog Falloff.
-				farFogDensity = "2.5"
+				farFogDensity = "2.0"
 
 				[client.advanced.graphics.fog.heightFog]
 					#
@@ -300,7 +300,7 @@ _version = 5
 				#  
 				# Larger numbers texture more distant LODs 
 				# but increase memory usage.
-				maxTexturedLodDetailLevel = 2
+				maxTexturedLodDetailLevel = 1
 				#
 				# A comma separated list of block resource locations 
 				# that DH won't render textures on. 
@@ -351,11 +351,19 @@ _version = 5
 				noiseSteps = 4
 				#
 				# How intense should the noise should be?
-				noiseIntensity = "0.05"
+				noiseIntensity = "0.04"
 				#
 				# Defines how far should the noise texture render before it fades away. (in blocks) 
 				# Set to 0 to disable noise from fading away
-				noiseDropoff = 1024
+				noiseDropoff = 768
+
+			[client.advanced.graphics.model]
+				#
+				# If true, DH will render block models (stairs, slabs, fences, etc.) on close LODs.
+				# Disabled for smooth FPS & lower VRAM.
+				enableBlockModels = false
+				enableNonCollidingBlockModels = false
+				blocksDontRenderModelCsv = ""
 
 			[client.advanced.graphics.culling]
 				#
@@ -961,7 +969,7 @@ _version = 5
 	#
 	# How many LOD sync requests per second should a client send? 
 	# Also limits the amount of player's requests allowed to stay in the server's queue.
-	syncOnLoadRateLimit = 20
+	syncOnLoadRateLimit = 25
 	#
 	# Defines the distance allowed to be synchronized around the player. 
 	# Should be the same or larger than maxGenerationRequestDistance in most cases.
@@ -969,7 +977,7 @@ _version = 5
 	#
 	# Maximum per-player speed for uploading LODs to the clients, in KB/s.
 	# Value of 0 disables the limit.
-	playerBandwidthLimit = 500
+	playerBandwidthLimit = 1000
 	#
 	# Maximum global speed for uploading LODs to the clients, in KB/s.
 	# Value of 0 disables the limit.
@@ -978,4 +986,5 @@ _version = 5
 	# Enables adaptive transfer speed based on client performance.
 	# If true, DH will automatically adjust transfer rate to minimize connection lag.
 	# If false, transfer speed will remain fixed.
-	enableAdaptiveTransferSpeed = false
+	enableAdaptiveTransferSpeed = true
+	savedLodsOnly = false

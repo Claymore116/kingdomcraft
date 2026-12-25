@@ -389,6 +389,265 @@
   IA.pendingGarrisons = {} // teamId -> { teamId, startTick, endTick, bar }
   IA.soloOptIn = {}     // teamId -> bool
 
+  // Persistent anti-pre-digging chunk tamper tracker (Overworld chunks edited outside claims)
+  var CHUNK_TAMPER_FILE = 'world/ia_data/chunk_tamper.json'
+  IA.chunkTamper = {}
+  var chunkTamperDirty = false
+  var chunkTamperLoaded = false
+
+  function loadChunkTamper() {
+    chunkTamperLoaded = true
+    IA.chunkTamper = {}
+    try {
+      var raw = JsonIO.readJson(CHUNK_TAMPER_FILE)
+      if (!raw) return
+      var str = String(raw.toString())
+      var parsed = JSON.parse(str)
+      if (parsed && typeof parsed === 'object') {
+        var keys = Object.keys(parsed)
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i]
+          var v = parsed[k]
+          if (v && typeof v === 'object') {
+            IA.chunkTamper[k] = { b: Number(v.b || 0), p: Number(v.p || 0) }
+          }
+        }
+      }
+    } catch (e) {
+      // Fresh world or file not yet created
+    }
+  }
+
+  function saveChunkTamper() {
+    if (!chunkTamperDirty) return
+    chunkTamperDirty = false
+    try {
+      JsonIO.write(CHUNK_TAMPER_FILE, IA.chunkTamper)
+    } catch (e) {
+      IA.logError('04_fort:saveChunkTamper', e)
+    }
+  }
+
+  function recordChunkTamper(level, cx, cz, brokenDelta, placedDelta) {
+    try {
+      if (!level || level.clientSide) return
+      if (String(level.dimension) !== 'minecraft:overworld') return
+      if (brokenDelta <= 0 && placedDelta <= 0) return
+      if (IA.getFortChunkZone('minecraft:overworld', cx, cz)) return
+      try {
+        var pac = OpenPACServerAPI.get(level.server)
+        if (pac && pac.getServerClaimsManager().get(ResourceLocation.parse('minecraft:overworld'), cx, cz) != null) return
+      } catch (e) {}
+      if (!chunkTamperLoaded) loadChunkTamper()
+      var key = cx + ',' + cz
+      var rec = IA.chunkTamper[key]
+      if (!rec) {
+        rec = { b: 0, p: 0 }
+        IA.chunkTamper[key] = rec
+      }
+      rec.b += brokenDelta
+      rec.p += placedDelta
+      chunkTamperDirty = true
+    } catch (e) {}
+  }
+
+  IA.clearChunkTamperRadius = function (centerCx, centerCz, radiusChunks) {
+    if (!chunkTamperLoaded) loadChunkTamper()
+    var r = Math.max(0, Math.min(32, Math.floor(radiusChunks || 4)))
+    var cleared = 0
+    for (var dx = -r; dx <= r; dx++) {
+      for (var dz = -r; dz <= r; dz++) {
+        var k = (centerCx + dx) + ',' + (centerCz + dz)
+        if (IA.chunkTamper[k]) {
+          delete IA.chunkTamper[k]
+          cleared++
+        }
+      }
+    }
+    if (cleared > 0) {
+      chunkTamperDirty = true
+      saveChunkTamper()
+    }
+    return cleared
+  }
+
+  function validateFortOuterRingUntampered(centerCx, centerCz) {
+    if (!chunkTamperLoaded) loadChunkTamper()
+    var totalEdits = 0
+    for (var dx = -3; dx <= 3; dx++) {
+      for (var dz = -3; dz <= 3; dz++) {
+        if (Math.max(Math.abs(dx), Math.abs(dz)) < 2) continue // outer 2-chunk ring only (40 chunks)
+        var rec = IA.chunkTamper[(centerCx + dx) + ',' + (centerCz + dz)]
+        if (!rec) continue
+        var b = Number(rec.b || 0)
+        var p = Number(rec.p || 0)
+        if (b >= 25 || p >= 25) {
+          return {
+            ok: false,
+            msg: 'Outer perimeter chunk (' + (centerCx + dx) + ', ' + (centerCz + dz) + ') has heavy prior digging/building (' + b + ' broken, ' + p + ' placed). Pick an untouched area.'
+          }
+        }
+        totalEdits += (b + p)
+      }
+    }
+    if (totalEdits >= 80) {
+      return {
+        ok: false,
+        msg: 'Outer perimeter shows excessive prior terraforming (' + totalEdits + ' edits across outer ring). Pick an untouched area.'
+      }
+    }
+    return { ok: true }
+  }
+
+  function isWaterOrStreamBlock(level, pos) {
+    try {
+      var st = level.getBlockState(pos)
+      if (!st) return false
+      var id = String(BuiltInRegistries.BLOCK.getKey(st.getBlock()))
+      if (id === 'minecraft:water' || id === 'streamsreflowing:stream' || id === 'minecraft:ice' ||
+          id === 'minecraft:frosted_ice' || id === 'minecraft:kelp' || id === 'minecraft:kelp_plant' ||
+          id === 'minecraft:seagrass' || id === 'minecraft:tall_seagrass' || id === 'minecraft:bubble_column') {
+        return true
+      }
+      var fs = st.getFluidState()
+      if (fs && !fs.isEmpty()) {
+        var fid = String(BuiltInRegistries.FLUID.getKey(fs.getType()))
+        if (fid.indexOf('water') !== -1 || fid.indexOf('stream') !== -1) return true
+      }
+    } catch (e) {}
+    return false
+  }
+
+  function isTrapOrManmadeBlockId(id) {
+    return id === 'minecraft:lava' || id === 'minecraft:magma_block' || id === 'minecraft:obsidian' ||
+      id === 'minecraft:cobblestone' || id === 'minecraft:cobbled_deepslate' || id === 'minecraft:tnt' ||
+      id.indexOf('create:') === 0
+  }
+
+  function validateFortTerrain(level, pos) {
+    var centerCx = pos.x >> 4
+    var centerCz = pos.z >> 4
+    var minX = (centerCx - 3) * 16
+    var maxX = (centerCx + 3) * 16 + 15
+    var minZ = (centerCz - 3) * 16
+    var maxZ = (centerCz + 3) * 16 + 15
+    var biomeCheckY = Math.max(64, Math.floor(pos.y))
+
+    // 1. Biome check across full 7x7 claim + 8-block margin (zero ocean/river biomes touching outer ring)
+    for (var bx = minX - 8; bx <= maxX + 8; bx += 8) {
+      for (var bz = minZ - 8; bz <= maxZ + 8; bz += 8) {
+        var bid = getOceanOrRiverBiomeId(level, new BlockPos(bx, biomeCheckY, bz))
+        if (bid) {
+          return { ok: false, msg: 'Fort 7x7 perimeter must stay clear of ocean/river biomes (+8b buffer; found ' + bid + ' at ' + bx + ', ' + bz + ').' }
+        }
+      }
+    }
+
+    // 2. Full 7x7 block/water/flatness/subsurface scan (4-block grid)
+    var innerHeights = []
+    var allHeights = []
+    var innerMinY = 9999, innerMaxY = -9999
+    var allMinY = 9999, allMaxY = -9999
+    var innerWaterHits = 0
+    var outerCols = 0
+    var outerHollowCols = 0
+    var outerTrapBlocks = 0
+    var gridY = {}
+
+    for (var gx = minX; gx <= maxX; gx += 4) {
+      for (var gz = minZ; gz <= maxZ; gz += 4) {
+        var cx = gx >> 4
+        var cz = gz >> 4
+        var cheb = Math.max(Math.abs(cx - centerCx), Math.abs(cz - centerCz))
+        var isOuter = cheb >= 2
+
+        var sy = level.getHeight(HeightmapTypes.MOTION_BLOCKING_NO_LEAVES, gx, gz)
+        var wsY = level.getHeight(HeightmapTypes.WORLD_SURFACE, gx, gz)
+        var pTop = new BlockPos(gx, sy - 1, gz)
+        var pWs = new BlockPos(gx, Math.max(sy, wsY) - 1, gz)
+        var pBelow1 = new BlockPos(gx, sy - 2, gz)
+        var pBelow2 = new BlockPos(gx, sy - 3, gz)
+        var pBelow3 = new BlockPos(gx, sy - 4, gz)
+
+        var hitWater = isWaterOrStreamBlock(level, pTop) || isWaterOrStreamBlock(level, pWs) || isWaterOrStreamBlock(level, pBelow1)
+        if (isOuter) {
+          outerCols++
+          if (hitWater) {
+            return { ok: false, msg: 'Outer 2-chunk perimeter cannot contain water, lakes, rivers, or streams (found water at ' + gx + ', ' + gz + ').' }
+          }
+          // Subsurface hidden-water check (catches filled lakes/oceans)
+          if (isWaterOrStreamBlock(level, pBelow2) || isWaterOrStreamBlock(level, pBelow3)) {
+            return { ok: false, msg: 'Outer perimeter has hidden water under a thin crust at ' + gx + ', ' + gz + '. Choose natural dry ground.' }
+          }
+          // Hollow-crust check (catches covered moats/dug-out chambers)
+          var b1Air = level.getBlockState(pBelow1).isAir()
+          var b2Air = level.getBlockState(pBelow2).isAir()
+          var b3Air = level.getBlockState(pBelow3).isAir()
+          if (b1Air || b2Air || b3Air) outerHollowCols++
+
+          var topId = String(BuiltInRegistries.BLOCK.getKey(level.getBlockState(pTop).getBlock()))
+          if (isTrapOrManmadeBlockId(topId)) outerTrapBlocks++
+        } else {
+          if (hitWater) {
+            innerWaterHits++
+            if (innerWaterHits > 2 || isWaterOrStreamBlock(level, pBelow2)) {
+              return { ok: false, msg: 'Fort inner 3x3 zone has too much or deep water (found at ' + gx + ', ' + gz + ').' }
+            }
+          }
+          innerHeights.push(sy)
+          if (sy < innerMinY) innerMinY = sy
+          if (sy > innerMaxY) innerMaxY = sy
+        }
+
+        allHeights.push(sy)
+        if (sy < allMinY) allMinY = sy
+        if (sy > allMaxY) allMaxY = sy
+        gridY[gx + ',' + gz] = { y: sy, outer: isOuter }
+
+        // Adjacent 4-block slope check on outer ring (rejects cliffs & pre-dug straight trenches)
+        if (isOuter) {
+          var prevX = gridY[(gx - 4) + ',' + gz]
+          var prevZ = gridY[gx + ',' + (gz - 4)]
+          if (prevX && prevX.outer && Math.abs(sy - prevX.y) >= 6) {
+            return { ok: false, msg: 'Outer perimeter terrain is too steep or dug out (cliff/trench delta ' + Math.abs(sy - prevX.y) + 'b near ' + gx + ', ' + gz + ').' }
+          }
+          if (prevZ && prevZ.outer && Math.abs(sy - prevZ.y) >= 6) {
+            return { ok: false, msg: 'Outer perimeter terrain is too steep or dug out (cliff/trench delta ' + Math.abs(sy - prevZ.y) + 'b near ' + gx + ', ' + gz + ').' }
+          }
+        }
+      }
+    }
+
+    if (outerCols > 0 && (outerHollowCols / outerCols) > 0.08) {
+      return { ok: false, msg: 'Outer perimeter has too many hollow underground spaces beneath the surface (' + Math.round(100 * outerHollowCols / outerCols) + '% hollow).' }
+    }
+    if (outerTrapBlocks >= 8) {
+      return { ok: false, msg: 'Outer perimeter contains too many lava/trap/man-made blocks (' + outerTrapBlocks + ' found). Pick clean natural terrain.' }
+    }
+
+    if (innerHeights.length > 0) {
+      innerHeights.sort(function (a, b) { return a - b })
+      var innerMed = innerHeights[Math.floor(innerHeights.length / 2)]
+      if ((innerMaxY - innerMinY) > 14) {
+        return { ok: false, msg: 'Fort inner 3x3 area must be flatter (height spread ' + (innerMaxY - innerMinY) + 'b, max 14b).' }
+      }
+      if (Math.abs(pos.y - innerMed) > 6) {
+        return { ok: false, msg: 'Fort Core must sit near natural inner ground height (median Y=' + innerMed + ', max +/-6b).' }
+      }
+    }
+
+    if (allHeights.length > 0) {
+      allHeights.sort(function (a, b) { return a - b })
+      var p05 = allHeights[Math.floor((allHeights.length - 1) * 0.05)]
+      var p95 = allHeights[Math.floor((allHeights.length - 1) * 0.95)]
+      if ((p95 - p05) > 18 || (allMaxY - allMinY) > 24) {
+        return { ok: false, msg: 'Full 7x7 Fort area must be slightly flat (p95-p05=' + (p95 - p05) + 'b max 18b; total=' + (allMaxY - allMinY) + 'b max 24b).' }
+      }
+    }
+
+    return { ok: true }
+  }
+
   IA.getFactoryTier = function (wins) {
     for (var i = 0; i < FACTORY_TIERS.length; i++) {
       if (wins >= FACTORY_TIERS[i].wins) return FACTORY_TIERS[i]
@@ -749,7 +1008,35 @@
 
   ServerEvents.loaded(function (event) {
     loadFortsFromServer(event.server)
+    loadChunkTamper()
   })
+
+  ServerEvents.unloaded(function () {
+    saveChunkTamper()
+  })
+
+  // Track explosions outside active Fort sieges for anti-pre-digging detection
+  try {
+    NativeEvents.onEvent(EventPriority.LOW, 'net.neoforged.neoforge.event.level.ExplosionEvent$Detonate', function (event) {
+      try {
+        var lvl = event.getLevel()
+        if (!lvl || lvl.clientSide || String(lvl.dimension) !== 'minecraft:overworld') return
+        var affected = event.getAffectedBlocks()
+        if (!affected || affected.size() < 10) return
+        var counts = {}
+        for (var i = 0; i < affected.size(); i++) {
+          var bp = affected.get(i)
+          var k = (bp.getX() >> 4) + ',' + (bp.getZ() >> 4)
+          counts[k] = (counts[k] || 0) + 1
+        }
+        var cks = Object.keys(counts)
+        for (var j = 0; j < cks.length; j++) {
+          var parts = cks[j].split(',')
+          recordChunkTamper(lvl, parseInt(parts[0], 10), parseInt(parts[1], 10), counts[cks[j]], 0)
+        }
+      } catch (e) {}
+    })
+  } catch (e) {}
 
   // Recipe for Frontier Fort Core
   ServerEvents.recipes(function (event) {
@@ -1142,14 +1429,12 @@
       if (IA.getFortCoreNear(level, pos.x, pos.z, 150)) return { ok: false, msg: 'Fort Core must be >= 150 blocks from other Forts.' }
 
       try {
-        var surfY = level.getHeight(HeightmapTypes.MOTION_BLOCKING_NO_LEAVES, pos.x, pos.z)
-        if (Math.abs(pos.y - surfY) > 20) return { ok: false, msg: 'Fort Core must be within 20 blocks of natural surface.' }
-        var waterHit = findNearbyOceanOrRiver(level, pos, 20)
-        if (waterHit) {
-          if (waterHit.dist === 0) {
-            return { ok: false, msg: 'Fort Core cannot be placed in ocean or river biomes (' + waterHit.biome + ').' }
-          }
-          return { ok: false, msg: 'Fort Core must be >= 20 blocks away from ocean and river biomes (found ' + waterHit.biome + ' ' + waterHit.dist + 'b away).' }
+        var isFlatWorld = !!(level.isFlat && level.isFlat())
+        if (!isFlatWorld) {
+          var terrainRes = validateFortTerrain(level, pos)
+          if (!terrainRes.ok) return terrainRes
+          var tamperRes = validateFortOuterRingUntampered(pos.x >> 4, pos.z >> 4)
+          if (!tamperRes.ok) return tamperRes
         }
       } catch (e) {
         IA.logError('04_fort:placeValidation', e)
@@ -1386,8 +1671,11 @@
     if (blockId === 'kubejs:fort_core') return
     var pos = event.block.pos
     var hit = IA.getFortChunkZone(String(event.level.dimension), pos.x >> 4, pos.z >> 4)
-    if (!hit) return
     var player = event.entity && event.entity.isPlayer() ? event.entity : null
+    if (!hit) {
+      if (player && !player.creative) recordChunkTamper(event.level, pos.x >> 4, pos.z >> 4, 0, 1)
+      return
+    }
     if (hit.zone === 'ring') {
       if (!player || !(player.hasPermissions(2) && player.creative)) {
         if (player) player.tell('§c[Frontier Fort] §7You cannot build in the Fort\'s 2-chunk outer spawn perimeter!')
@@ -1426,7 +1714,10 @@
     }
 
     var fort = hit ? hit.fort : IA.getFortCoreNear(event.level, pos.x, pos.z, 72)
-    if (!fort) return
+    if (!fort) {
+      if (player && !player.creative) recordChunkTamper(event.level, pos.x >> 4, pos.z >> 4, 1, 0)
+      return
+    }
 
     var siege = IA.activeSieges[fort.teamId]
     if (siege && siege.phase === 'active') {
@@ -2377,6 +2668,9 @@
       loadFortsFromServer(server)
     }
     var now = server.tickCount
+    if (now % 1200 === 0 && chunkTamperDirty) {
+      saveChunkTamper()
+    }
     if (now % 20 !== 0) return
 
     IA.safeCall('04_fort:tick', function () {

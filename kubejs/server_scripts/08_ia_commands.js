@@ -911,6 +911,23 @@ ServerEvents.commandRegistry(function (event) {
         })
       )
     )
+    .then(Commands.literal('tamper_clear')
+      .executes(function (ctx) {
+        var p = ctx.source.player
+        if (!p) return reply(ctx, 'Run as player.')
+        var n = IA.clearChunkTamperRadius ? IA.clearChunkTamperRadius(p.blockPosition().x >> 4, p.blockPosition().z >> 4, 4) : 0
+        return reply(ctx, '§aCleared chunk tamper tracking for §f' + n + ' §achunk(s) in radius 4.')
+      })
+      .then(Commands.argument('radius_chunks', Arguments.INTEGER.create(event))
+        .executes(function (ctx) {
+          var p = ctx.source.player
+          if (!p) return reply(ctx, 'Run as player.')
+          var r = Math.max(0, Math.min(16, Arguments.INTEGER.getResult(ctx, 'radius_chunks')))
+          var n = IA.clearChunkTamperRadius ? IA.clearChunkTamperRadius(p.blockPosition().x >> 4, p.blockPosition().z >> 4, r) : 0
+          return reply(ctx, '§aCleared chunk tamper tracking for §f' + n + ' §achunk(s) in radius ' + r + '.')
+        })
+      )
+    )
     .then(Commands.literal('menu')
       .executes(function (ctx) {
         var p = ctx.source.player

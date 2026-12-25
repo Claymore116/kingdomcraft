@@ -6,7 +6,7 @@ hash = "9e10257ba04396b468105bc7bd3ada38bb23fccf5d7e1deea5a972b856036bd2"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "936be17ef735429d3fb3896aff19f73d903341df89e76f0b538e4e4a36b18f25"
+hash = "d400ed69ab9fa3919d52b9523f364d4f498dfade74be8bd25a776c7726ea871d"
 
 [[files]]
 file = "config/aeroclaims-server.toml"
@@ -1089,6 +1089,38 @@ file = "config/voicechat/voicechat-server.properties"
 hash = "029d2648e29b36e77319b7d953493f7b1162deb0119dce47d8abe21bf24b716a"
 
 [[files]]
+file = "config/xaero/minimap/client.cfg"
+hash = "80c77d2c2882d29b5ae19be7588b19fd6e9ef6ef1a9b66feda121bde76943263"
+
+[[files]]
+file = "config/xaero/minimap/common.cfg"
+hash = "2b49df024c03a369c62a303c72755e7fedeb4f4653ff53a12fd37bd83ccd4ed0"
+
+[[files]]
+file = "config/xaero/minimap/profiles/default.cfg"
+hash = "74ce271aba931cd48b752524b731e5b0044c0aabafba90b89413e9c12a40592d"
+
+[[files]]
+file = "config/xaero/minimap/server_profiles/default.cfg"
+hash = "4cc3f4a2aeefdfb5a49c177b05f51bc116e0393b38be925b67dddda4678b4396"
+
+[[files]]
+file = "config/xaero/world-map/client.cfg"
+hash = "aee53c8725f6f633bd9429c4c1a95190620fd60a72f7f42d1e13c13e95ccb378"
+
+[[files]]
+file = "config/xaero/world-map/common.cfg"
+hash = "0c229eb0daf85bd09af51f21eeeb99497a3bd50a825d5ab1ca695fb21bf6cf9d"
+
+[[files]]
+file = "config/xaero/world-map/profiles/default.cfg"
+hash = "8877616fd86c20f67fcfd3c411fbfe9f43290fe1656170d12867efa5777188ef"
+
+[[files]]
+file = "config/xaero/world-map/server_profiles/default.cfg"
+hash = "e38bbe87bc5f35ced1f76b74590b7563f5fb5cf9ac62dcc9fc1d409a066d662d"
+
+[[files]]
 file = "defaultconfigs/create_submarine-server.toml"
 hash = "55657c6e3dd0742f58f6fb642c1e553b0498ace3bd5a8610e39208000b61bcfd"
 
@@ -1134,7 +1166,7 @@ hash = "1141ac74cc5ccd5b3d537ee5d7f288b5d5b46c294bba181a2023dfa1b95ddedc"
 
 [[files]]
 file = "kubejs/server_scripts/04_ia_siege_fort.js"
-hash = "d7511c2a7c59fef7606c4bcec41dd428030c1f5b3cbd4254073738d7f574ebc5"
+hash = "e9b780c42ff7217c83d8bce1554f01adf5ea707308584cb5288f7370af6a2cc1"
 
 [[files]]
 file = "kubejs/server_scripts/04b_ia_fort_menu.js"
@@ -1158,7 +1190,7 @@ hash = "6cead6b03eed769198ebe68cede6b385cd09d1de14e7d2b797c00792fca4f69a"
 
 [[files]]
 file = "kubejs/server_scripts/08_ia_commands.js"
-hash = "4b0dc536b0216e0102912e53cbec27da8999ac7e3759df01b06d5675dd6ba3c0"
+hash = "a3edd4fa460b7cbba3e2b8dbc9c5c6177a91e65f884b344bb3bb6d6ac439c7ac"
 
 [[files]]
 file = "kubejs/server_scripts/09_ia_feedback.js"
@@ -2300,12 +2332,12 @@ metafile = true
 
 [[files]]
 file = "mods/xaeros-minimap.pw.toml"
-hash = "aba95d9a82a7cedda4c0ce936ead9c764d0ffbc10483f0648d022213df7bb703"
+hash = "e97cb865d7a8c8310905d9140899fa55ea23c3fff2e23a17255ce2c162322ad7"
 metafile = true
 
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
-hash = "f4bc20e3483a7a935b9ee674227aad73d24ecc4ea93e6c2d99955927a2197b20"
+hash = "3a8e91aecdb602039ba1f7445bbf6b64cc5a46344339a3ffaf3b2e3eb2f5bcbc"
 metafile = true
 
 [[files]]
