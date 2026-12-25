@@ -1661,11 +1661,6 @@ hash = "8491436f99726aff4cd90644496679665f910b51822d9aac38401d0c70dfc61a"
 metafile = true
 
 [[files]]
-file = "mods/enchantment-descriptions.pw.toml"
-hash = "889b8b58391e2e6652dd4e8f2c24b3119026a02a30bb3b9de264890f747581cf"
-metafile = true
-
-[[files]]
 file = "mods/enhanced-ai.pw.toml"
 hash = "60e6b8d749669e8fca524af1d35ff05234ebbcd3b32a4d2f3ce56f43c86537b7"
 metafile = true
