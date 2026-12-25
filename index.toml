@@ -1049,6 +1049,10 @@ file = "config/servercore/optimizations.yml"
 hash = "63ba7034fdf1f45f1b40798d3212f8d838f7c299fbe5795075fbafe1e2265192"
 
 [[files]]
+file = "config/spark/config.json"
+hash = "40f003598fc382e50da55203b813a636f75abaddf8c77d72951be72bffa2d56a"
+
+[[files]]
 file = "config/sparsestructures.json5"
 hash = "14bd3fd52b62e0cdbfcc55ab8e804ce740b648b7d9ca710699b791f59789de39"
 
@@ -1233,7 +1237,7 @@ metafile = true
 
 [[files]]
 file = "mods/archipelago_caves_fix-1.0.0.jar"
-hash = "8e6c5573707cc8910d909e5003cf0590a760920aa4dc7df0bec6535da8662a36"
+hash = "c59620a07b1a6bebe22407a1e7460cbc3892f470a011c3c34827435b89ca35c7"
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
