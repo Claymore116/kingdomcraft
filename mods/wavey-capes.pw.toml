@@ -1,13 +1,13 @@
 name = "Wavey Capes"
-filename = "waveycapes-neoforge-1.11.3-mc1.21.1.jar"
+filename = "waveycapes-neoforge-1.11.4-mc1.21.1.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/kYuIpRLv/versions/A5I6bbOi/waveycapes-neoforge-1.11.3-mc1.21.1.jar"
+url = "https://cdn.modrinth.com/data/kYuIpRLv/versions/btVVAcnY/waveycapes-neoforge-1.11.4-mc1.21.1.jar"
 hash-format = "sha512"
-hash = "42a285e1cbf0e4b04d29d31a65963c71b10947980cab2f8c6463d77714ddf14a0e9b8220b450bbd0a916fe73f647ffd0d43e7a6b548d81652dea3eb681bba6da"
+hash = "efd16efc6102ed47f5f603a0d901adf1f955b693f6a47275a15d1931ca4fc0e693b633f942cf1d2e8b3520c27e4a551b5279054f35d235dfd325f44f8a9088c8"
 
 [update]
 [update.modrinth]
 mod-id = "kYuIpRLv"
-version = "A5I6bbOi"
+version = "btVVAcnY"

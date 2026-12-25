@@ -1,13 +1,13 @@
 name = "ProgressiveStages"
-filename = "progressivestages-3.1.1.jar"
+filename = "progressivestages-3.2.0.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/rY4mdP4Q/versions/pdUKI7Vh/progressivestages-3.1.1.jar"
+url = "https://cdn.modrinth.com/data/rY4mdP4Q/versions/nVdqSq4G/progressivestages-3.2.0.jar"
 hash-format = "sha512"
-hash = "0c695685cd3357232a41c35e235b30f4eb568885a60d0316a6a1b36c0856f336245648af11f6a95895f11654e352a3c695ceae37ecf2e58af8b05db0be63ead6"
+hash = "c6daac4b0602c8a0d7d300eb1392217b4f9e2cc3e7471a1d0def48d773145ca9171197479956340aa254335deb7e9329aa55c0f545ade0a8ccdec25bf721a27b"
 
 [update]
 [update.modrinth]
 mod-id = "rY4mdP4Q"
-version = "pdUKI7Vh"
+version = "nVdqSq4G"

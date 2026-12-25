@@ -1,13 +1,13 @@
 name = "TACZ Turrets"
-filename = "tacz_turrets-neoforge-4.6.0-1.21.1.jar"
+filename = "tacz_turrets-neoforge-4.7.0-1.21.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/8k8SjeJB/versions/iITI0HqJ/tacz_turrets-neoforge-4.6.0-1.21.1.jar"
+url = "https://cdn.modrinth.com/data/8k8SjeJB/versions/B7VvsKtw/tacz_turrets-neoforge-4.7.0-1.21.1.jar"
 hash-format = "sha512"
-hash = "95414310a17fe995658366848a05d3dd6867a08858673d06c45daa23b482b9e5a95cec2c150d84ac90d12dadb9531119dc21e5315204e81d1770de6dfa150c9d"
+hash = "d3efbbd04b87cca3837e8baf312dffbc63aee71779120f5a7c05e21b16368d8080f8d5d3c8ea517e084622be3837884d2545be6dee4cb48a684ec518043b1af8"
 
 [update]
 [update.modrinth]
 mod-id = "8k8SjeJB"
-version = "iITI0HqJ"
+version = "B7VvsKtw"
