@@ -54,14 +54,14 @@ dynamic:
       interval: 15
 
     - setting: 'SIMULATION_DISTANCE'
-      max: 6
-      min: 4
+      max: 8
+      min: 5
       increment: 1
       interval: 15
 
     - setting: 'VIEW_DISTANCE'
-      max: 8
-      min: 5
+      max: 10
+      min: 6
       increment: 1
       interval: 150
 

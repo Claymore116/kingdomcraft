@@ -1042,7 +1042,7 @@ hash = "846f0c57c6064831b93f7b372e2ad1dda39144fc40668b5491ebf3b2e8244144"
 
 [[files]]
 file = "config/servercore/config.yml"
-hash = "8071f6a53d3c97f79ecbe54a9dec4e04c1b58fe5b4eb9d421043c125d00dc0da"
+hash = "796ab66b123d086a87937b12fb966771e164ce1fbb88b64a5fb7953b02e8087e"
 
 [[files]]
 file = "config/servercore/optimizations.yml"
